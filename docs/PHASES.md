@@ -127,6 +127,8 @@ This turns milestones M0 to M7 from the implementation plan into phases with ord
 
 **Deliverables:** docs and live model hub. **Accept:** a dry run of adding a model using only `MODELS.md` succeeds. **Needs from omar:** creating the PyPI project and HF org.
 
+**Status:** done (see CHANGELOG, M6). Owner steps left: enable GitHub Pages, create the Hugging Face org.
+
 ## M7: Stretch, Ollama voice pipeline (1 to 2 days, only after M0 to M6)
 
 **Depends on:** M6.

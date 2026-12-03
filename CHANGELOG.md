@@ -5,6 +5,24 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### M6 — Hub, docs & community
+- `docs/API.md`: every route with curl and Python examples in Arabic, the error table, streaming,
+  and Open WebUI setup.
+- `docs/MODELS.md`: how to add a model (checks, manifest entry tried in `models.local.yaml`, an
+  engine template, extras, vendoring, tests, PR checklist). A unit test runs its YAML and engine
+  examples so the guide can't drift from the code.
+- `docs/ARCHITECTURE.md`: STT, server/manager, packaging and hub sections.
+- `hub/build.py`: renders `models.yaml` into a static bilingual (RTL-aware) site with one card per
+  model (task, dialects, size, license, pinned source, install command, benchmark placeholder fed
+  by an optional `hub/benchmarks.json`) and `models.json`; light/dark, task filter.
+  `.github/workflows/hub.yml` deploys it to GitHub Pages.
+- `hub/huggingface/README.md`: draft organization card for the Hugging Face org.
+- README: three-command quick start, model table, Open WebUI setup, links to the docs and hub.
+
+### Plan changes (M6)
+- The hub uses plain Python string templates (no Jinja dependency).
+- The Hugging Face organization is not created by this PR: creating it and enabling GitHub Pages
+  are repository-owner steps (see the PR).
 ### Leaderboard models
 - New STT models on the existing faster-whisper engine, picked from the Open Universal Arabic ASR
   Leaderboard: `whisper-large-v3` (`Systran/faster-whisper-large-v3`, avg WER 36.86 vs 40.05 for
