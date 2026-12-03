@@ -1,0 +1,56 @@
+# Rawi with a persistent model volume.
+#
+#   docker compose -f docker/docker-compose.yml up -d
+#   docker compose -f docker/docker-compose.yml exec rawi rawi pull tiny-voca-ar
+#   curl http://localhost:11435/v1/audio/speech -H 'Content-Type: application/json' \
+#        -d '{"model": "tiny-voca-ar", "input": "مرحبا بكم في راوي"}' -o hello.wav
+#
+# Open WebUI is optional: `docker compose -f docker/docker-compose.yml --profile webui up -d`,
+# then open http://localhost:3000 (Settings > Audio is pre-filled to use Rawi). Open WebUI only
+# reads these AUDIO_* variables on its first start; later changes go through Admin > Settings >
+# Audio (or set ENABLE_PERSISTENT_CONFIG=false).
+
+services:
+  rawi:
+    # Builds locally. After a release you can use ghcr.io/omarsalah26/rawi:latest (or :cohere for
+    # the Cohere STT engine) and drop the build section.
+    image: rawi:local
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      # target: cohere              # uncomment for the Cohere STT engine (CPU torch, larger)
+    ports:
+      - "11435:11435"
+    volumes:
+      - rawi-data:/data
+    environment:
+      RAWI_KEEP_ALIVE: ${RAWI_KEEP_ALIVE:-5m}
+      RAWI_API_KEY: ${RAWI_API_KEY:-}
+      HF_TOKEN: ${HF_TOKEN:-}               # only needed for gated models (cohere-ar)
+    restart: unless-stopped
+
+  open-webui:
+    profiles: ["webui"]
+    image: ghcr.io/open-webui/open-webui:main
+    ports:
+      - "3000:8080"
+    volumes:
+      - open-webui-data:/app/backend/data
+    environment:
+      AUDIO_TTS_ENGINE: openai
+      AUDIO_TTS_OPENAI_API_BASE_URL: http://rawi:11435/v1
+      AUDIO_TTS_OPENAI_API_KEY: ${RAWI_API_KEY:-unused}
+      AUDIO_TTS_MODEL: tiny-voca-ar
+      AUDIO_TTS_VOICE: default
+      AUDIO_STT_ENGINE: openai
+      AUDIO_STT_OPENAI_API_BASE_URL: http://rawi:11435/v1
+      AUDIO_STT_OPENAI_API_KEY: ${RAWI_API_KEY:-unused}
+      AUDIO_STT_MODEL: whisper-turbo
+    depends_on:
+      rawi:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  rawi-data:
+  open-webui-data:
