@@ -159,19 +159,25 @@ def run(
     ] = "ar",
     fmt: Annotated[str, typer.Option("--format", help="STT output: text or json.")] = "text",
     yes: Annotated[bool, typer.Option("--yes", "-y", help="Pull without asking.")] = False,
+    local: Annotated[
+        bool, typer.Option("--local", help="Run in this process even if a server is running.")
+    ] = False,
 ) -> None:
-    """Run a model once: speak text (TTS) or transcribe an audio file (STT)."""
+    """Run a model once: speak text (TTS) or transcribe an audio file (STT).
+
+    If `rawi serve` is running, the request goes to it (reusing the loaded model).
+    """
     import time
 
     from rawi.config import get_settings
     from rawi.errors import InvalidInputError
 
-    spec, local = _ensure_pulled(model, yes)
+    spec, local_model = _ensure_pulled(model, yes)
     if spec.task == "stt":
         source = text or (str(file) if file else None)
         if source is None:
             raise InvalidInputError("No audio file given.", fix=f"rawi run {spec.name} audio.wav")
-        _transcribe(spec, local, Path(source), language, fmt)
+        _transcribe(spec, local_model, Path(source), language, fmt, use_server=not local)
         return
     if file is not None:
         if text is not None:
@@ -180,28 +186,45 @@ def run(
     if text is None:
         raise InvalidInputError("No text given.", fix=f'rawi run {spec.name} "مرحبا بكم"')
 
-    from rawi.audio.io import encode_wav
-    from rawi.engines.base import TTSEngine
-    from rawi.engines.factory import create_engine
-
     settings = get_settings()
-    engine = create_engine(spec, local.path, settings.device, threads=settings.threads)
-    assert isinstance(engine, TTSEngine)
     con = _console(stderr=True)
-    with con.status(f"Loading {spec.name}…"):
-        engine.load()
-    start = time.perf_counter()
-    with con.status("Synthesizing…"):
-        result = engine.synthesize(text, voice=voice, speed=speed, pitch_shift=pitch)
-    took = time.perf_counter() - start
-    for w in result.warnings:
-        con.print(f"[yellow]Warning:[/] {w}", highlight=False)
-
     out = output or Path("speech.wav")
-    out.write_bytes(encode_wav(result.audio, result.sample_rate))
-    rtf = result.duration_s / took if took > 0 else 0.0
+    client = None if local else _server_client()
+    start = time.perf_counter()
+    if client is not None:
+        with client, con.status(f"Synthesizing on the server at {client.base_url}…"):
+            data, warnings = client.speech(
+                spec.name,
+                text,
+                voice=voice,
+                speed=speed,
+                pitch_shift=pitch,
+                response_format="wav",
+            )
+        took = time.perf_counter() - start
+        out.write_bytes(data)
+        duration = _wav_duration(data)
+    else:
+        from rawi.audio.io import encode_wav
+        from rawi.engines.base import TTSEngine
+        from rawi.engines.factory import create_engine
+
+        engine = create_engine(spec, local_model.path, settings.device, threads=settings.threads)
+        assert isinstance(engine, TTSEngine)
+        with con.status(f"Loading {spec.name}…"):
+            engine.load()
+        start = time.perf_counter()
+        with con.status("Synthesizing…"):
+            result = engine.synthesize(text, voice=voice, speed=speed, pitch_shift=pitch)
+        took = time.perf_counter() - start
+        warnings = result.warnings
+        out.write_bytes(encode_wav(result.audio, result.sample_rate))
+        duration = result.duration_s
+    for w in warnings:
+        con.print(f"[yellow]Warning:[/] {w}", highlight=False)
+    rtf = duration / took if took > 0 else 0.0
     _console().print(
-        f"[green]✓[/] Wrote {out} ({result.duration_s:.1f} s of audio in {took:.2f} s, "
+        f"[green]✓[/] Wrote {out} ({duration:.1f} s of audio in {took:.2f} s, "
         f"{rtf:.0f}x real time). The voice is synthetic."
     )
     if play:
@@ -216,7 +239,30 @@ def run(
             con.print(f"No audio player found; open {out} to listen.")
 
 
-def _transcribe(spec: Any, local: Any, path: Path, language: str, fmt: str) -> None:
+def _server_client() -> Any:
+    """A client for a running server on the configured host/port, or None."""
+    from rawi.client import RawiClient
+    from rawi.config import get_settings
+
+    s = get_settings()
+    client = RawiClient(s.host, s.port, s.api_key)
+    if client.is_running():
+        return client
+    client.close()
+    return None
+
+
+def _wav_duration(data: bytes) -> float:
+    import io
+    import wave
+
+    with wave.open(io.BytesIO(data)) as w:
+        return float(w.getnframes()) / float(w.getframerate())
+
+
+def _transcribe(
+    spec: Any, local: Any, path: Path, language: str, fmt: str, use_server: bool = True
+) -> None:
     import json
     import time
     from dataclasses import asdict
@@ -233,22 +279,32 @@ def _transcribe(spec: Any, local: Any, path: Path, language: str, fmt: str) -> N
         )
     if not path.is_file():
         raise InvalidInputError(f"Audio file not found: {path}", fix="Check the path and retry")
-    settings = get_settings()
-    engine = create_engine(spec, local.path, settings.device, threads=settings.threads)
-    assert isinstance(engine, STTEngine)
     con = _console(stderr=True)
-    audio, sr = decode(path.read_bytes(), 16000)
-    with con.status(f"Loading {spec.name}…"):
-        engine.load()
+    client = _server_client() if use_server else None
     start = time.perf_counter()
-    with con.status("Transcribing…"):
-        result = engine.transcribe(audio, sr, language=None if language == "auto" else language)
-    took = time.perf_counter() - start
-    if fmt == "json":
-        typer.echo(json.dumps(asdict(result), ensure_ascii=False, indent=2))
+    if client is not None:
+        with client, con.status(f"Transcribing on the server at {client.base_url}…"):
+            payload = client.transcribe(spec.name, path, language)
+        took = time.perf_counter() - start
+        text, duration = payload.get("text", ""), float(payload.get("duration", 0.0))
+        as_json: dict[str, Any] = payload
     else:
-        typer.echo(result.text)
-    con.print(f"[dim]{result.duration_s:.1f} s of audio in {took:.2f} s[/]")
+        settings = get_settings()
+        engine = create_engine(spec, local.path, settings.device, threads=settings.threads)
+        assert isinstance(engine, STTEngine)
+        audio, sr = decode(path.read_bytes(), 16000)
+        with con.status(f"Loading {spec.name}…"):
+            engine.load()
+        start = time.perf_counter()
+        with con.status("Transcribing…"):
+            result = engine.transcribe(audio, sr, language=None if language == "auto" else language)
+        took = time.perf_counter() - start
+        text, duration, as_json = result.text, result.duration_s, asdict(result)
+    if fmt == "json":
+        typer.echo(json.dumps(as_json, ensure_ascii=False, indent=2))
+    else:
+        typer.echo(text)
+    con.print(f"[dim]{duration:.1f} s of audio in {took:.2f} s[/]")
 
 
 @app.command()
@@ -359,5 +415,70 @@ def models_available() -> None:
             "yes" if s.gated else "no",
             "✓" if s.name in pulled else "",
             escape(s.description_en or ""),
+        )
+    _console().print(table)
+
+
+@app.command()
+@handle_errors
+def serve(
+    host: Annotated[str | None, typer.Option(help="Bind address (RAWI_HOST).")] = None,
+    port: Annotated[int | None, typer.Option(help="Port (RAWI_PORT).")] = None,
+    keep_alive: Annotated[
+        str | None, typer.Option(help="Default keep-alive, e.g. 5m, 0, -1 (RAWI_KEEP_ALIVE).")
+    ] = None,
+    device: Annotated[str | None, typer.Option(help="auto, cpu or mps (RAWI_DEVICE).")] = None,
+) -> None:
+    """Start the OpenAI-compatible API server."""
+    import uvicorn
+
+    from rawi.config import Settings
+    from rawi.log import setup_logging
+    from rawi.server.app import create_app
+
+    overrides: dict[str, Any] = {
+        k: v
+        for k, v in {"host": host, "port": port, "keep_alive": keep_alive, "device": device}.items()
+        if v is not None
+    }
+    settings = Settings(**overrides)
+    setup_logging(settings.log_level)
+    _console(stderr=True).print(
+        f"Rawi {__version__} listening on http://{settings.host}:{settings.port} "
+        f"(OpenAI base URL: http://{settings.host}:{settings.port}/v1)"
+    )
+    uvicorn.run(
+        create_app(settings),
+        host=settings.host,
+        port=settings.port,
+        log_level=settings.log_level.lower(),
+        access_log=False,
+    )
+
+
+@app.command()
+@handle_errors
+def ps() -> None:
+    """Show models loaded in the running server."""
+    from rich.table import Table
+
+    client = _server_client()
+    if client is None:
+        _console().print("Rawi server is not running. Start it with: rawi serve")
+        raise typer.Exit(1)
+    with client:
+        models = client.ps()
+    if not models:
+        _console().print("No models loaded.")
+        return
+    table = Table("NAME", "TASK", "DEVICE", "MEMORY", "EXPIRES", "IN USE")
+    for m in models:
+        table.add_row(
+            m["name"],
+            m["task"],
+            str(m["device"]),
+            _fmt_mb(m["memory_mb"]),
+            m["expires_at"] or "never",
+            str(m["in_use"]),
         )
     _console().print(table)

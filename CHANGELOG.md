@@ -5,6 +5,38 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### M4 — Server & model manager
+- `ModelManager`: lazy load in a worker thread, per-model lock (concurrent first requests load
+  once), `keep_alive` per request or `RAWI_KEEP_ALIVE` (`5m`, `30s`, `0` unloads right away,
+  `-1` keeps forever), 15 s reaper, LRU eviction at `RAWI_MAX_LOADED_MODELS` (busy models are
+  never evicted), `RAWI_NUM_PARALLEL` concurrent inferences per model (default 1), `ps()`.
+- FastAPI server (`rawi serve [--host --port --keep-alive --device]`, default `127.0.0.1:11435`):
+  - `POST /v1/audio/speech`: `tts-1`, `tts-1-hd`, `gpt-4o-mini-tts` map to `RAWI_DEFAULT_TTS`;
+    OpenAI voices fall back with a warning in `X-Rawi-Warnings`; formats wav, flac, pcm, mp3,
+    opus, aac; `"stream": true` sends one chunk per sentence for wav/pcm, and input errors are
+    returned as JSON before any audio; every response carries `X-Rawi-Synthetic: true`.
+  - `POST /v1/audio/transcriptions`: multipart, `whisper-1` and `gpt-4o(-mini)-transcribe`
+    aliases, json/text/verbose_json, language defaults to `ar` (`auto` detects), upload limit
+    `RAWI_MAX_UPLOAD_MB` (413).
+  - `POST /v1/audio/translations` returns 501; `GET /v1/models` lists pulled models.
+  - Native: `POST /api/pull` (NDJSON progress), `GET /api/tags`, `POST /api/show`,
+    `DELETE /api/delete`, `GET /api/ps`.
+  - OpenAI error shape everywhere (including validation errors as 400), optional bearer key
+    (`RAWI_API_KEY`; `/` and `/health` stay public), request log with latency.
+- `rawi ps`; `rawi run` sends the request to a running server (reusing the loaded model), or
+  runs in-process with `--local` or when no server is up.
+- `RawiClient` (httpx) for the CLI.
+- Tests: manager lifecycle with a fake clock, routes with fake engines, the official `openai`
+  SDK against a live uvicorn server, CLI against the server; slow test: real models behind the
+  server, SDK TTS → STT round trip.
+- New base dependencies: `fastapi`, `uvicorn`, `python-multipart`; dev: `openai`.
+
+### Plan changes (M4)
+- Per-model concurrency uses an `anyio.Semaphore`, not a `CapacityLimiter`: a streaming
+  response acquires the slot in the request task and releases it in the body task, which a
+  task-bound limiter rejects.
+- `rawi run --local` added to skip the server.
+
 ### M3 — STT engines
 - `audio/io.py`: decode with soundfile, falling back to ffmpeg (415 with a fix if missing);
   ffmpeg preferred for MP3 because libsndfile misreads VBR MP3 length from memory; mono downmix,

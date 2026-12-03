@@ -336,6 +336,7 @@ Each milestone ends with: tests green (`uv run pytest -m "not slow"`), `ruff che
 - Compatibility tests using the official `openai` Python SDK against a test server with fake engines:
   `client.audio.speech.create(model="tiny-voca-ar", voice="alloy", input="...")` and `client.audio.transcriptions.create(model="whisper-1", file=...)`.
 - **Accept:** both SDK calls work; second request to the same model has no load delay; model unloads after keep_alive.
+- *Implemented notes:* per-model concurrency is an `anyio.Semaphore` (streaming responses release it from another task, which `CapacityLimiter` forbids); `rawi run --local` bypasses the server.
 
 ### M5 — Packaging: Docker + macOS (1 day)
 - `docker/Dockerfile`: `python:3.11-slim`, install `ffmpeg`, `uv sync --frozen --no-dev` (base, not cohere) ; non-root user; `RAWI_HOST=0.0.0.0`; volume `/data` as `RAWI_HOME`; `HEALTHCHECK` on `/health`; `EXPOSE 11435`; CMD `rawi serve`.
