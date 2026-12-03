@@ -1,0 +1,17 @@
+Rawi (راوي)
+Copyright 2026 Rawi contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party components and models
+---------------------------------
+Rawi downloads model weights at runtime; no weights are distributed with this
+package. Attributions for models and vendored code are listed below and are
+completed as each component lands (see CHANGELOG.md).
+
+- tiny-voca-arabic (oddadmix/tiny-voca-arabic), Apache-2.0
+  Based on tiny-voca by Muhammed Nazeem (n4ze3m/tiny-voca).
+- CATT Arabic diacritizer (abjadai/catt), Apache-2.0
+- Cohere Transcribe Arabic (CohereLabs/cohere-transcribe-arabic-07-2026), Apache-2.0
+- faster-whisper (SYSTRAN/faster-whisper), MIT
+- faster-whisper-large-v3-turbo-ct2 (deepdml), MIT

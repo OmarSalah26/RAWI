@@ -1,0 +1,20 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [Unreleased]
+
+### M0 — Scaffold
+- Python package `rawi` (src layout, hatchling, uv) with extras `cohere`, `dev`, `all`.
+- `rawi version` command; Typer CLI with no heavy imports at startup.
+- Settings via `RAWI_*` env vars and `~/.rawi/config.toml` (env wins), plus `HF_TOKEN` and `OLLAMA_HOST`.
+- Typed errors with fix commands and OpenAI-shaped JSON rendering.
+- ruff, mypy, pytest (`slow` marker) and GitHub Actions CI on Ubuntu and macOS.
+- LICENSE (Apache-2.0), NOTICE, bilingual README skeleton.
+
+### Plan changes
+- Verified model repos (2026-12-03): CATT diacritizer is ONNX-only, so the base install stays
+  torch-free; its weights come from GitHub releases (manifest gains a URL asset type in M1);
+  tiny-voca's `onnx/model.json` is needed for the phoneme budget. `docs/IMPLEMENTATION_PLAN.md`
+  and `docs/PHASES.md` updated.
