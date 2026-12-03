@@ -80,7 +80,15 @@ def test_rm_not_pulled() -> None:
 def test_models_available_lists_all() -> None:
     r = runner.invoke(app, ["models", "available"])
     assert r.exit_code == 0
-    for name in ("tiny-voca-ar", "whisper-turbo", "whisper-small", "cohere-ar"):
+    for name in (
+        "tiny-voca-ar",
+        "supertonic-3",
+        "whisper-turbo",
+        "whisper-small",
+        "whisper-large-v3",
+        "whisper-medium",
+        "cohere-ar",
+    ):
         assert name in r.output
 
 

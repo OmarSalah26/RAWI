@@ -33,3 +33,18 @@ are downloaded by `rawi pull` (see `src/rawi/registry/models.yaml`).
   - No runtime download: `_download_models()` raises with the fix command `rawi pull tiny-voca-ar`
     (weights are a manifest asset: GitHub release `abjadai/catt` v2 `ed_model_onnx.zip`).
   - `tqdm` and `urllib` removed; `print()` on load replaced by `logging`.
+
+## `supertonic/` — Supertonic text front end
+
+- Source: GitHub [`supertone-inc/supertonic`](https://github.com/supertone-inc/supertonic),
+  commit `1e9799e964ea4c0dad7cde993b65c3c813a7b373`, file `py/helper.py`
+  (sha256 `b14b1da8a018aa4db6ca8cbb927c32590bfc889b49116ea344c56e8351d94279`).
+- License: MIT (`supertonic/LICENSE`), Copyright (c) 2025 Supertone Inc. The model weights
+  (`Supertone/supertonic-3`) are OpenRAIL-M and are downloaded by `rawi pull supertonic-3`.
+- Kept verbatim: `AVAILABLE_LANGS`, `UnicodeProcessor` (text normalization, language tags,
+  character ids), `length_to_mask`, `get_latent_mask`.
+- Patches (marked `# rawi patch`): the indexer file is opened as UTF-8; `load_voice_style()`
+  reads one style file and returns `(style_ttl, style_dp)` instead of a batched `Style`.
+- Not vendored: the ONNX inference loop and text chunking (reimplemented in
+  `rawi/engines/tts/supertonic.py`, using `rawi/text/arabic.py` for sentence splitting),
+  timers and file helpers.

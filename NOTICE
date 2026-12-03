@@ -15,6 +15,9 @@ completed as each component lands (see CHANGELOG.md).
 - CATT Arabic diacritizer (abjadai/catt, catt-tashkeel 1.0.2), Apache-2.0
   Copyright Faris Alasmary / Abjad AI.
   Code vendored in src/rawi/vendor/catt_tashkeel/; weights downloaded by `rawi pull`.
+- Supertonic 3 (Supertone/supertonic-3), model under OpenRAIL-M, Copyright 2026 Supertone Inc.
+  Text front-end code from supertone-inc/supertonic (MIT, Copyright (c) 2025 Supertone Inc.)
+  vendored in src/rawi/vendor/supertonic/; weights downloaded by `rawi pull`.
 - Cohere Transcribe Arabic (CohereLabs/cohere-transcribe-arabic-07-2026), Apache-2.0
 - faster-whisper (SYSTRAN/faster-whisper), MIT
 - faster-whisper-large-v3-turbo-ct2 (deepdml), MIT
