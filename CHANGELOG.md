@@ -16,6 +16,7 @@ All notable changes to this project are documented here. The format follows
   300 characters. Front end vendored from `supertone-inc/supertonic` (MIT); weights OpenRAIL-M,
   ~400 MB. Custom voice styles (voice cloning) are not supported.
 - `whisper-small` is now pinned to a commit SHA; a test checks every built-in model is pinned.
+
 ### M5 — Packaging: Docker + macOS
 - `docker/Dockerfile`: multi-stage, `python:3.11-slim`, locked deps via `uv sync --frozen
   --no-dev`, ffmpeg, non-root `rawi` user (uid 1000), `RAWI_HOME=/data` volume,
