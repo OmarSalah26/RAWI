@@ -1,0 +1,77 @@
+# Installing Rawi
+
+Rawi runs natively on macOS and Linux (Python 3.11), or in Docker. Models are downloaded on
+demand into `RAWI_HOME` (default `~/.rawi`), never bundled.
+
+## macOS (Apple Silicon or Intel)
+
+```bash
+brew install ffmpeg          # needed for mp3/opus/aac output and for decoding most uploads
+brew install uv              # or: curl -LsSf https://astral.sh/uv/install.sh | sh
+
+# Rawi is not on PyPI yet; install the CLI straight from GitHub:
+uv tool install "rawi @ git+https://github.com/OmarSalah26/RAWI"
+# or: pipx install "git+https://github.com/OmarSalah26/RAWI"
+
+rawi pull tiny-voca-ar
+rawi run tiny-voca-ar "مرحبًا بكم في راوي" -o hello.wav --play
+rawi serve                   # http://127.0.0.1:11435/v1
+```
+
+Once Rawi is published to PyPI this becomes `uv tool install rawi` (or `pipx install rawi`).
+
+**Cohere STT on a Mac.** The gated `cohere-ar` model needs the `cohere` extra and a Hugging Face
+token with the model's terms accepted:
+
+```bash
+uv tool install "rawi[cohere] @ git+https://github.com/OmarSalah26/RAWI"
+export HF_TOKEN=hf_...       # https://huggingface.co/settings/tokens
+rawi pull cohere-ar
+rawi run cohere-ar hello.wav
+```
+
+It runs on the Apple GPU (MPS) when available and falls back to the CPU if a load or a smoke
+inference fails there; `rawi ps` shows the device in use. Force the CPU with
+`RAWI_DEVICE=cpu`. Whisper models always run on the CPU (CTranslate2 has no Metal backend).
+
+## Linux
+
+Same as macOS, with `sudo apt-get install ffmpeg` (Debian/Ubuntu) or your distribution's package.
+
+## Docker
+
+The image runs `rawi serve` on port 11435 as a non-root user, with models in the `/data` volume.
+
+```bash
+# Build (until the first release is published to GHCR):
+docker build -f docker/Dockerfile -t rawi .
+
+docker run -d --name rawi -p 11435:11435 -v rawi-data:/data rawi
+docker exec rawi rawi pull tiny-voca-ar
+curl http://localhost:11435/v1/audio/speech -H 'Content-Type: application/json' \
+     -d '{"model": "tiny-voca-ar", "input": "مرحبا بكم في راوي"}' -o hello.wav
+```
+
+Or with Compose (optionally with Open WebUI wired to Rawi for voice input and output):
+
+```bash
+docker compose -f docker/docker-compose.yml up -d
+docker compose -f docker/docker-compose.yml exec rawi rawi pull tiny-voca-ar
+docker compose -f docker/docker-compose.yml --profile webui up -d   # Open WebUI on :3000
+```
+
+Images:
+
+| Tag | Contents |
+| --- | --- |
+| `ghcr.io/omarsalah26/rawi:latest`, `:X.Y.Z` | base: tiny-voca-ar, whisper-turbo, whisper-small |
+| `ghcr.io/omarsalah26/rawi:cohere`, `:X.Y.Z-cohere` | base + `rawi[cohere]` with CPU-only PyTorch |
+
+Both are built for `linux/amd64` and `linux/arm64` when a `v*` tag is pushed. To build the Cohere
+variant yourself: `docker build -f docker/Dockerfile --target cohere -t rawi:cohere .`, and pass
+`-e HF_TOKEN=hf_...` to `docker run`. Docker on macOS has no GPU access, so the Cohere image runs
+on the CPU there; use the native install for MPS.
+
+Useful settings (environment variables): `RAWI_KEEP_ALIVE` (default `5m`), `RAWI_API_KEY`
+(require `Authorization: Bearer ...`), `RAWI_MAX_LOADED_MODELS`, `RAWI_MAX_UPLOAD_MB`,
+`RAWI_LOG_LEVEL`.

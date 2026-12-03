@@ -113,6 +113,8 @@ This turns milestones M0 to M7 from the implementation plan into phases with ord
 
 **Verify first:** the image must allow outbound access to GitHub releases (CATT weights), not only Hugging Face.
 
+**Status:** done (see CHANGELOG, M5).
+
 ## M6: Hub, docs and community (1 to 2 days)
 
 **Depends on:** M5.

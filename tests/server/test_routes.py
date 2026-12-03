@@ -207,3 +207,15 @@ def test_api_key_auth(settings: Settings, manager: ModelManager) -> None:
         assert c.get("/v1/models", headers={"Authorization": "Bearer nope"}).status_code == 401
         ok = c.get("/v1/models", headers={"Authorization": "Bearer s3cret"})
         assert ok.status_code == 200
+
+
+def test_health_probes_log_at_debug(client: TestClient, caplog: pytest.LogCaptureFixture) -> None:
+    import logging
+
+    with caplog.at_level(logging.DEBUG, logger="rawi.server"):
+        client.get("/health")
+        client.get("/v1/models")
+    levels = {
+        r.getMessage().split()[1]: r.levelno for r in caplog.records if "->" in r.getMessage()
+    }
+    assert levels == {"/health": logging.DEBUG, "/v1/models": logging.INFO}
