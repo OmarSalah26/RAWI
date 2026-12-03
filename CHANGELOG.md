@@ -10,6 +10,31 @@ All notable changes to this project are documented here. The format follows
   Leaderboard: `whisper-large-v3` (`Systran/faster-whisper-large-v3`, avg WER 36.86 vs 40.05 for
   turbo, ~3.1 GB) and `whisper-medium` (`Systran/faster-whisper-medium`, ~1.5 GB). Both MIT, ungated.
 - `whisper-small` is now pinned to a commit SHA; a test checks every built-in model is pinned.
+### M5 — Packaging: Docker + macOS
+- `docker/Dockerfile`: multi-stage, `python:3.11-slim`, locked deps via `uv sync --frozen
+  --no-dev`, ffmpeg, non-root `rawi` user (uid 1000), `RAWI_HOME=/data` volume,
+  `RAWI_HOST=0.0.0.0`, `HEALTHCHECK` on `/health`, port 11435, `ENTRYPOINT ["rawi"]` with
+  `CMD ["serve"]` (so `docker run … rawi pull …` works). Base image ≈ 190 MB compressed.
+- `--target cohere`: adds `rawi[cohere]` with CPU-only PyTorch (same version as `uv.lock`).
+- `docker/docker-compose.yml`: persistent volume, optional `HF_TOKEN`/`RAWI_API_KEY`, and an
+  Open WebUI service (`--profile webui`) pre-configured to use Rawi for TTS and STT.
+- `.github/workflows/docker.yml`: on PRs, builds the base image and runs the acceptance flow
+  (healthy → `rawi pull tiny-voca-ar` → `/v1/audio/speech` wav and mp3), and builds the cohere
+  image; on `v*` tags, pushes `linux/amd64` + `linux/arm64` images to GHCR
+  (`:X.Y.Z`, `:latest`, `:X.Y.Z-cohere`, `:cohere`).
+- CI integration job now also runs on `macos-latest` (native Apple Silicon: real pull, TTS,
+  Whisper round trip, server).
+- `docs/INSTALL.md`: macOS (Homebrew ffmpeg, `uv tool install` / `pipx` from GitHub, Cohere on
+  MPS), Linux, Docker.
+- Health probes (`/`, `/health`) are logged at DEBUG instead of INFO.
+
+### Plan changes (M5)
+- Rawi is not on PyPI yet, so the macOS docs install from GitHub
+  (`uv tool install "rawi @ git+https://github.com/OmarSalah26/RAWI"`); `uv tool install rawi`
+  comes with the first PyPI release.
+- Compose builds the image locally (`rawi:local`) until the first GHCR release exists.
+- The M5 acceptance flow runs in CI (`docker.yml` smoke job and the macOS integration job)
+  rather than by hand.
 
 ### M4 — Server & model manager
 - `ModelManager`: lazy load in a worker thread, per-model lock (concurrent first requests load

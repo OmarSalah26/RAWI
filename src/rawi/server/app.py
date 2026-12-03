@@ -88,7 +88,10 @@ def create_app(
                     "invalid_api_key",
                 )
         response = await call_next(request)
-        log.info(
+        # Health probes (Docker HEALTHCHECK, load balancers) would flood the log at INFO.
+        level = logging.DEBUG if request.url.path in PUBLIC_PATHS else logging.INFO
+        log.log(
+            level,
             "%s %s -> %d (%.0f ms)",
             request.method,
             request.url.path,
