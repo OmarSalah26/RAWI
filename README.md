@@ -19,6 +19,8 @@ Transcribe with `rawi run whisper-turbo hello.wav`, list models with `rawi model
 see loaded ones with `rawi ps`. Docker, macOS details and the optional Cohere engine are in
 [docs/INSTALL.md](docs/INSTALL.md).
 
+A few of the built-in models (`rawi models available` lists them all):
+
 | Model | Task | Notes |
 | --- | --- | --- |
 | `tiny-voca-ar` | Text to speech | 115 MB, MSA, fast on CPU (default TTS) |
