@@ -1,63 +1,158 @@
 # Rawi (راوي)
 
-Run Arabic speech models locally. `rawi pull` a model, `rawi run` it from the terminal, or
-`rawi serve` an OpenAI-compatible API that apps like Open WebUI and the OpenAI SDKs can call.
-Fully local: no audio leaves your machine.
+**Run Arabic speech models on your own machine.** Rawi is an Ollama-style runtime for Arabic
+text-to-speech (TTS) and speech-to-text (STT): `rawi pull` a model, `rawi run` it from the
+terminal, or `rawi serve` an OpenAI-compatible API that Open WebUI, the OpenAI SDKs and any other
+OpenAI client can call by changing one URL.
 
-> **Status:** v0.0.1, pre-release. All v1 milestones through M6 are done; see
-> [docs/PHASES.md](docs/PHASES.md).
+Everything runs locally. No text or audio leaves your computer, and there is no account to create.
+
+[English](#quick-start) · [العربية](#راوي-بالعربية) · [Documentation](https://github.com/OmarSalah26/RAWI/tree/rawi-documentation/website/docs) · [Model hub](https://omarsalah26.github.io/RAWI/)
+
+> **Status:** v0.0.1, pre-release. Not on PyPI yet, so you install it from GitHub. The CLI and
+> the OpenAI-compatible API are working; options may still grow.
+
+## Features
+
+- **Arabic first:** voices for Modern Standard Arabic and Saudi Arabic, and transcription that
+  handles Egyptian, Gulf, Levantine, Maghrebi, Iraqi and other dialects. Text is normalized,
+  numbers are spelled out, and missing tashkeel is added automatically.
+- **OpenAI-compatible:** `/v1/audio/speech` and `/v1/audio/transcriptions`, including the `tts-1`
+  and `whisper-1` aliases, streaming, and OpenAI's error format.
+- **Ollama-style:** `pull`, `run`, `list`, `ps`, `serve`. Models load on first use and unload
+  after an idle timeout (`keep_alive`).
+- **Light base install:** every TTS model and every Whisper model runs on the CPU with ONNX
+  Runtime or CTranslate2, no PyTorch. Heavier, more accurate STT models are optional extras.
+- **macOS, Linux and Docker:** native on Apple Silicon and Intel Macs, plus multi-arch images and
+  a ready-made Open WebUI setup.
+- **Reproducible:** every built-in model is pinned to an exact Hugging Face commit.
+
+## Install
+
+```bash
+# macOS (Linux: install ffmpeg with your package manager)
+brew install uv ffmpeg
+uv tool install "rawi @ git+https://github.com/OmarSalah26/RAWI"
+rawi version
+```
+
+Or with pipx: `pipx install "git+https://github.com/OmarSalah26/RAWI"`. ffmpeg is optional; it
+adds mp3/opus/aac output and decoding of mp3, m4a and webm uploads.
+
+Optional extras for the heavier STT models:
+
+| Extra | Unlocks | Install |
+| --- | --- | --- |
+| `qwen` | `qwen3-asr` | `uv tool install --force "rawi[qwen] @ git+https://github.com/OmarSalah26/RAWI"` |
+| `cohere` | `cohere-ar` (gated: accept the terms and set `HF_TOKEN`) | `uv tool install --force "rawi[cohere] @ git+https://github.com/OmarSalah26/RAWI"` |
+| `all` | both | `uv tool install --force "rawi[all] @ git+https://github.com/OmarSalah26/RAWI"` |
+
+More in [docs/INSTALL.md](docs/INSTALL.md).
 
 ## Quick start
 
 ```bash
-uv tool install "rawi @ git+https://github.com/OmarSalah26/RAWI"   # macOS/Linux; or pipx
-rawi run tiny-voca-ar "مرحبًا بكم في راوي" -o hello.wav             # offers to pull it first
-rawi serve                                                          # http://127.0.0.1:11435/v1
+rawi pull tiny-voca-ar
+rawi run tiny-voca-ar "مرحبًا بكم في راوي" -o hello.wav --play   # speak (--play on macOS)
+rawi run tiny-voca-ar -f story.txt -o story.wav                  # long text from a file
+
+rawi pull whisper-turbo
+rawi run whisper-turbo hello.wav                                 # transcribe
+rawi run whisper-turbo call.mp3 --format json --language auto    # segments, detected language
+
+rawi serve                                                       # http://127.0.0.1:11435/v1
 ```
 
-Transcribe with `rawi run whisper-turbo hello.wav`, list models with `rawi models available`, and
-see loaded ones with `rawi ps`. Docker, macOS details and the optional Cohere engine are in
-[docs/INSTALL.md](docs/INSTALL.md).
+Other commands: `rawi models available` (every model), `rawi list` (downloaded), `rawi show <model>`
+(voices, license, size), `rawi ps` (loaded in the server), `rawi rm <model>`. If you skip
+`rawi pull`, `rawi run` offers to download the model (`-y` says yes).
 
-A few of the built-in models (`rawi models available` lists them all):
+## Models
 
-| Model | Task | Notes |
-| --- | --- | --- |
-| `tiny-voca-ar` | Text to speech | 115 MB, MSA, fast on CPU (default TTS) |
-| `whisper-turbo` | Speech to text | default STT, ungated |
-| `whisper-small` | Speech to text | for low-RAM machines |
-| `cohere-ar` | Speech to text | best Arabic and dialect accuracy; gated, needs `rawi[cohere]` |
+| Model | Task | Size | Notes |
+| --- | --- | --- | --- |
+| `tiny-voca-ar` ★ | TTS | 115 MB | Small, fast MSA voice on the CPU (24 kHz) |
+| `tiny-voca-ar-v2` | TTS | 110 MB | Eight MSA voices in four styles: assistant, news, story, promo |
+| `tiny-voca-saudi` | TTS | 110 MB | Saudi (Gulf) male voice, reads without MSA case endings |
+| `supertonic-3` | TTS | 400 MB | Ten preset voices (`M1`-`M5`, `F1`-`F5`), 44.1 kHz; OpenRAIL-M |
+| `whisper-turbo` ★ | STT | 1.6 GB | Fast and accurate, ungated |
+| `whisper-small` | STT | 490 MB | For low-memory machines |
+| `whisper-medium` | STT | 1.5 GB | Between small and turbo |
+| `whisper-large-v3` | STT | 3.1 GB | A bit more accurate than turbo on Arabic, slower |
+| `whisper-dialectal` | STT | 3.1 GB | Fine-tuned on 13 Arabic dialects |
+| `qwen3-asr` | STT | 4.1 GB | More accurate than Whisper on Arabic; needs `rawi[qwen]` |
+| `cohere-ar` | STT | 4.1 GB | Best Arabic and dialect accuracy; gated, needs `rawi[cohere]` |
 
-Browse them on the [model hub](https://omarsalah26.github.io/RAWI/), or add one with
+★ default for its task. Licenses and sources are in [NOTICE](NOTICE); browse the models on the
+[model hub](https://omarsalah26.github.io/RAWI/) or add your own with
 [docs/MODELS.md](docs/MODELS.md).
 
 ## Use it from apps
 
-Any OpenAI SDK works by changing the base URL:
+Point any OpenAI SDK at Rawi:
 
 ```python
 from openai import OpenAI
 
 client = OpenAI(base_url="http://127.0.0.1:11435/v1", api_key="unused")
-client.audio.speech.create(model="tiny-voca-ar", voice="alloy", input="مرحبا").write_to_file("out.wav")
-print(client.audio.transcriptions.create(model="whisper-1", file=open("out.wav", "rb")).text)
+
+client.audio.speech.create(
+    model="tiny-voca-ar-v2", voice="nf2", input="إليكم موجز الأنباء"
+).write_to_file("news.wav")
+
+with open("news.wav", "rb") as f:
+    print(client.audio.transcriptions.create(model="whisper-turbo", file=f).text)
 ```
 
-**Open WebUI:** in Admin Settings > Audio, set both the Speech-to-Text and Text-to-Speech engines
-to *OpenAI* with API base URL `http://localhost:11435/v1` (from Docker:
-`http://host.docker.internal:11435/v1`) and any API key; use model `whisper-turbo` for STT, and
-model `tiny-voca-ar` with voice `default` for TTS. Or run both together with
-`docker compose -f docker/docker-compose.yml --profile webui up -d`.
+Or curl:
 
-Models load on first use and unload after `RAWI_KEEP_ALIVE` (default `5m`). The full API, including
-streaming, errors and the `/api` management routes, is in [docs/API.md](docs/API.md).
+```bash
+curl http://127.0.0.1:11435/v1/audio/speech -H 'Content-Type: application/json' \
+  -d '{"model": "tiny-voca-ar", "input": "السلام عليكم"}' -o salam.wav
+curl http://127.0.0.1:11435/v1/audio/transcriptions -F file=@salam.wav -F model=whisper-turbo
+```
+
+OpenAI's model names work too: `tts-1` maps to `RAWI_DEFAULT_TTS` and `whisper-1` to
+`RAWI_DEFAULT_STT`. Models stay loaded for `RAWI_KEEP_ALIVE` (default `5m`). Set `RAWI_API_KEY`
+to require a bearer token. The full API, with streaming, errors and the `/api` management
+routes, is in [docs/API.md](docs/API.md).
+
+**Open WebUI:** in Admin Panel > Settings > Audio, set both the Speech-to-Text and Text-to-Speech
+engines to *OpenAI*, with API base URL `http://localhost:11435/v1` (from Docker:
+`http://host.docker.internal:11435/v1`) and any API key. Use model `whisper-turbo` for STT, and
+model `tiny-voca-ar` with voice `default` for TTS.
+
+## Docker
+
+```bash
+docker build -f docker/Dockerfile -t rawi .
+docker run -d --name rawi -p 11435:11435 -v rawi-data:/data rawi
+docker exec rawi rawi pull tiny-voca-ar
+
+# Or Rawi plus Open WebUI (http://localhost:3000), already wired for voice:
+docker compose -f docker/docker-compose.yml --profile webui up -d
+```
+
+Images `ghcr.io/omarsalah26/rawi:latest` and `:cohere` are published for `linux/amd64` and
+`linux/arm64` when a release is tagged. Details in [docs/INSTALL.md](docs/INSTALL.md#docker).
+
+## Documentation
+
+| | |
+| --- | --- |
+| [Documentation website](https://github.com/OmarSalah26/RAWI/tree/rawi-documentation/website/docs) | Full guides and reference (MkDocs source on the `rawi-documentation` branch) |
+| [docs/INSTALL.md](docs/INSTALL.md) | macOS, Linux, Docker, extras |
+| [docs/API.md](docs/API.md) | HTTP API: every route, field and error code |
+| [docs/MODELS.md](docs/MODELS.md) | Adding a model |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | How Rawi is built |
+| [CHANGELOG.md](CHANGELOG.md) | What changed |
 
 ## Development
 
 ```bash
-uv sync --extra dev
+uv sync --extra dev               # add --extra cohere / --extra qwen for those engines
 uv run rawi --help
-uv run pytest -m "not slow"
+uv run pytest -m "not slow"       # fast tests; -m slow downloads real models
 uv run ruff check . && uv run ruff format --check .
 uv run mypy src/rawi
 ```
@@ -65,32 +160,61 @@ uv run mypy src/rawi
 ## Synthetic voice disclosure
 
 Audio produced by Rawi's text-to-speech models is synthetic. Please tell listeners when audio
-they hear was generated. API responses carry the header `X-Rawi-Synthetic: true`.
+they hear was generated, and don't use it to impersonate anyone. API responses carry the header
+`X-Rawi-Synthetic: true`.
 
 ## License
 
-Apache-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE) for model and code attributions.
+Apache-2.0. See [LICENSE](LICENSE). Model weights are downloaded from their publishers and keep
+their own licenses; see [NOTICE](NOTICE) for model and code attributions.
 
 ---
 
 <div dir="rtl">
 
-## راوي
+## راوي بالعربية
 
-شغّل نماذج الكلام العربية على جهازك. نزّل نموذجًا بالأمر `rawi pull`، وشغّله من الطرفية بالأمر
-`rawi run`، أو شغّل خادمًا متوافقًا مع واجهة OpenAI بالأمر `rawi serve` لتستخدمه تطبيقات مثل
-Open WebUI. كل شيء يعمل محليًا ولا يغادر أي صوت جهازك.
+**شغّل نماذج الكلام العربية على جهازك.** راوي أداة لتحويل النص العربي إلى كلام وتحويل الكلام إلى
+نص، تعمل على طريقة Ollama: نزّل نموذجًا بالأمر `rawi pull`، وشغّله من الطرفية بالأمر `rawi run`،
+أو شغّل خادمًا متوافقًا مع واجهة OpenAI بالأمر `rawi serve` لتستخدمه تطبيقات مثل Open WebUI.
+كل شيء يعمل محليًا ولا يغادر أي نص أو صوت جهازك.
 
-> **الحالة:** إصدار تجريبي مبكر. خارطة الطريق في [docs/PHASES.md](docs/PHASES.md).
+> **الحالة:** إصدار تجريبي مبكر (0.0.1)، غير منشور على PyPI بعد، لذا يُثبَّت من GitHub.
+
+### التثبيت والبدء السريع
 
 ```bash
+brew install uv ffmpeg
 uv tool install "rawi @ git+https://github.com/OmarSalah26/RAWI"
+
+rawi pull tiny-voca-ar
 rawi run tiny-voca-ar "مرحبًا بكم في راوي" -o hello.wav
+rawi run whisper-turbo hello.wav
 rawi serve
 ```
 
+### النماذج
+
+| النموذج | المهمة | الحجم | ملاحظات |
+| --- | --- | --- | --- |
+| `tiny-voca-ar` ★ | نص إلى كلام | 115 MB | فصحى، صغير وسريع |
+| `tiny-voca-ar-v2` | نص إلى كلام | 110 MB | ثمانية أصوات فصحى: مساعد، أخبار، قصص، إعلانات |
+| `tiny-voca-saudi` | نص إلى كلام | 110 MB | صوت سعودي |
+| `supertonic-3` | نص إلى كلام | 400 MB | عشرة أصوات جاهزة بجودة 44.1 kHz |
+| `whisper-turbo` ★ | كلام إلى نص | 1.6 GB | سريع ودقيق، لا يحتاج إلى حساب |
+| `whisper-small` | كلام إلى نص | 490 MB | للأجهزة محدودة الذاكرة |
+| `whisper-medium` | كلام إلى نص | 1.5 GB | حل وسط بين الدقة والسرعة |
+| `whisper-large-v3` | كلام إلى نص | 3.1 GB | أدق قليلًا من Turbo لكنه أبطأ |
+| `whisper-dialectal` | كلام إلى نص | 3.1 GB | مدرَّب على 13 لهجة عربية |
+| `qwen3-asr` | كلام إلى نص | 4.1 GB | أدق من Whisper في العربية، يتطلب `rawi[qwen]` |
+| `cohere-ar` | كلام إلى نص | 4.1 GB | الأدق في العربية ولهجاتها، يتطلب `rawi[cohere]` وقبول الشروط |
+
+★ النموذج الافتراضي لمهمته. الدليل الكامل في
+[موقع التوثيق](https://github.com/OmarSalah26/RAWI/tree/rawi-documentation/website/docs/ar).
+
 ### تنبيه الصوت الاصطناعي
 
-الصوت الناتج عن نماذج تحويل النص إلى كلام في راوي صوت اصطناعي. يُرجى إخبار المستمعين بذلك.
+الصوت الناتج عن نماذج تحويل النص إلى كلام في راوي صوت اصطناعي. يُرجى إخبار المستمعين بذلك، وعدم
+استخدامه لانتحال شخصية أحد. تحمل كل استجابة من الخادم الترويسة `X-Rawi-Synthetic: true`.
 
 </div>
