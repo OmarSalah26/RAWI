@@ -5,6 +5,28 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### M3 — STT engines
+- `audio/io.py`: decode with soundfile, falling back to ffmpeg (415 with a fix if missing);
+  ffmpeg preferred for MP3 because libsndfile misreads VBR MP3 length from memory; mono downmix,
+  soxr resampling; encode wav, flac, pcm, plus mp3/opus/aac through ffmpeg; streaming WAV header.
+- `audio/vad.py`: energy-based trimming of leading/trailing silence; silent input returns an
+  empty transcript without running the model.
+- `FasterWhisperEngine`: CPU int8 (CTranslate2 has no Metal backend), language passthrough or
+  auto-detect, segments with timestamps, faster-whisper's VAD filter on.
+- `CohereAsrEngine` (`rawi[cohere]`): lazy torch import, device order CUDA → MPS → CPU with
+  fallback after a failed load or smoke inference, BF16 on GPU / FP32 on CPU, long-form via
+  `audio_chunk_index`, language check (ar, en).
+- `rawi run <stt-model> audio.wav [--language ar|auto] [--format text|json]`.
+- `text/metrics.py`: CER with Arabic normalization (tashkeel, alef/ya/ta marbuta).
+- Slow tests: TTS → STT round trip (CER < 0.25) for whisper-turbo; Cohere when `HF_TOKEN` and the
+  extra are present.
+- New base dependencies: `soundfile`, `soxr`, `faster-whisper`.
+
+### Plan changes (M3)
+- No committed audio fixtures yet: the round-trip test synthesizes its input with tiny-voca at
+  test time (no fixture can drift from the model).
+- Cohere loads with transformers' native class (verified), no `trust_remote_code`.
+
 ### M2 — TTS engine (tiny-voca-arabic)
 - Vendored the tiny-voca-arabic MSA front end and the CATT diacritizer (ONNX) under
   `src/rawi/vendor/` with license headers, `vendor/README.md` (sources, commit SHA, patches) and

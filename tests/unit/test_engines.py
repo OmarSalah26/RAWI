@@ -19,11 +19,24 @@ def test_factory_resolves_tiny_voca_lazily() -> None:
     assert engine_class("tiny_voca_onnx") is TinyVocaEngine
 
 
-def test_factory_unknown_and_unimplemented() -> None:
-    with pytest.raises(EngineUnavailableError):
+def test_factory_unknown_engine() -> None:
+    with pytest.raises(EngineUnavailableError, match="no engine named"):
         engine_class("nope")
-    with pytest.raises(EngineUnavailableError, match="not implemented"):
-        engine_class("cohere_asr")  # arrives in M3
+
+
+def test_factory_imports_no_torch() -> None:
+    import subprocess
+    import sys
+
+    code = (
+        "import sys\n"
+        "from rawi.engines.factory import engine_class\n"
+        "[engine_class(n) for n in ('tiny_voca_onnx', 'faster_whisper', 'cohere_asr')]\n"
+        "print([m for m in ('torch', 'transformers', 'faster_whisper', 'onnxruntime')"
+        " if m in sys.modules])\n"
+    )
+    out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True)
+    assert out.stdout.strip() == "[]"
 
 
 def test_vendored_frontend_matches_model() -> None:

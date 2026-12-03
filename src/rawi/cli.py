@@ -141,7 +141,8 @@ def _ensure_pulled(model: str, yes: bool) -> tuple[Any, Any]:
 def run(
     model: Annotated[str, typer.Argument(help="Model name, e.g. tiny-voca-ar.")],
     text: Annotated[
-        str | None, typer.Argument(help="Text to speak (TTS). Omit and use -f to read a file.")
+        str | None,
+        typer.Argument(help="TTS: text to speak (or use -f). STT: path to an audio file."),
     ] = None,
     output: Annotated[
         Path | None, typer.Option("--output", "-o", help="Where to write the WAV file.")
@@ -153,20 +154,25 @@ def run(
     speed: Annotated[float, typer.Option(help="1.0 = natural, higher = faster.")] = 1.0,
     pitch: Annotated[float, typer.Option(help="Pitch shift in semitones.")] = 0.0,
     play: Annotated[bool, typer.Option("--play", help="Play the audio when done.")] = False,
+    language: Annotated[
+        str, typer.Option(help="STT: language code, or 'auto' (Whisper only).")
+    ] = "ar",
+    fmt: Annotated[str, typer.Option("--format", help="STT output: text or json.")] = "text",
     yes: Annotated[bool, typer.Option("--yes", "-y", help="Pull without asking.")] = False,
 ) -> None:
-    """Run a model once: speak text with a TTS model."""
+    """Run a model once: speak text (TTS) or transcribe an audio file (STT)."""
     import time
 
     from rawi.config import get_settings
     from rawi.errors import InvalidInputError
 
     spec, local = _ensure_pulled(model, yes)
-    if spec.task != "tts":
-        raise InvalidInputError(
-            f"'{spec.name}' is a speech-to-text model; transcription arrives in milestone M3.",
-            fix='rawi run tiny-voca-ar "مرحبا بكم"',
-        )
+    if spec.task == "stt":
+        source = text or (str(file) if file else None)
+        if source is None:
+            raise InvalidInputError("No audio file given.", fix=f"rawi run {spec.name} audio.wav")
+        _transcribe(spec, local, Path(source), language, fmt)
+        return
     if file is not None:
         if text is not None:
             raise InvalidInputError("Give the text or --file, not both.", fix="rawi run --help")
@@ -208,6 +214,41 @@ def run(
             subprocess.run([player, str(out)], check=False)
         else:
             con.print(f"No audio player found; open {out} to listen.")
+
+
+def _transcribe(spec: Any, local: Any, path: Path, language: str, fmt: str) -> None:
+    import json
+    import time
+    from dataclasses import asdict
+
+    from rawi.audio.io import decode
+    from rawi.config import get_settings
+    from rawi.engines.base import STTEngine
+    from rawi.engines.factory import create_engine
+    from rawi.errors import InvalidInputError
+
+    if fmt not in ("text", "json"):
+        raise InvalidInputError(
+            f"Unknown format '{fmt}'.", fix="Use --format text or --format json"
+        )
+    if not path.is_file():
+        raise InvalidInputError(f"Audio file not found: {path}", fix="Check the path and retry")
+    settings = get_settings()
+    engine = create_engine(spec, local.path, settings.device, threads=settings.threads)
+    assert isinstance(engine, STTEngine)
+    con = _console(stderr=True)
+    audio, sr = decode(path.read_bytes(), 16000)
+    with con.status(f"Loading {spec.name}…"):
+        engine.load()
+    start = time.perf_counter()
+    with con.status("Transcribing…"):
+        result = engine.transcribe(audio, sr, language=None if language == "auto" else language)
+    took = time.perf_counter() - start
+    if fmt == "json":
+        typer.echo(json.dumps(asdict(result), ensure_ascii=False, indent=2))
+    else:
+        typer.echo(result.text)
+    con.print(f"[dim]{result.duration_s:.1f} s of audio in {took:.2f} s[/]")
 
 
 @app.command()

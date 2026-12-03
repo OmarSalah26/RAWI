@@ -82,3 +82,38 @@ def test_models_available_lists_all() -> None:
     assert r.exit_code == 0
     for name in ("tiny-voca-ar", "whisper-turbo", "whisper-small", "cohere-ar"):
         assert name in r.output
+
+
+def test_run_stt_dispatches_to_transcribe(
+    fake_pull: list[str], tmp_path: Any, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import io
+
+    import numpy as np
+    import soundfile as sf
+
+    from rawi.engines.base import TranscriptResult
+    from rawi.engines.stt.faster_whisper import FasterWhisperEngine
+
+    monkeypatch.setattr(FasterWhisperEngine, "load", lambda self: None)
+    monkeypatch.setattr(
+        FasterWhisperEngine,
+        "transcribe",
+        lambda self, audio, sr, language="ar", **kw: TranscriptResult(
+            "مرحبا", language or "?", 1.0
+        ),
+    )
+    wav = tmp_path / "a.wav"
+    buf = io.BytesIO()
+    sf.write(buf, np.zeros(16000, dtype=np.float32), 16000, format="WAV")
+    wav.write_bytes(buf.getvalue())
+
+    r = runner.invoke(app, ["run", "whisper-turbo", str(wav), "-y"])
+    assert r.exit_code == 0, r.output
+    assert "مرحبا" in r.output
+    r = runner.invoke(
+        app, ["run", "whisper-turbo", str(wav), "--format", "json", "--language", "auto"]
+    )
+    assert '"language": "?"' in r.output
+    r = runner.invoke(app, ["run", "whisper-turbo", str(tmp_path / "missing.wav")])
+    assert r.exit_code == 1 and "not found" in r.output
