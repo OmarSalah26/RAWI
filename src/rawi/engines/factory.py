@@ -1,0 +1,38 @@
+"""Engine name → class, imported lazily so torch etc. load only when needed."""
+
+from __future__ import annotations
+
+import importlib
+from pathlib import Path
+from typing import Any
+
+from rawi.engines.base import Engine
+from rawi.errors import EngineUnavailableError
+from rawi.registry.manifest import ModelSpec
+
+ENGINES: dict[str, str] = {
+    "tiny_voca_onnx": "rawi.engines.tts.tiny_voca:TinyVocaEngine",
+    "faster_whisper": "rawi.engines.stt.faster_whisper:FasterWhisperEngine",
+    "cohere_asr": "rawi.engines.stt.cohere:CohereAsrEngine",
+}
+
+
+def engine_class(name: str) -> type[Engine]:
+    target = ENGINES.get(name)
+    if target is None:
+        raise EngineUnavailableError(
+            name, f"no engine named '{name}' (known: {', '.join(ENGINES)})"
+        )
+    module_name, _, attr = target.partition(":")
+    try:
+        module = importlib.import_module(module_name)
+    except ModuleNotFoundError as exc:
+        if exc.name == module_name:
+            raise EngineUnavailableError(name, "it is not implemented in this version yet") from exc
+        raise
+    cls: type[Engine] = getattr(module, attr)
+    return cls
+
+
+def create_engine(spec: ModelSpec, model_dir: Path, device: str = "auto", **opts: Any) -> Engine:
+    return engine_class(spec.engine)(spec, model_dir, device, **opts)

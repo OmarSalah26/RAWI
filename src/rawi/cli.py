@@ -9,6 +9,7 @@ from __future__ import annotations
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from functools import wraps
+from pathlib import Path
 from typing import TYPE_CHECKING, Annotated, Any, TypeVar
 
 import typer
@@ -117,6 +118,96 @@ def main() -> None:
 def version() -> None:
     """Print the Rawi version."""
     typer.echo(f"rawi {__version__}")
+
+
+def _ensure_pulled(model: str, yes: bool) -> tuple[Any, Any]:
+    """Resolve a model and make sure it is downloaded (asking first unless --yes)."""
+    spec = _registry().get(model)
+    store = _store()
+    local = store.get(spec.name)
+    if local is None:
+        size = _fmt_mb(spec.size_mb)
+        if not yes and not typer.confirm(f"{spec.name} is not downloaded ({size}). Pull it now?"):
+            from rawi.errors import ModelNotPulledError
+
+            raise ModelNotPulledError(spec.name)
+        with _progress() as progress:
+            local = store.pull(spec, progress=progress)
+    return spec, local
+
+
+@app.command()
+@handle_errors
+def run(
+    model: Annotated[str, typer.Argument(help="Model name, e.g. tiny-voca-ar.")],
+    text: Annotated[
+        str | None, typer.Argument(help="Text to speak (TTS). Omit and use -f to read a file.")
+    ] = None,
+    output: Annotated[
+        Path | None, typer.Option("--output", "-o", help="Where to write the WAV file.")
+    ] = None,
+    file: Annotated[
+        Path | None, typer.Option("--file", "-f", help="Read the text from a UTF-8 file.")
+    ] = None,
+    voice: Annotated[str | None, typer.Option(help="Voice id or name.")] = None,
+    speed: Annotated[float, typer.Option(help="1.0 = natural, higher = faster.")] = 1.0,
+    pitch: Annotated[float, typer.Option(help="Pitch shift in semitones.")] = 0.0,
+    play: Annotated[bool, typer.Option("--play", help="Play the audio when done.")] = False,
+    yes: Annotated[bool, typer.Option("--yes", "-y", help="Pull without asking.")] = False,
+) -> None:
+    """Run a model once: speak text with a TTS model."""
+    import time
+
+    from rawi.config import get_settings
+    from rawi.errors import InvalidInputError
+
+    spec, local = _ensure_pulled(model, yes)
+    if spec.task != "tts":
+        raise InvalidInputError(
+            f"'{spec.name}' is a speech-to-text model; transcription arrives in milestone M3.",
+            fix='rawi run tiny-voca-ar "مرحبا بكم"',
+        )
+    if file is not None:
+        if text is not None:
+            raise InvalidInputError("Give the text or --file, not both.", fix="rawi run --help")
+        text = file.read_text(encoding="utf-8")
+    if text is None:
+        raise InvalidInputError("No text given.", fix=f'rawi run {spec.name} "مرحبا بكم"')
+
+    from rawi.audio.io import encode_wav
+    from rawi.engines.base import TTSEngine
+    from rawi.engines.factory import create_engine
+
+    settings = get_settings()
+    engine = create_engine(spec, local.path, settings.device, threads=settings.threads)
+    assert isinstance(engine, TTSEngine)
+    con = _console(stderr=True)
+    with con.status(f"Loading {spec.name}…"):
+        engine.load()
+    start = time.perf_counter()
+    with con.status("Synthesizing…"):
+        result = engine.synthesize(text, voice=voice, speed=speed, pitch_shift=pitch)
+    took = time.perf_counter() - start
+    for w in result.warnings:
+        con.print(f"[yellow]Warning:[/] {w}", highlight=False)
+
+    out = output or Path("speech.wav")
+    out.write_bytes(encode_wav(result.audio, result.sample_rate))
+    rtf = result.duration_s / took if took > 0 else 0.0
+    _console().print(
+        f"[green]✓[/] Wrote {out} ({result.duration_s:.1f} s of audio in {took:.2f} s, "
+        f"{rtf:.0f}x real time). The voice is synthetic."
+    )
+    if play:
+        import shutil
+        import subprocess
+        import sys
+
+        player = shutil.which("afplay") if sys.platform == "darwin" else None
+        if player:
+            subprocess.run([player, str(out)], check=False)
+        else:
+            con.print(f"No audio player found; open {out} to listen.")
 
 
 @app.command()

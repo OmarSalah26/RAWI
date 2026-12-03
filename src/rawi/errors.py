@@ -139,3 +139,26 @@ class DownloadError(RawiError):
     http_status = 502
     error_type = "server_error"
     code = "download_failed"
+
+
+class EngineUnavailableError(RawiError):
+    """The manifest names an engine this Rawi build cannot run."""
+
+    http_status = 501
+    error_type = "invalid_request_error"
+    code = "engine_unavailable"
+
+    def __init__(self, engine: str, reason: str) -> None:
+        super().__init__(
+            f"Engine '{engine}' is unavailable: {reason}.",
+            fix="pip install --upgrade rawi  (or pick another model: rawi models available)",
+        )
+        self.engine = engine
+
+
+class InvalidInputError(RawiError):
+    """The request is well-formed but its content cannot be processed."""
+
+    http_status = 400
+    error_type = "invalid_request_error"
+    code = "invalid_input"
