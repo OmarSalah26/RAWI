@@ -345,6 +345,7 @@ Each milestone ends with: tests green (`uv run pytest -m "not slow"`), `ruff che
 - GitHub Action building multi-arch (amd64, arm64) images to GHCR on tags.
 - macOS: document `uv tool install rawi` / `pipx install rawi` and `brew install ffmpeg`; verify on Apple Silicon (MPS path for Cohere). Homebrew formula = later.
 - **Accept:** `docker compose up` → `curl localhost:11435/health` ok; `docker exec ... rawi pull tiny-voca-ar` then a `/v1/audio/speech` curl returns audio; same flow works natively on macOS.
+- *Implemented notes:* not on PyPI yet, so macOS docs install from GitHub (`uv tool install "rawi @ git+https://github.com/OmarSalah26/RAWI"`); compose builds `rawi:local` until a GHCR release exists; the acceptance flow is automated in `.github/workflows/docker.yml` (smoke job) and the `macos-latest` integration job. See `docs/INSTALL.md`.
 
 ### M6 — Hub, docs & community (1–2 days)
 - `docs/API.md` (curl + Python examples, Arabic examples), `docs/MODELS.md` (how to add a model: manifest entry + engine class + tests), `docs/ARCHITECTURE.md`.

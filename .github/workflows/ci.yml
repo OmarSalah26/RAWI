@@ -32,9 +32,14 @@ jobs:
         run: uv run pytest -m "not slow"
 
   integration:
-    name: integration / real models
-    runs-on: ubuntu-latest
+    # Real downloads and inference; macos-latest is the native Apple Silicon check for M5.
+    name: integration / real models / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
     needs: test
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
