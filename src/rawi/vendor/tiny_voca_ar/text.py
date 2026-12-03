@@ -1,3 +1,7 @@
+# Vendored from https://huggingface.co/spaces/oddadmix/tiny-voca-arabic
+# (commit 64e3e2ae08f7553c38f280a58f05b955a0c296f4), Apache License 2.0.
+# Copyright the tiny-voca-arabic authors; based on tiny-voca by Muhammed Nazeem.
+# Modified for Rawi: see src/rawi/vendor/README.md. License: ./LICENSE
 """Modern Standard Arabic front end: text -> phoneme tokens with a stress feature.
 
 Same interface as the English front end it replaces (text_english.py), so the model, annotation
@@ -95,6 +99,8 @@ def _diacritized(phrases):
                 for line in f:
                     r = json.loads(line); _cache[r["p"]] = r["d"]
     missing = [p for p in phrases if p not in _cache]
+    if len(_cache) > 4096:  # rawi patch: bound the cache in a long-running server
+        _cache.clear()
     if missing:
         for p, d in zip(missing, af.diacritize(missing)):
             _cache[p] = d

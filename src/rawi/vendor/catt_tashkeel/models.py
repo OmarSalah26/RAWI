@@ -1,15 +1,19 @@
+# Vendored from catt-tashkeel 1.0.2 (https://github.com/abjadai/catt), Apache License 2.0.
+# Copyright Faris Alasmary / Abjad AI. models.py as modified in the tiny-voca-arabic Space.
+# Modified for Rawi: see src/rawi/vendor/README.md. License: ./LICENSE
 
 import os
 import math
 import zipfile
 import numpy as np
-import urllib.request
-from tqdm import tqdm
+import logging  # rawi patch: no tqdm, no runtime downloads
 from pathlib import Path
 import onnxruntime as ort
 from abc import ABC, abstractmethod
 from .utils import remove_non_arabic
 from .tokenizer import TashkeelTokenizer
+
+logger = logging.getLogger("rawi.vendor.catt")  # rawi patch
 
 
 class BaseONNXTashkeel(ABC):
@@ -46,6 +50,10 @@ class BaseONNXTashkeel(ABC):
 
     def _download_models(self, model_type):
         """Download and extract models if they don't exist"""
+        # rawi patch: weights are fetched by `rawi pull`, never at runtime.
+        raise FileNotFoundError(
+            f"CATT {model_type} ONNX files are missing. Fix: rawi pull tiny-voca-ar"
+        )
         package_dir = Path(__file__).parent
         models_dir = package_dir / "onnx_models"
         
@@ -87,9 +95,9 @@ class BaseONNXTashkeel(ABC):
                 if hasattr(progress_hook, 'pbar'):
                     progress_hook.pbar.update(block_size)
                 else:
-                    progress_hook.pbar = tqdm(total=total_size, unit='B', unit_scale=True, desc="Downloading")
+                    raise RuntimeError("unreachable (rawi patch)")
             
-            urllib.request.urlretrieve(config['url'], zip_path, progress_hook)
+            raise RuntimeError("unreachable (rawi patch)")
             
             if hasattr(progress_hook, 'pbar'):
                 progress_hook.pbar.close()
@@ -141,7 +149,7 @@ class BaseONNXTashkeel(ABC):
         so.intra_op_num_threads = int(os.environ.get("CATT_THREADS", "0")); so.inter_op_num_threads = 1
         self.encoder_session = ort.InferenceSession(encoder_path, so)
         self.decoder_session = ort.InferenceSession(decoder_path, so)
-        print("✅ Loaded model successfully!")
+        logger.debug("CATT ONNX sessions loaded")  # rawi patch: was print()
 
     def _preprocess_text(self, text):
         """Preprocess text if auto_preprocess is enabled"""
@@ -242,9 +250,7 @@ class BaseONNXTashkeel(ABC):
         text_with_tashkeel = []
         data_iter = self._get_batches(processed_texts, batch_size)
 
-        if verbose:
-            num_batches = math.ceil(len(processed_texts) / batch_size)
-            data_iter = tqdm(data_iter, total=num_batches)
+        # rawi patch: tqdm progress bar removed (verbose is ignored)
 
         for texts_mini in data_iter:
             batch_input_ids = self._prepare_batch_input(texts_mini)

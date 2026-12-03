@@ -1,3 +1,7 @@
+# Vendored from https://huggingface.co/spaces/oddadmix/tiny-voca-arabic
+# (commit 64e3e2ae08f7553c38f280a58f05b955a0c296f4), Apache License 2.0.
+# Copyright the tiny-voca-arabic authors; based on tiny-voca by Muhammed Nazeem.
+# Modified for Rawi: see src/rawi/vendor/README.md. License: ./LICENSE
 """MSA front end: undiacritized text -> phonemes + stress, for an Arabic tiny-voca.
 
 text --(split at punctuation)--> phrases --CATT diacritizer--> fully vowelled phrases --rules--> phonemes
@@ -65,13 +69,23 @@ class Result:
 
 
 _diacritizer = None
+_catt_paths = None  # rawi patch: (encoder.onnx, decoder.onnx) from the model store
+
+
+def configure_diacritizer(encoder_path, decoder_path):  # rawi patch
+    """Point the diacritizer at ONNX files fetched by ``rawi pull`` (no runtime download)."""
+    global _diacritizer, _catt_paths
+    _catt_paths = (str(encoder_path), str(decoder_path))
+    _diacritizer = None
 
 
 def diacritize(phrases, batch_size=32):
     global _diacritizer
     if _diacritizer is None:
-        from catt_tashkeel import CATTEncoderDecoder
-        _diacritizer = CATTEncoderDecoder()
+        from ..catt_tashkeel import CATTEncoderDecoder  # rawi patch: vendored package
+        if _catt_paths is None:  # rawi patch
+            raise RuntimeError("diacritizer not configured: call configure_diacritizer() first")
+        _diacritizer = CATTEncoderDecoder(*_catt_paths)
     todo = [p for p in phrases if p.strip()]
     out = iter(_diacritizer.do_tashkeel_batch(todo, batch_size=batch_size, verbose=False)) if todo else iter([])
     return [next(out) if p.strip() else "" for p in phrases]

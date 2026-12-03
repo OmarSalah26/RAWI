@@ -246,9 +246,9 @@ class STTEngine(Engine):
 
 ### 4.5 Text handling for TTS (`text/arabic.py`)
 - Normalize: Unicode NFC, unify Arabic/Persian digits, strip tatweel, collapse whitespace.
-- Split into sentences on `. ! ? ؟ ، ؛ … \n` (keep punctuation for prosody).
+- Split into sentences on `. ! ? ؟ … \n` (keep punctuation for prosody). Commas / `؛` / `:` split a sentence only when it is over the phoneme budget (matches the reference demo; splitting every comma hurts prosody).
 - Phoneme-budget chunking: after phonemizing, if a sentence exceeds the budget (`max_tokens - 12` from `onnx/model.json`, as the demo does; ~480), split further on commas / word boundaries.
-- Concatenate chunk audio with a short silence (150 ms default, configurable).
+- Concatenate chunk audio with a short silence (120 ms default as in the reference demo, configurable); scale to a 0.99 peak if the synth overshoots.
 - Warn (log + `X-Rawi-Warnings` header) when non-Arabic text was skipped.
 
 ### 4.6 Audio I/O (`audio/io.py`)

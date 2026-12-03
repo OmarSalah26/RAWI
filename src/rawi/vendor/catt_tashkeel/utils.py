@@ -1,3 +1,6 @@
+# Vendored from catt-tashkeel 1.0.2 (https://github.com/abjadai/catt), Apache License 2.0.
+# Copyright Faris Alasmary / Abjad AI. models.py as modified in the tiny-voca-arabic Space.
+# Modified for Rawi: see src/rawi/vendor/README.md. License: ./LICENSE
 """
 note: this code is used in bw2ar.py file
 """
