@@ -64,7 +64,7 @@
 
 ### 1.3 STT (fallback, ungated) — faster-whisper
 - Engine: `faster-whisper` (CTranslate2), CPU int8 on Mac/Docker.
-- Default model: `deepdml/faster-whisper-large-v3-turbo-ct2` (alias `whisper-turbo`). Also register `Systran/faster-whisper-small` (alias `whisper-small`) for low-RAM machines.
+- Default model: `deepdml/faster-whisper-large-v3-turbo-ct2` (alias `whisper-turbo`). Also register `Systran/faster-whisper-small` (alias `whisper-small`) for low-RAM machines. Added from the Open Universal Arabic ASR Leaderboard (2026-12-03): `Systran/faster-whisper-large-v3` (`whisper-large-v3`, avg WER 36.9 vs 40.1 for turbo) and `Systran/faster-whisper-medium` (`whisper-medium`).
 - Purpose: works out of the box without an HF token; proves the multi-engine design.
 
 ---

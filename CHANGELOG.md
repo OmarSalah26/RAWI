@@ -5,6 +5,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Leaderboard models
+- New STT models on the existing faster-whisper engine, picked from the Open Universal Arabic ASR
+  Leaderboard: `whisper-large-v3` (`Systran/faster-whisper-large-v3`, avg WER 36.86 vs 40.05 for
+  turbo, ~3.1 GB) and `whisper-medium` (`Systran/faster-whisper-medium`, ~1.5 GB). Both MIT, ungated.
+- `whisper-small` is now pinned to a commit SHA; a test checks every built-in model is pinned.
+
 ### M4 — Server & model manager
 - `ModelManager`: lazy load in a worker thread, per-model lock (concurrent first requests load
   once), `keep_alive` per request or `RAWI_KEEP_ALIVE` (`5m`, `30s`, `0` unloads right away,

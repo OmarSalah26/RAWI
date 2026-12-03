@@ -11,7 +11,14 @@ from rawi.registry.manifest import ModelRef, Registry, builtin_manifest
 def test_builtin_manifest_is_valid() -> None:
     m = builtin_manifest()
     names = [s.name for s in m.models]
-    assert names == ["tiny-voca-ar", "whisper-turbo", "whisper-small", "cohere-ar"]
+    assert names == [
+        "tiny-voca-ar",
+        "whisper-turbo",
+        "whisper-small",
+        "whisper-large-v3",
+        "whisper-medium",
+        "cohere-ar",
+    ]
     assert m.default_tts == "tiny-voca-ar"
     assert m.default_stt == "whisper-turbo"
 
@@ -27,6 +34,24 @@ def test_builtin_facts() -> None:
     cohere = reg.get("cohere-ar")
     assert cohere.gated and cohere.requires_extra == "cohere"
     assert reg.get("whisper-turbo").license == "MIT"
+
+
+def test_builtin_revisions_are_pinned() -> None:
+    import re
+
+    for spec in builtin_manifest().models:
+        assert re.fullmatch(r"[0-9a-f]{40}", spec.revision or ""), spec.name
+
+
+def test_leaderboard_whisper_models() -> None:
+    reg = Registry.load()
+    for name in ("whisper-large-v3", "whisper-medium"):
+        spec = reg.get(name)
+        assert spec.task == "stt"
+        assert spec.engine == "faster_whisper"
+        assert not spec.gated
+        assert "ar" in spec.languages
+    assert "preprocessor_config.json" in (reg.get("whisper-large-v3").files or [])
 
 
 def test_ref_parsing() -> None:
@@ -71,11 +96,11 @@ models:
     assert reg.default_tts == "tiny-voca-ar"
     assert reg.get("my-whisper").repo == "someone/my-whisper-ct2"
     assert reg.get("tiny-voca-ar").revision == "main"
-    assert len(reg.all()) == 5
+    assert len(reg.all()) == len(builtin_manifest().models) + 1
 
 
 def test_missing_local_manifest_is_fine(tmp_path: Path) -> None:
-    assert len(Registry.load(tmp_path / "nope.yaml").all()) == 4
+    assert len(Registry.load(tmp_path / "nope.yaml").all()) == len(builtin_manifest().models)
 
 
 @pytest.mark.parametrize(
