@@ -162,8 +162,8 @@ models:
     repo: oddadmix/tiny-voca-arabic
     revision: main            # pin to a commit sha once verified
     files: ["onnx/model.onnx", "onnx/model.json", "config.json"]   # allow_patterns for snapshot_download (verified)
-    extra_assets:             # non-HF downloads (url + sha256 + unpack)
-      - {url: "https://github.com/abjadai/catt/releases/download/v2/ed_model_onnx.zip", unpack: zip, dest: catt/ed_model}
+    assets:                   # non-HF downloads (url + sha256 + unpack)
+      - {url: "https://github.com/abjadai/catt/releases/download/v2/ed_model_onnx.zip", sha256: 75d2a636…, unpack: zip, dest: catt/ed_model}
     dialects: [msa]
     languages: [ar]
     voices: [{id: "0", name: "a000"}]
@@ -312,11 +312,11 @@ Each milestone ends with: tests green (`uv run pytest -m "not slow"`), `ruff che
 - `store.py`: pull/list/rm/show with `snapshot_download`, metadata file, gated error message.
 - CLI: `pull`, `list`, `rm`, `show`, `models available`.
 - **First task inside M1:** inspect the actual file lists of each repo (`huggingface_hub.list_repo_files`) and fix `files`/`allow_patterns` in `models.yaml` so pulls download only what's needed.
-- **Accept:** `rawi pull tiny-voca-ar` downloads <30 MB; `rawi list` shows it; `rawi rm` removes it; unit tests mock `snapshot_download`.
+- **Accept:** `rawi pull tiny-voca-ar` downloads ~115 MB (model ~21 MB + CATT diacritizer ~86 MB zip / ~93 MB unpacked; originally <30 MB before the CATT size was known); `rawi list` shows it; `rawi rm` removes it; unit tests mock `snapshot_download`.
 
 ### M2 — TTS engine: tiny-voca-arabic (1–2 days)
 - Locate the demo Space linked from the model card; vendor `tiny_voca_ar/` and `catt_tashkeel/` into `src/rawi/vendor/` with license headers + NOTICE entries. Remove Gradio/app code. Record source Space + commit sha in `vendor/README.md`.
-- Find where CATT's weights come from (Space files or separate repo). Add them as `extra_assets` in the manifest so `rawi pull` fetches them — never commit weights to git.
+- CATT's weights come from GitHub releases `abjadai/catt` v2 (verified); they are an `assets` entry in the manifest so `rawi pull` fetches them — never commit weights to git.
 - Check CATT's runtime deps (torch? onnx?). If CATT needs torch, look for an ONNX path or make it optional: without the diacritizer, accept pre-diacritized text and warn. Base install should stay torch-free if at all possible; document the decision in `docs/ARCHITECTURE.md`.
 - Implement `TinyVocaEngine` (onnxruntime session, `intra_op_num_threads` configurable), sentence chunking, silence joins, speed/pitch options.
 - CLI `rawi run tiny-voca-ar "مرحبًا بكم في راوي" -o hello.wav`.

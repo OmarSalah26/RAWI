@@ -50,9 +50,9 @@ This turns milestones M0 to M7 from the implementation plan into phases with ord
 4. `store.py`: idempotent pull via `snapshot_download` plus URL assets with checksum check; write `rawi.json`; `list`, `rm`, `show`; 401/403 becomes a gated error with the accept-terms link.
 5. CLI `pull` (Rich progress), `list`, `rm [--yes]`, `show`, `models available`.
 
-**Deliverables:** working model store and CLI. **Accept:** real `rawi pull tiny-voca-ar` downloads under 30 MB including CATT weights; `list` shows it; `rm` removes it; unit tests mock all downloads.
+**Deliverables:** working model store and CLI. **Accept:** real `rawi pull tiny-voca-ar` downloads about 115 MB including CATT weights (the zip is 86 MB, so the original 30 MB target was not realistic); `list` shows it; `rm` removes it; unit tests mock all downloads.
 
-**Verify first:** the size of `ed_model_onnx.zip` and its sha256 (fits the 30 MB budget, or raise the budget).
+**Verified:** `ed_model_onnx.zip` is 85.9 MB, sha256 `75d2a636…b3ce`, holding `encoder.onnx` (40 MB) and `decoder.onnx` (53 MB).
 
 ## M2: TTS engine, tiny-voca-arabic (1 to 2 days)
 

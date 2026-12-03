@@ -5,6 +5,23 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### M1 — Registry & store
+- Built-in manifest `registry/models.yaml` with `tiny-voca-ar`, `whisper-turbo`, `whisper-small`,
+  `cohere-ar`; revisions pinned to verified commit SHAs (except `whisper-small`, still `main`).
+- `ModelSpec` validation, `~/.rawi/models.local.yaml` overrides/extensions, `name:revision`
+  references, close-match suggestions for unknown names.
+- Local store: idempotent `pull` (Hugging Face `snapshot_download` with `allow_patterns`, plus
+  URL assets with sha256 check and zip unpacking), `rawi.json` metadata, `list`, `rm`, `show`.
+- Clear errors for gated repos (accept-terms link + `HF_TOKEN`), missing extras, bad checksums.
+- CLI: `rawi pull`, `rawi list`, `rawi rm [--yes]`, `rawi show`, `rawi models available`.
+- CI job that pulls the real `tiny-voca-ar` model.
+- New base dependencies: `pyyaml`, `huggingface_hub`, `httpx`.
+
+### Plan changes (M1)
+- Manifest field `extra_assets` became `assets` (url, sha256, unpack, dest, size_mb) because the
+  CATT weights live on GitHub releases, not Hugging Face.
+- `tiny-voca-ar` pull is ~115 MB, not <30 MB: the CATT diacritizer zip alone is 86 MB.
+
 ### M0 — Scaffold
 - Python package `rawi` (src layout, hatchling, uv) with extras `cohere`, `dev`, `all`.
 - `rawi version` command; Typer CLI with no heavy imports at startup.

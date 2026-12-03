@@ -1,0 +1,72 @@
+# Built-in model manifest. Users can add or override entries in ~/.rawi/models.local.yaml
+# (same schema). See docs/IMPLEMENTATION_PLAN.md §4.1.
+default_tts: tiny-voca-ar
+default_stt: whisper-turbo
+
+models:
+  - name: tiny-voca-ar
+    task: tts
+    engine: tiny_voca_onnx
+    repo: oddadmix/tiny-voca-arabic
+    revision: a0123ed20dacf837d3fbfe686523bf563f4c5d84   # verified 2026-12-03
+    files: ["onnx/model.onnx", "onnx/model.json", "config.json"]
+    assets:
+      # CATT diacritizer (Apache-2.0), ONNX encoder + decoder. Not on Hugging Face.
+      - url: https://github.com/abjadai/catt/releases/download/v2/ed_model_onnx.zip
+        sha256: 75d2a6360725c7e0bbb238b5a950f621fb8e30b21ad7c65e91e0f36759bcb3ce
+        unpack: zip
+        dest: catt/ed_model
+        size_mb: 86
+    dialects: [msa]
+    languages: [ar]
+    voices: [{id: "0", name: a000}]
+    sample_rate: 24000
+    size_mb: 115
+    license: Apache-2.0
+    gated: false
+    description_ar: "نموذج تحويل نص إلى كلام بالعربية الفصحى، صغير وسريع على المعالج"
+    description_en: "Tiny, fast MSA text-to-speech (CPU)."
+
+  - name: whisper-turbo
+    task: stt
+    engine: faster_whisper
+    repo: deepdml/faster-whisper-large-v3-turbo-ct2
+    revision: 4df90f75321148c3a29a9e2351b7ddf8f5b115a8   # verified 2026-12-03
+    files: ["model.bin", "config.json", "tokenizer.json", "vocabulary.json", "preprocessor_config.json"]
+    languages: [ar, en, "*"]
+    sample_rate: 16000
+    size_mb: 1620
+    license: MIT
+    gated: false
+    description_ar: "نموذج Whisper Turbo للتعرف على الكلام، لا يحتاج إلى رمز دخول"
+    description_en: "Whisper large-v3 turbo (faster-whisper), ungated. Default STT."
+
+  - name: whisper-small
+    task: stt
+    engine: faster_whisper
+    repo: Systran/faster-whisper-small
+    revision: main   # TODO: pin to a commit sha once verified
+    files: ["model.bin", "*.json", "*.txt"]
+    languages: [ar, en, "*"]
+    sample_rate: 16000
+    size_mb: 490
+    license: MIT
+    gated: false
+    description_ar: "نموذج Whisper صغير للأجهزة محدودة الذاكرة"
+    description_en: "Whisper small (faster-whisper) for low-RAM machines."
+
+  - name: cohere-ar
+    task: stt
+    engine: cohere_asr
+    repo: CohereLabs/cohere-transcribe-arabic-07-2026
+    revision: c3e911b42149bf7a1e53d5cef9878aee87515a23   # verified 2026-12-03
+    files: ["*.json", "*.py", "*.safetensors", "tokenizer.model"]
+    dialects: [msa, gulf, egyptian, levantine, maghrebi]
+    languages: [ar, en]
+    sample_rate: 16000
+    size_mb: 4140
+    license: Apache-2.0
+    gated: true
+    requires_extra: cohere
+    description_ar: "أدق نموذج للتعرف على الكلام العربي ولهجاته (يتطلب قبول الشروط)"
+    description_en: "Cohere Transcribe Arabic: best Arabic accuracy. Gated, needs rawi[cohere]."
