@@ -43,6 +43,12 @@ cohere = [
     "protobuf>=4.25",
     "accelerate>=1.0",
 ]
+# Qwen3-ASR (transformers-native checkpoints need transformers >= 5.13).
+qwen = [
+    "torch>=2.4",
+    "transformers>=5.13.0",
+    "accelerate>=1.0",
+]
 dev = [
     "pytest>=8.2",
     "pytest-asyncio>=0.23",
@@ -51,7 +57,7 @@ dev = [
     "types-PyYAML",
     "openai>=1.50",
 ]
-all = ["rawi[cohere]"]
+all = ["rawi[cohere]", "rawi[qwen]"]
 
 [project.scripts]
 rawi = "rawi.cli:app"

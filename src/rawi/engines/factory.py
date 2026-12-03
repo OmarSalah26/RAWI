@@ -15,6 +15,7 @@ ENGINES: dict[str, str] = {
     "supertonic_onnx": "rawi.engines.tts.supertonic:SupertonicEngine",
     "faster_whisper": "rawi.engines.stt.faster_whisper:FasterWhisperEngine",
     "cohere_asr": "rawi.engines.stt.cohere:CohereAsrEngine",
+    "qwen3_asr": "rawi.engines.stt.qwen3:Qwen3AsrEngine",
 }
 
 

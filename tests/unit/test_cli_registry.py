@@ -88,6 +88,7 @@ def test_models_available_lists_all() -> None:
         "whisper-large-v3",
         "whisper-medium",
         "cohere-ar",
+        "qwen3-asr",
     ):
         assert name in r.output
 
