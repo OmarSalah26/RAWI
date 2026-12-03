@@ -55,6 +55,60 @@ models:
     description_ar: "نموذج Supertonic 3 لتحويل النص إلى كلام بعشرة أصوات جاهزة، سريع على المعالج"
     description_en: "Supertonic 3: multilingual TTS with 10 preset voices, fast on CPU (44.1 kHz)."
 
+  # Found on Hugging Face (2026-12-03). Same ONNX format and front end as tiny-voca-ar.
+  - name: tiny-voca-ar-v2
+    task: tts
+    engine: tiny_voca_onnx
+    repo: oddadmix/tiny-voca-arabic-v2.1
+    revision: 8562a4eabc31f6d01f3c65ac96df4ad9f6af254b
+    files: ["onnx/model.onnx", "onnx/model.json", "config.json"]
+    assets:
+      - url: https://github.com/abjadai/catt/releases/download/v2/ed_model_onnx.zip
+        sha256: 75d2a6360725c7e0bbb238b5a950f621fb8e30b21ad7c65e91e0f36759bcb3ce
+        unpack: zip
+        dest: catt/ed_model
+        size_mb: 86
+    dialects: [msa]
+    languages: [ar]
+    voices:
+      - {id: "0", name: a000}
+      - {id: "1", name: am6}
+      - {id: "2", name: nf2}
+      - {id: "3", name: nm2}
+      - {id: "4", name: sf1}
+      - {id: "5", name: sm3}
+      - {id: "6", name: pf4}
+      - {id: "7", name: pm2}
+    sample_rate: 24000
+    size_mb: 110
+    license: Apache-2.0
+    gated: false
+    description_ar: "الإصدار 2.1 من tiny-voca-arabic: ثمانية أصوات فصحى (مساعد، أخبار، قصص، إعلانات)"
+    description_en: "tiny-voca-arabic v2.1: 8 MSA voices in 4 styles (assistant, news, story, promo)."
+
+  - name: tiny-voca-saudi
+    task: tts
+    engine: tiny_voca_onnx
+    repo: Messam174/tiny-voca-arabic-TTS-saudi
+    revision: 6ec34ec160c4c1d9aed056ea3bcbaaeabb570312
+    files: ["onnx/model.onnx", "onnx/model.json", "config.json"]
+    assets:
+      - url: https://github.com/abjadai/catt/releases/download/v2/ed_model_onnx.zip
+        sha256: 75d2a6360725c7e0bbb238b5a950f621fb8e30b21ad7c65e91e0f36759bcb3ce
+        unpack: zip
+        dest: catt/ed_model
+        size_mb: 86
+    dialects: [gulf]
+    languages: [ar]
+    voices: [{id: "0", name: saudi-male}]
+    options: {case_endings: false}
+    sample_rate: 24000
+    size_mb: 110
+    license: Apache-2.0
+    gated: false
+    description_ar: "صوت سعودي (رجل) مبني على tiny-voca-arabic، يقرأ بلا إعراب كما يتكلم السعوديون"
+    description_en: "Saudi male voice fine-tuned from tiny-voca-arabic; reads without MSA case endings."
+
   - name: whisper-turbo
     task: stt
     engine: faster_whisper
@@ -144,3 +198,19 @@ models:
     requires_extra: qwen
     description_ar: "نموذج Qwen3-ASR للتعرف على الكلام، أدق من Whisper في العربية ولا يحتاج إلى رمز دخول"
     description_en: "Qwen3-ASR 1.7B: more accurate than Whisper on Arabic, ungated. Needs rawi[qwen]."
+
+  # Found on Hugging Face (2026-12-03): oddadmix/whisper-large-v3-arabic-dialectal-v2 in CT2 format.
+  - name: whisper-dialectal
+    task: stt
+    engine: faster_whisper
+    repo: SohailElsek/whisper-large-v3-arabic-dialectal-v2-ct2
+    revision: ae3724b6c083d793f70c68c290a749a1a1b0d06c
+    files: ["model.bin", "config.json", "tokenizer.json", "vocabulary.json", "preprocessor_config.json"]
+    dialects: [gulf, egyptian, iraqi, levantine, maghrebi, sudanese, yemeni]
+    languages: [ar]
+    sample_rate: 16000
+    size_mb: 3090
+    license: Apache-2.0
+    gated: false
+    description_ar: "Whisper large-v3 مدرب على 13 لهجة عربية، الأدق في اللهجات (وأضعف قليلًا في الفصحى)"
+    description_en: "Whisper large-v3 fine-tuned on 13 Arabic dialects (best for dialects, weaker on MSA)."

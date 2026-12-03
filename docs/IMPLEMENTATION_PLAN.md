@@ -51,6 +51,11 @@
 - Voices: 10 preset style JSONs (`voice_styles/M1..M5, F1..F5`). Custom styles come from Supertone's paid Voice Builder (reference-audio cloning), which stays a non-goal.
 - License: model OpenRAIL-M; reference code MIT (front end vendored in `src/rawi/vendor/supertonic/`).
 
+### 1.1c TTS — more tiny-voca checkpoints (added 2026-12-03 from a wider Hub search)
+- `oddadmix/tiny-voca-arabic-v2.1` (`tiny-voca-ar-v2`): same ONNX layout and front-end fingerprint as v1, eight speakers (voice ids 0-7).
+- `Messam174/tiny-voca-arabic-TTS-saudi` (`tiny-voca-saudi`): Saudi fine-tune, same layout. The author's ONNX path reads text "colloquially" (drops the optional case endings the front end marks in `Phonemized.optional`); Rawi exposes that as the `case_endings` option, set to false for this model via the new manifest `options` field.
+- Skipped for now: tiny-voca distilled sizes (micro/nano/...), Kokoro/StyleTTS2 ONNX models (need espeak-ng, GPL), Piper/VITS dialect voices (need a new engine), cloning-based or non-commercial models.
+
 ### 1.2 STT (primary) — `CohereLabs/cohere-transcribe-arabic-07-2026`
 - 2B params, BF16, Conformer encoder-decoder. Apache‑2.0. **Gated** on Hugging Face → user must accept terms and provide `HF_TOKEN`.
 - Requires `transformers>=5.4.0`, `torch`, `soundfile`, `librosa`, `sentencepiece`, `protobuf`, `accelerate`. Verified 2026-12-03: transformers ships `CohereAsrForConditionalGeneration` natively (`models/cohere_asr`), so no `trust_remote_code`; the repo's own `modeling_*.py` files are not used. Gate type is "auto" (access granted on accepting the terms).
@@ -75,7 +80,7 @@
 
 ### 1.3 STT (fallback, ungated) — faster-whisper
 - Engine: `faster-whisper` (CTranslate2), CPU int8 on Mac/Docker.
-- Default model: `deepdml/faster-whisper-large-v3-turbo-ct2` (alias `whisper-turbo`). Also register `Systran/faster-whisper-small` (alias `whisper-small`) for low-RAM machines. Added from the Open Universal Arabic ASR Leaderboard (2026-12-03): `Systran/faster-whisper-large-v3` (`whisper-large-v3`, avg WER 36.9 vs 40.1 for turbo) and `Systran/faster-whisper-medium` (`whisper-medium`).
+- Default model: `deepdml/faster-whisper-large-v3-turbo-ct2` (alias `whisper-turbo`). Also register `Systran/faster-whisper-small` (alias `whisper-small`) for low-RAM machines. Added from the Open Universal Arabic ASR Leaderboard (2026-12-03): `Systran/faster-whisper-large-v3` (`whisper-large-v3`, avg WER 36.9 vs 40.1 for turbo) and `Systran/faster-whisper-medium` (`whisper-medium`). From the wider Hub search: `SohailElsek/whisper-large-v3-arabic-dialectal-v2-ct2` (`whisper-dialectal`, 13 Arabic dialects).
 - Purpose: works out of the box without an HF token; proves the multi-engine design.
 
 ---

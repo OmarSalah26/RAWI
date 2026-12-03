@@ -109,11 +109,15 @@ class TinyVocaEngine(TTSEngine):
         warnings.append(f"unknown voice '{voice}', using the default voice")
         return 0
 
-    def _phonemize(self, piece: str) -> Any | None:
+    def _phonemize(self, piece: str, case_endings: bool = True) -> Any | None:
         try:
-            return self._front.phonemize(piece)
+            ph = self._front.phonemize(piece)
         except self._front.NothingToPronounce:
             return None
+        if not case_endings and getattr(ph, "optional", None):
+            # Dialect reading: drop the optional MSA case endings (i'rab, tanween) inside a phrase.
+            ph = self._front.drop(ph, [i for i, o in enumerate(ph.optional) if o])
+        return ph
 
     def _run(
         self, phones: Any, voice: int, speed: float, pitch_shift: float, pitch_range: float
@@ -144,11 +148,12 @@ class TinyVocaEngine(TTSEngine):
         pitch: float,
         prange: float,
         warnings: list[str],
+        case_endings: bool = True,
     ) -> list[npt.NDArray[np.float32]]:
         cache: dict[str, Any] = {}
 
         def measure(piece: str) -> int | None:
-            ph = cache.get(piece) or self._phonemize(piece)
+            ph = cache.get(piece) or self._phonemize(piece, case_endings)
             if ph is None:
                 return None
             cache[piece] = ph
@@ -196,13 +201,18 @@ class TinyVocaEngine(TTSEngine):
         sentences, vid = self._prepare(text, voice, speed, warnings)
         pitch = float(opts.get("pitch_shift", 0.0))
         prange = float(opts.get("pitch_range", 1.0))
+        case_endings = _as_bool(
+            opts.get("case_endings", self.spec.options.get("case_endings", True))
+        )
         gap = np.zeros(
             int(opts.get("silence_ms", DEFAULT_SILENCE_MS) * self.sample_rate / 1000),
             dtype=np.float32,
         )
         produced = False
         for i, sentence in enumerate(sentences):
-            waves = self._sentence_audio(sentence, vid, speed, pitch, prange, warnings)
+            waves = self._sentence_audio(
+                sentence, vid, speed, pitch, prange, warnings, case_endings
+            )
             if not waves:
                 continue
             produced = True
@@ -227,6 +237,12 @@ class TinyVocaEngine(TTSEngine):
         audio = _limit(np.concatenate([c.audio for c in chunks]))
         warnings = [w for c in chunks for w in c.warnings]
         return SpeechResult(audio, self.sample_rate, warnings)
+
+
+def _as_bool(value: Any) -> bool:
+    if isinstance(value, str):
+        return value.strip().lower() not in ("0", "false", "no", "off")
+    return bool(value)
 
 
 def _limit(audio: npt.NDArray[np.float32]) -> npt.NDArray[np.float32]:

@@ -20,6 +20,16 @@ All notable changes to this project are documented here. The format follows
   the new `rawi[qwen]` extra with `transformers>=5.13`). Forced or auto-detected language,
   recordings split at quiet points into pieces of at most 60 s, CUDA → MPS → CPU fallback.
   CI job `integration / qwen3-asr` installs CPU torch and runs the round trip.
+- Second batch from a wider Hugging Face search, all on existing engines, Apache-2.0, ungated:
+  - `tiny-voca-ar-v2` (`oddadmix/tiny-voca-arabic-v2.1`, ~110 MB): eight MSA voices (`a000`,
+    `am6`, `nf2`, `nm2`, `sf1`, `sm3`, `pf4`, `pm2`, or `0`-`7`), same front end as `tiny-voca-ar`.
+  - `tiny-voca-saudi` (`Messam174/tiny-voca-arabic-TTS-saudi`): Saudi dialect, one male voice.
+  - `whisper-dialectal` (`SohailElsek/whisper-large-v3-arabic-dialectal-v2-ct2`, ~3.1 GB): CT2
+    conversion of `oddadmix/whisper-large-v3-arabic-dialectal-v2`, fine-tuned on 13 dialects.
+  - New manifest field `options` (per-model engine defaults) and tiny-voca option `case_endings`
+    (default true). `tiny-voca-saudi` sets it to false, which drops the optional MSA case endings
+    the way the model author's dialect ("colloquial") reading does. Per call it can be overridden.
+    The author's pitch smoothing (PyTorch path only) and denoising are not ported.
 - `whisper-small` is now pinned to a commit SHA; a test checks every built-in model is pinned.
 
 ### M5 — Packaging: Docker + macOS

@@ -67,7 +67,7 @@ def test_pull_list_show_rm(fake_pull: list[str]) -> None:
 def test_unknown_model_error_has_fix() -> None:
     r = runner.invoke(app, ["pull", "tiny-voca"])
     assert r.exit_code == 1
-    assert "Did you mean: tiny-voca-ar?" in r.output
+    assert "Did you mean: tiny-voca-ar," in r.output
     assert "rawi models available" in r.output
 
 
@@ -83,12 +83,15 @@ def test_models_available_lists_all() -> None:
     for name in (
         "tiny-voca-ar",
         "supertonic-3",
+        "tiny-voca-ar-v2",
+        "tiny-voca-saudi",
         "whisper-turbo",
         "whisper-small",
         "whisper-large-v3",
         "whisper-medium",
         "cohere-ar",
         "qwen3-asr",
+        "whisper-dialectal",
     ):
         assert name in r.output
 

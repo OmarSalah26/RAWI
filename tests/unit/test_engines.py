@@ -173,3 +173,52 @@ def test_load_reads_budget_from_model_json(tmp_path: Path, monkeypatch: pytest.M
     assert e.loaded
     e.unload()
     assert not e.loaded
+
+
+class _OptionalFront(FakeFront):
+    """Marks every other phoneme as an optional case ending, like the real front end."""
+
+    def phonemize(self, piece: str) -> Any:
+        from rawi.vendor.tiny_voca_ar.text import Phonemized
+
+        n = len([c for c in piece if "ء" <= c <= "ي"])
+        if not n:
+            raise self.NothingToPronounce
+        return Phonemized(("a",) * n, (41,) * n, (0,) * n, (), tuple(i % 2 for i in range(n)), ())
+
+    @staticmethod
+    def drop(ph: Any, remove: list[int]) -> Any:
+        from rawi.vendor.tiny_voca_ar.text import drop
+
+        return drop(ph, remove)
+
+
+@pytest.mark.parametrize(
+    ("name", "kwargs", "expected"),
+    [
+        ("tiny-voca-ar", {}, 7),  # MSA: case endings kept
+        ("tiny-voca-saudi", {}, 4),  # manifest option case_endings: false
+        ("tiny-voca-saudi", {"case_endings": True}, 7),  # per-call override
+        ("tiny-voca-ar", {"case_endings": "false"}, 4),
+    ],
+)
+def test_case_endings_option(
+    tmp_path: Path, name: str, kwargs: dict[str, Any], expected: int
+) -> None:
+    from rawi.vendor.tiny_voca_ar import numbers
+
+    e = TinyVocaEngine(Registry.load().get(name), tmp_path)
+    e._session = FakeSession()
+    e._front = _OptionalFront()
+    e._numbers = numbers
+    e.loaded = True
+    e.synthesize("مرحباكم", **kwargs)  # 7 letters
+    assert e._session.calls == [expected]
+
+
+def test_v2_voices_map_to_ids(tmp_path: Path) -> None:
+    spec = Registry.load().get("tiny-voca-ar-v2")
+    e = TinyVocaEngine(spec, tmp_path)
+    assert [v.name for v in spec.voices][:2] == ["a000", "am6"]
+    assert e.resolve_voice("pm2", []) == 7
+    assert e.resolve_voice("3", []) == 3

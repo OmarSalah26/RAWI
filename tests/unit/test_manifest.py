@@ -14,12 +14,15 @@ def test_builtin_manifest_is_valid() -> None:
     assert names == [
         "tiny-voca-ar",
         "supertonic-3",
+        "tiny-voca-ar-v2",
+        "tiny-voca-saudi",
         "whisper-turbo",
         "whisper-small",
         "whisper-large-v3",
         "whisper-medium",
         "cohere-ar",
         "qwen3-asr",
+        "whisper-dialectal",
     ]
     assert m.default_tts == "tiny-voca-ar"
     assert m.default_stt == "whisper-turbo"
