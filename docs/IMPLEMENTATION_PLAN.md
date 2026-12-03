@@ -26,7 +26,8 @@
 
 ### 1.1 TTS — `oddadmix/tiny-voca-arabic`
 - MSA only, one synthetic voice `a000` (voice id `0`). ~4.5M params, ~21 MB ONNX. Apache‑2.0.
-- Files: `onnx/model.onnx`, PyTorch `tiny-voca-arabic.pt`, Arabic front-end code in `code/`. The **full front end (incl. CATT diacritizer)** lives in the model's demo Space: `app.py`, `tiny_voca_ar/`, `catt_tashkeel/`. → Locate that Space from the model card links and vendor what is needed (see M2).
+- Files (verified 2026-12-03, commit `a0123ed`): `onnx/model.onnx`, `onnx/model.json` (holds `sample_rate`, `max_tokens`), `config.json`, `model.safetensors`, PyTorch `tiny-voca-arabic.pt`, Arabic front-end code in `code/`, `samples/*.wav`. The **full front end (incl. CATT diacritizer)** lives in the demo Space `oddadmix/tiny-voca-arabic` (commit `64e3e2a`): `app.py`, `tiny_voca_ar/`, `catt_tashkeel/` (Apache-2.0). Vendor what is needed (see M2).
+- CATT is **ONNX-only** (Space deps: `onnxruntime`, `numpy`, `tqdm`), so the base install stays torch-free. Its weights are not on Hugging Face: they come from GitHub releases `abjadai/catt` v2 (`ed_model_onnx.zip`, encoder + decoder ONNX). The manifest needs a URL asset type for them (M1).
 - Pipeline: `expand_numbers` → CATT diacritization (automatic; manual tashkeel allowed) → rule-based phonemizer (49 symbols) → acoustic model + source-filter synth (no vocoder).
 - Input: Latin script, emoji, symbols (except digits and `%`) are skipped. **Max 500 phonemes per call (~32 s)** → must split long text into sentences.
 - Output: **24 kHz mono float32** numpy array.
@@ -160,8 +161,9 @@ models:
     engine: tiny_voca_onnx
     repo: oddadmix/tiny-voca-arabic
     revision: main            # pin to a commit sha once verified
-    files: ["onnx/model.onnx", "config.json"]   # allow_patterns for snapshot_download; adjust after inspecting repo
-    extra_assets: []          # e.g. CATT weights if hosted separately (fill in during M2)
+    files: ["onnx/model.onnx", "onnx/model.json", "config.json"]   # allow_patterns for snapshot_download (verified)
+    extra_assets:             # non-HF downloads (url + sha256 + unpack)
+      - {url: "https://github.com/abjadai/catt/releases/download/v2/ed_model_onnx.zip", unpack: zip, dest: catt/ed_model}
     dialects: [msa]
     languages: [ar]
     voices: [{id: "0", name: "a000"}]
@@ -245,7 +247,7 @@ class STTEngine(Engine):
 ### 4.5 Text handling for TTS (`text/arabic.py`)
 - Normalize: Unicode NFC, unify Arabic/Persian digits, strip tatweel, collapse whitespace.
 - Split into sentences on `. ! ? ؟ ، ؛ … \n` (keep punctuation for prosody).
-- Phoneme-budget chunking: after phonemizing, if a sentence exceeds **480 phonemes** (safety margin under 500), split further on commas / word boundaries.
+- Phoneme-budget chunking: after phonemizing, if a sentence exceeds the budget (`max_tokens - 12` from `onnx/model.json`, as the demo does; ~480), split further on commas / word boundaries.
 - Concatenate chunk audio with a short silence (150 ms default, configurable).
 - Warn (log + `X-Rawi-Warnings` header) when non-Arabic text was skipped.
 
@@ -375,7 +377,7 @@ Each milestone ends with: tests green (`uv run pytest -m "not slow"`), `ruff che
 ## 8. Risks & mitigations
 | Risk | Mitigation |
 |---|---|
-| CATT front end drags in torch / heavy deps | Make diacritizer optional; ONNX export if feasible; accept pre-diacritized input |
+| CATT front end drags in torch / heavy deps | Resolved: CATT runs on onnxruntime only (verified 2026-12-03) |
 | Cohere model is gated & 2B (slow on CPU, MPS ops unsupported) | Default STT = ungated whisper-turbo; Cohere opt-in; MPS→CPU fallback |
 | Cohere hallucinates on silence | Silence trim now, Silero VAD later |
 | tiny-voca is MSA-only, one voice | Document clearly; manifest supports more TTS models later (dialect TTS is the roadmap) |
