@@ -116,3 +116,26 @@ class FfmpegRequiredError(RawiError):
             fix="brew install ffmpeg  (macOS)  or  apt-get install ffmpeg  (Debian/Ubuntu)",
         )
         self.fmt = fmt
+
+
+class ManifestError(RawiError):
+    """A manifest file is not valid YAML or does not match the schema."""
+
+    http_status = 500
+    error_type = "server_error"
+    code = "invalid_manifest"
+
+    def __init__(self, source: str, detail: str) -> None:
+        super().__init__(
+            f"The model manifest {source} is invalid:\n{detail}",
+            fix=f"Fix or remove {source} (see docs/MODELS.md for the schema)",
+        )
+        self.source = source
+
+
+class DownloadError(RawiError):
+    """A download failed (network, checksum, or an unexpected server answer)."""
+
+    http_status = 502
+    error_type = "server_error"
+    code = "download_failed"
