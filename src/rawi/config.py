@@ -54,6 +54,7 @@ class Settings(BaseSettings):
     max_upload_mb: int = Field(default=100, ge=1)
     log_level: LogLevel = "INFO"
     threads: int = Field(default=0, ge=0)  # CPU threads per engine; 0 = auto
+    num_parallel: int = Field(default=1, ge=1)  # concurrent requests per loaded model
 
     # Not RAWI_-prefixed: these follow the conventions of the tools they belong to.
     hf_token: str | None = Field(

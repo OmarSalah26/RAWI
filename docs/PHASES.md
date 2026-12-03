@@ -98,6 +98,8 @@ This turns milestones M0 to M7 from the implementation plan into phases with ord
 
 **Deliverables:** OpenAI-compatible local server. **Accept:** both SDK calls work; second request has no load delay; model unloads after keep_alive.
 
+**Status:** done (see CHANGELOG, M4).
+
 ## M5: Packaging, Docker and macOS (about 1 day)
 
 **Depends on:** M4.

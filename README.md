@@ -9,13 +9,26 @@ Fully local: no audio leaves your machine.
 
 ## Quick start
 
-_Coming in M2–M4._
-
 ```bash
 rawi pull tiny-voca-ar
+rawi pull whisper-turbo
 rawi run tiny-voca-ar "مرحبًا بكم في راوي" -o hello.wav
-rawi serve
+rawi run whisper-turbo hello.wav
+rawi serve            # http://127.0.0.1:11435/v1
 ```
+
+Any OpenAI SDK works by changing the base URL:
+
+```python
+from openai import OpenAI
+
+client = OpenAI(base_url="http://127.0.0.1:11435/v1", api_key="unused")
+client.audio.speech.create(model="tiny-voca-ar", voice="alloy", input="مرحبا").write_to_file("out.wav")
+print(client.audio.transcriptions.create(model="whisper-1", file=open("out.wav", "rb")).text)
+```
+
+`rawi ps` shows loaded models. Models load on first use and unload after `RAWI_KEEP_ALIVE`
+(default `5m`; per request with `keep_alive`).
 
 ## Development
 
