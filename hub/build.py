@@ -1,0 +1,224 @@
+"""Render the model registry (src/rawi/registry/models.yaml) into a static, bilingual site.
+
+    uv run python hub/build.py [--out hub/_site]
+
+Writes ``index.html`` (one card per model, Arabic + English, RTL-aware) and ``models.json``.
+Optional benchmark numbers are read from ``hub/benchmarks.json``:
+``{"<model>": {"rtf": 0.12, "machine": "M2 Pro, CPU"}}``.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+from datetime import datetime, timezone
+from html import escape
+from pathlib import Path
+from typing import Any
+
+from rawi import __version__
+from rawi.registry.manifest import ModelSpec, builtin_manifest
+
+HERE = Path(__file__).resolve().parent
+REPO_URL = "https://github.com/OmarSalah26/RAWI"
+
+TASKS = {
+    "tts": ("Text to speech", "تحويل النص إلى كلام"),
+    "stt": ("Speech to text", "تحويل الكلام إلى نص"),
+}
+DIALECTS = {
+    "msa": ("MSA", "الفصحى"),
+    "gulf": ("Gulf", "الخليجية"),
+    "egyptian": ("Egyptian", "المصرية"),
+    "levantine": ("Levantine", "الشامية"),
+    "maghrebi": ("Maghrebi", "المغاربية"),
+}
+
+
+def _size(mb: int | None) -> str:
+    if not mb:
+        return "?"
+    return f"{mb / 1000:.1f} GB" if mb >= 1000 else f"{mb} MB"
+
+
+def _install(spec: ModelSpec) -> str:
+    lines = []
+    if spec.requires_extra:
+        lines.append(f'uv tool install "rawi[{spec.requires_extra}] @ git+{REPO_URL}"')
+    if spec.gated:
+        lines.append("export HF_TOKEN=hf_...   # after accepting the model terms")
+    lines.append(f"rawi pull {spec.name}")
+    return "\n".join(lines)
+
+
+def _languages(spec: ModelSpec) -> str:
+    langs = ["multilingual" if lang == "*" else lang for lang in spec.languages]
+    return ", ".join(langs) or "?"
+
+
+def card(spec: ModelSpec, bench: dict[str, Any] | None) -> str:
+    task_en, task_ar = TASKS[spec.task]
+    dialects = spec.dialects or []
+    dialect_chips = "".join(
+        f'<span class="chip">{escape(DIALECTS.get(d, (d, d))[0])} · '
+        f'<bdi lang="ar">{escape(DIALECTS.get(d, (d, d))[1])}</bdi></span>'
+        for d in dialects
+    )
+    badges = [f'<span class="badge {spec.task}">{escape(task_en)}</span>']
+    if spec.gated:
+        badges.append('<span class="badge gated" title="Requires accepting terms">Gated</span>')
+    if spec.requires_extra:
+        badges.append(f'<span class="badge extra">rawi[{escape(spec.requires_extra)}]</span>')
+    rtf = f"{bench['rtf']:.2f}× real time" if bench and "rtf" in bench else "not measured yet"
+    if bench and bench.get("machine"):
+        rtf += f" ({escape(str(bench['machine']))})"
+    revision = spec.revision if len(spec.revision) < 40 else spec.revision[:7]
+    return f"""
+<article class="card" data-task="{spec.task}" id="{escape(spec.name)}">
+  <header>
+    <h2><a href="#{escape(spec.name)}">{escape(spec.name)}</a></h2>
+    <div class="badges">{"".join(badges)}</div>
+  </header>
+  <p class="desc">{escape(spec.description_en or "")}</p>
+  <p class="desc" lang="ar" dir="rtl">{escape(spec.description_ar or "")}</p>
+  {f'<div class="chips">{dialect_chips}</div>' if dialect_chips else ""}
+  <dl>
+    <dt>Task · <bdi lang="ar">المهمة</bdi></dt><dd>{escape(task_en)} · <bdi lang="ar">{escape(task_ar)}</bdi></dd>
+    <dt>Languages</dt><dd>{escape(_languages(spec))}</dd>
+    <dt>Size · <bdi lang="ar">الحجم</bdi></dt><dd>{escape(_size(spec.size_mb))}</dd>
+    <dt>License · <bdi lang="ar">الترخيص</bdi></dt><dd>{escape(spec.license or "see model card")}</dd>
+    <dt>Source</dt><dd><a href="https://huggingface.co/{escape(spec.repo)}">{escape(spec.repo)}</a> @ <code>{escape(revision)}</code></dd>
+    <dt>Speed</dt><dd>{rtf}</dd>
+  </dl>
+  <pre><code>{escape(_install(spec))}</code></pre>
+</article>"""
+
+
+PAGE = """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rawi models · نماذج راوي</title>
+<meta name="description" content="Arabic speech models you can run locally with Rawi.">
+<style>
+:root {{
+  --bg: #fbfaf7; --fg: #1d1b16; --muted: #6b665c; --card: #ffffff; --line: #e6e1d6;
+  --accent: #0f6e56; --tts: #0f6e56; --stt: #3b5bab; --warn: #9a5b00;
+}}
+@media (prefers-color-scheme: dark) {{
+  :root {{ --bg: #15140f; --fg: #ece8de; --muted: #a29d91; --card: #1f1d17; --line: #34312a;
+          --accent: #5cc8a8; --tts: #5cc8a8; --stt: #8ea8ff; --warn: #e3a948; }}
+}}
+* {{ box-sizing: border-box; }}
+body {{ margin: 0; background: var(--bg); color: var(--fg);
+       font: 16px/1.55 system-ui, -apple-system, "Segoe UI", "Noto Sans Arabic", sans-serif; }}
+[lang="ar"] {{ font-family: "Noto Naskh Arabic", "Geeza Pro", "Noto Sans Arabic", serif; }}
+main, header.site, footer {{ max-width: 1100px; margin: 0 auto; padding: 0 20px; }}
+header.site {{ padding-top: 48px; padding-bottom: 8px; }}
+header.site h1 {{ margin: 0; font-size: 2rem; }}
+header.site h1 bdi {{ color: var(--muted); font-weight: 400; }}
+header.site p {{ color: var(--muted); max-width: 70ch; }}
+nav.filters {{ display: flex; gap: 8px; margin: 16px 0 24px; flex-wrap: wrap; }}
+nav.filters button {{ border: 1px solid var(--line); background: var(--card); color: var(--fg);
+  padding: 6px 14px; border-radius: 999px; cursor: pointer; font: inherit; }}
+nav.filters button[aria-pressed="true"] {{ border-color: var(--accent); color: var(--accent); }}
+.grid {{ display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }}
+.card {{ background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px;
+        display: flex; flex-direction: column; gap: 6px; }}
+.card header {{ display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+               flex-wrap: wrap; }}
+.card h2 {{ margin: 0; font-size: 1.15rem; font-family: ui-monospace, Menlo, monospace; }}
+.card h2 a {{ color: inherit; text-decoration: none; }}
+.desc {{ margin: 0; }}
+.desc[lang="ar"] {{ color: var(--muted); }}
+.badges, .chips {{ display: flex; gap: 6px; flex-wrap: wrap; }}
+.badge, .chip {{ font-size: .78rem; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); }}
+.badge.tts {{ color: var(--tts); border-color: currentColor; }}
+.badge.stt {{ color: var(--stt); border-color: currentColor; }}
+.badge.gated, .badge.extra {{ color: var(--warn); border-color: currentColor; }}
+dl {{ display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; margin: 8px 0;
+     font-size: .9rem; }}
+dt {{ color: var(--muted); }}
+dd {{ margin: 0; overflow-wrap: anywhere; }}
+a {{ color: var(--accent); }}
+pre {{ margin: auto 0 0; background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+      padding: 10px 12px; overflow-x: auto; font-size: .85rem; }}
+footer {{ color: var(--muted); font-size: .85rem; padding-top: 32px; padding-bottom: 48px; }}
+</style>
+</head>
+<body>
+<header class="site">
+  <h1>Rawi models · <bdi lang="ar">نماذج راوي</bdi></h1>
+  <p>Arabic speech models you can run on your own machine with
+  <a href="{repo}">Rawi</a>: <code>rawi pull</code> a model, then use it from the terminal or any
+  OpenAI-compatible app. No audio leaves your computer.</p>
+  <p lang="ar" dir="rtl">نماذج كلام عربية تعمل على جهازك مباشرة عبر راوي، دون أن يغادر أي صوت حاسوبك.</p>
+  <nav class="filters" aria-label="Filter by task">
+    <button type="button" data-filter="all" aria-pressed="true">All · الكل</button>
+    <button type="button" data-filter="tts" aria-pressed="false">Text to speech · نص إلى كلام</button>
+    <button type="button" data-filter="stt" aria-pressed="false">Speech to text · كلام إلى نص</button>
+  </nav>
+</header>
+<main><div class="grid">{cards}
+</div></main>
+<footer>
+  {count} models · generated from <a href="{repo}/blob/main/src/rawi/registry/models.yaml">models.yaml</a>
+  by Rawi {version} on {date} · <a href="models.json">models.json</a> ·
+  <a href="{repo}/blob/main/docs/MODELS.md">Add a model</a><br>
+  Audio generated by text-to-speech models is synthetic; tell your listeners.
+</footer>
+<script>
+document.querySelectorAll("nav.filters button").forEach((btn) => {{
+  btn.addEventListener("click", () => {{
+    const f = btn.dataset.filter;
+    document.querySelectorAll("nav.filters button").forEach((b) =>
+      b.setAttribute("aria-pressed", String(b === btn)));
+    document.querySelectorAll(".card").forEach((c) => {{
+      c.hidden = f !== "all" && c.dataset.task !== f;
+    }});
+  }});
+}});
+</script>
+</body>
+</html>
+"""
+
+
+def build(out: Path, benchmarks: dict[str, Any] | None = None) -> list[ModelSpec]:
+    manifest = builtin_manifest()
+    specs = sorted(manifest.models, key=lambda s: (s.task != "tts", s.name))
+    bench = benchmarks or {}
+    out.mkdir(parents=True, exist_ok=True)
+    html = PAGE.format(
+        cards="".join(card(s, bench.get(s.name)) for s in specs),
+        count=len(specs),
+        repo=REPO_URL,
+        version=__version__,
+        date=datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+    )
+    (out / "index.html").write_text(html, encoding="utf-8")
+    data = {
+        "default_tts": manifest.default_tts,
+        "default_stt": manifest.default_stt,
+        "models": [{**s.model_dump(mode="json"), "benchmark": bench.get(s.name)} for s in specs],
+    }
+    (out / "models.json").write_text(
+        json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    (out / ".nojekyll").write_text("", encoding="utf-8")
+    return specs
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--out", type=Path, default=HERE / "_site")
+    args = parser.parse_args()
+    bench_file = HERE / "benchmarks.json"
+    bench = json.loads(bench_file.read_text(encoding="utf-8")) if bench_file.is_file() else None
+    specs = build(args.out, bench)
+    print(f"Wrote {args.out / 'index.html'} ({len(specs)} models)")
+
+
+if __name__ == "__main__":
+    main()

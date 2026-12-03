@@ -353,6 +353,7 @@ Each milestone ends with: tests green (`uv run pytest -m "not slow"`), `ruff che
 - Hugging Face org (e.g. `rawi-ai`, check availability): README describing curated models; later host mirrored/converted weights there.
 - README: quick start in 3 commands, Open WebUI setup (TTS/STT engine = OpenAI, base URL `http://host:11435/v1`), synthetic-voice disclosure.
 - **Accept:** a new contributor can add a model by following `MODELS.md` alone.
+- *Implemented notes:* hub renders with plain string templates (no Jinja); `tests/unit/test_docs.py` executes the MODELS.md examples; HF org card drafted in `hub/huggingface/README.md` (org creation and enabling Pages are owner steps).
 
 ### M7 — Stretch: Ollama voice pipeline (1–2 days, only after M0–M6)
 - `integrations/ollama.py`: call Ollama `/api/chat` (`OLLAMA_HOST`, default `http://localhost:11434`) with an Arabic LLM (user-chosen, e.g. a Jais/Fanar build available in Ollama).

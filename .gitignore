@@ -16,3 +16,6 @@ htmlcov/
 *.pt
 /models/
 .DS_Store
+
+# generated model hub
+hub/_site/
