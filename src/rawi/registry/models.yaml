@@ -127,3 +127,20 @@ models:
     requires_extra: cohere
     description_ar: "أدق نموذج للتعرف على الكلام العربي ولهجاته (يتطلب قبول الشروط)"
     description_en: "Cohere Transcribe Arabic: best Arabic accuracy. Gated, needs rawi[cohere]."
+
+  # From the Open Universal Arabic ASR Leaderboard (avg WER 33.36: better than whisper-large-v3).
+  - name: qwen3-asr
+    task: stt
+    engine: qwen3_asr
+    repo: Qwen/Qwen3-ASR-1.7B-hf
+    revision: bcd2b5b7f32b480ab5790554cfa8347f246a14f3   # verified 2026-12-03
+    files: ["*.json", "chat_template.jinja", "model.safetensors"]
+    languages: [ar, en, fr, de, es, it, pt, ru, tr, fa, hi, zh, yue, ja, ko, id, ms, nl, sv, da,
+                fi, pl, cs, fil, el, hu, mk, ro, th, vi]
+    sample_rate: 16000
+    size_mb: 4090
+    license: Apache-2.0
+    gated: false
+    requires_extra: qwen
+    description_ar: "نموذج Qwen3-ASR للتعرف على الكلام، أدق من Whisper في العربية ولا يحتاج إلى رمز دخول"
+    description_en: "Qwen3-ASR 1.7B: more accurate than Whisper on Arabic, ungated. Needs rawi[qwen]."

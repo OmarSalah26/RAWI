@@ -31,7 +31,8 @@ def test_factory_imports_no_torch() -> None:
     code = (
         "import sys\n"
         "from rawi.engines.factory import engine_class\n"
-        "names = ('tiny_voca_onnx', 'supertonic_onnx', 'faster_whisper', 'cohere_asr')\n"
+        "names = ('tiny_voca_onnx', 'supertonic_onnx', 'faster_whisper', 'cohere_asr',"
+        " 'qwen3_asr')\n"
         "[engine_class(n) for n in names]\n"
         "print([m for m in ('torch', 'transformers', 'faster_whisper', 'onnxruntime')"
         " if m in sys.modules])\n"

@@ -68,6 +68,11 @@
 - Limits: no language auto-detect (pass `language`, default `"ar"`; `"en"` supported), no timestamps, no diarization, hallucinates on silence/noise → **put Silero VAD (or energy gate) in front** (M3 stretch; at minimum trim leading/trailing silence).
 - Apple Silicon: no official guidance. Try `mps` with `PYTORCH_ENABLE_MPS_FALLBACK=1`; fall back to CPU automatically if load or a smoke inference fails. Make device configurable (`auto|cpu|mps`).
 
+### 1.2b STT — `Qwen/Qwen3-ASR-1.7B-hf` (added 2026-12-03 from the Arabic ASR leaderboard, avg WER 33.36)
+- transformers-native since 5.13 (`AutoModelForMultimodalLM`, `processor.apply_transcription_request(audio, language=...)`, `processor.decode(..., return_format="parsed")`). Optional extra `rawi[qwen]`.
+- Language: forced by prefilling `language <Name><asr_text>`, or auto-detected when `None`. Apache-2.0, ungated, ~4.1 GB.
+- The feature extractor does not truncate at 30 s, but Rawi still cuts audio into ≤60 s pieces at quiet points to bound memory. No timestamps (that needs Qwen3-ForcedAligner, which has no Arabic).
+
 ### 1.3 STT (fallback, ungated) — faster-whisper
 - Engine: `faster-whisper` (CTranslate2), CPU int8 on Mac/Docker.
 - Default model: `deepdml/faster-whisper-large-v3-turbo-ct2` (alias `whisper-turbo`). Also register `Systran/faster-whisper-small` (alias `whisper-small`) for low-RAM machines. Added from the Open Universal Arabic ASR Leaderboard (2026-12-03): `Systran/faster-whisper-large-v3` (`whisper-large-v3`, avg WER 36.9 vs 40.1 for turbo) and `Systran/faster-whisper-medium` (`whisper-medium`).

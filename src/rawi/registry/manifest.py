@@ -17,6 +17,7 @@ Task = Literal["tts", "stt"]
 #: Python modules that must be importable for each optional extra.
 EXTRA_MODULES: dict[str, tuple[str, ...]] = {
     "cohere": ("torch", "transformers", "librosa", "sentencepiece"),
+    "qwen": ("torch", "transformers"),
 }
 
 

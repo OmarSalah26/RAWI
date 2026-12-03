@@ -19,5 +19,6 @@ completed as each component lands (see CHANGELOG.md).
   Text front-end code from supertone-inc/supertonic (MIT, Copyright (c) 2025 Supertone Inc.)
   vendored in src/rawi/vendor/supertonic/; weights downloaded by `rawi pull`.
 - Cohere Transcribe Arabic (CohereLabs/cohere-transcribe-arabic-07-2026), Apache-2.0
+- Qwen3-ASR (Qwen/Qwen3-ASR-1.7B-hf), Apache-2.0
 - faster-whisper (SYSTRAN/faster-whisper), MIT
 - faster-whisper-large-v3-turbo-ct2 (deepdml), MIT

@@ -19,6 +19,7 @@ def test_builtin_manifest_is_valid() -> None:
         "whisper-large-v3",
         "whisper-medium",
         "cohere-ar",
+        "qwen3-asr",
     ]
     assert m.default_tts == "tiny-voca-ar"
     assert m.default_stt == "whisper-turbo"

@@ -15,6 +15,11 @@ All notable changes to this project are documented here. The format follows
   `steps` (default 8) and `seed` options, numbers spelled out for Arabic, text chunked at
   300 characters. Front end vendored from `supertone-inc/supertonic` (MIT); weights OpenRAIL-M,
   ~400 MB. Custom voice styles (voice cloning) are not supported.
+- New STT model `qwen3-asr` (`Qwen/Qwen3-ASR-1.7B-hf`, Apache-2.0, ungated, ~4.1 GB; avg WER
+  33.36 on the Arabic ASR leaderboard) on a new `qwen3_asr` engine (transformers-native, needs
+  the new `rawi[qwen]` extra with `transformers>=5.13`). Forced or auto-detected language,
+  recordings split at quiet points into pieces of at most 60 s, CUDA → MPS → CPU fallback.
+  CI job `integration / qwen3-asr` installs CPU torch and runs the round trip.
 - `whisper-small` is now pinned to a commit SHA; a test checks every built-in model is pinned.
 
 ### M5 — Packaging: Docker + macOS

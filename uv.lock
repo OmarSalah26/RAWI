@@ -3429,10 +3429,19 @@ dev = [
     { name = "ruff" },
     { name = "types-pyyaml" },
 ]
+qwen = [
+    { name = "accelerate", version = "1.15.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "accelerate", version = "1.16.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+    { name = "torch", version = "2.14.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "torch", version = "2.15.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+    { name = "transformers", version = "5.20.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "transformers", version = "5.25.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+]
 
 [package.metadata]
 requires-dist = [
     { name = "accelerate", marker = "extra == 'cohere'", specifier = ">=1.0" },
+    { name = "accelerate", marker = "extra == 'qwen'", specifier = ">=1.0" },
     { name = "fastapi", specifier = ">=0.115" },
     { name = "faster-whisper", specifier = ">=1.1" },
     { name = "httpx", specifier = ">=0.27" },
@@ -3450,6 +3459,7 @@ requires-dist = [
     { name = "python-multipart", specifier = ">=0.0.9" },
     { name = "pyyaml", specifier = ">=6.0" },
     { name = "rawi", extras = ["cohere"], marker = "extra == 'all'" },
+    { name = "rawi", extras = ["qwen"], marker = "extra == 'all'" },
     { name = "rich", specifier = ">=13.7" },
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.6" },
     { name = "sentencepiece", marker = "extra == 'cohere'", specifier = ">=0.2" },
@@ -3457,12 +3467,14 @@ requires-dist = [
     { name = "soxr", specifier = ">=0.4" },
     { name = "tomli", marker = "python_full_version < '3.11'", specifier = ">=2.0" },
     { name = "torch", marker = "extra == 'cohere'", specifier = ">=2.4" },
+    { name = "torch", marker = "extra == 'qwen'", specifier = ">=2.4" },
     { name = "transformers", marker = "extra == 'cohere'", specifier = ">=5.4.0" },
+    { name = "transformers", marker = "extra == 'qwen'", specifier = ">=5.13.0" },
     { name = "typer", specifier = ">=0.12" },
     { name = "types-pyyaml", marker = "extra == 'dev'" },
     { name = "uvicorn", specifier = ">=0.30" },
 ]
-provides-extras = ["cohere", "dev", "all"]
+provides-extras = ["cohere", "qwen", "dev", "all"]
 
 [[package]]
 name = "regex"
