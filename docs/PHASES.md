@@ -35,7 +35,7 @@ This turns milestones M0 to M7 from the implementation plan into phases with ord
 2. `config.py` with pydantic-settings for all `RAWI_*` vars plus `HF_TOKEN`, `OLLAMA_HOST`; env overrides `~/.rawi/config.toml`. Rich logging.
 3. `errors.py`: `RawiError` with message, fix command, HTTP status, OpenAI type and code; subclasses for not found, not pulled, missing extra, gated, bad audio, ffmpeg required.
 4. `cli.py` with `version`, no heavy top-level imports.
-5. ruff, mypy, pytest (`slow` marker) config; CI on ubuntu-latest and macos-14.
+5. ruff, mypy, pytest (`slow` marker) config; CI on ubuntu-latest and macos-latest (Apple Silicon; the macos-14 runner is no longer supported).
 6. LICENSE, NOTICE stub, README skeleton (EN + AR), CHANGELOG.
 
 **Deliverables:** installable package, CI workflow. **Accept:** `uv run rawi version` prints the version; a test proves `rawi --help` imports no torch, onnxruntime, faster_whisper or transformers; CI green.

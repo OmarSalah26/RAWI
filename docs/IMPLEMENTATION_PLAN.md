@@ -303,7 +303,7 @@ Each milestone ends with: tests green (`uv run pytest -m "not slow"`), `ruff che
 ### M0 — Scaffold (½ day)
 - `uv init` src layout, `pyproject.toml` with extras, entry point `rawi = "rawi.cli:app"`.
 - Typer app with `version`; `config.py`; logging setup (Rich handler).
-- ruff/mypy/pytest config; GitHub Actions CI (ubuntu + macos-14, Python 3.11) running non-slow tests.
+- ruff/mypy/pytest config; GitHub Actions CI (ubuntu + macos-latest Apple Silicon, Python 3.11; macos-14 runner no longer supported) running non-slow tests.
 - LICENSE (Apache-2.0), NOTICE stub, README skeleton (EN + AR).
 - **Accept:** `uv run rawi version` prints version; CI green.
 

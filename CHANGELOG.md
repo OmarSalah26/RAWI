@@ -10,7 +10,7 @@ All notable changes to this project are documented here. The format follows
 - `rawi version` command; Typer CLI with no heavy imports at startup.
 - Settings via `RAWI_*` env vars and `~/.rawi/config.toml` (env wins), plus `HF_TOKEN` and `OLLAMA_HOST`.
 - Typed errors with fix commands and OpenAI-shaped JSON rendering.
-- ruff, mypy, pytest (`slow` marker) and GitHub Actions CI on Ubuntu and macOS.
+- ruff, mypy, pytest (`slow` marker) and GitHub Actions CI on ubuntu-latest and macos-latest (macos-14 runners are no longer supported).
 - LICENSE (Apache-2.0), NOTICE, bilingual README skeleton.
 
 ### Plan changes
