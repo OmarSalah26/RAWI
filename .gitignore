@@ -16,3 +16,4 @@ htmlcov/
 *.pt
 /models/
 .DS_Store
+website/site/

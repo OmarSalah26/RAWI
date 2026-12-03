@@ -5,6 +5,16 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Documentation website
+- New MkDocs (Material) site in `website/`: home page, installation (macOS with uv/Homebrew,
+  pipx, Linux, Docker, the `cohere`/`qwen` extras and `HF_TOKEN`), quick start, guides (text to
+  speech, speech to text, server, Docker, Open WebUI, OpenAI SDKs and other clients), reference
+  (CLI, HTTP API, model catalog, configuration, errors), architecture, contributing (development
+  setup, adding a model), troubleshooting, FAQ, synthetic-voice disclosure, licenses, and Arabic
+  pages (overview, install and quick start, models). Commands and fields checked against
+  `src/rawi/cli.py`, `config.py`, `server/` and `models.yaml`.
+- `.github/workflows/docs-site.yml` builds the site with `mkdocs build --strict` on PRs.
+
 ### Leaderboard models
 - New STT models on the existing faster-whisper engine, picked from the Open Universal Arabic ASR
   Leaderboard: `whisper-large-v3` (`Systran/faster-whisper-large-v3`, avg WER 36.86 vs 40.05 for
