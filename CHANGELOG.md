@@ -5,6 +5,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### README
+- Rewritten for the current release: features, install with the `qwen`/`cohere`/`all` extras,
+  quick start, all 11 built-in models, OpenAI SDK/curl/Open WebUI usage, Docker, a docs index
+  (including the documentation website on the `rawi-documentation` branch), and a fuller Arabic
+  section with the model table.
+
 ### M6 — Hub, docs & community
 - `docs/API.md`: every route with curl and Python examples in Arabic, the error table, streaming,
   and Open WebUI setup.
