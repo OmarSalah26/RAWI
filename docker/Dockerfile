@@ -29,15 +29,18 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 # ---- build-cohere: add rawi[cohere] with CPU-only torch -----------------------------------------
 FROM build AS build-cohere
 # CPU wheels keep the image a few GB smaller than the default CUDA build. The torch version is
-# taken from uv.lock so the rest of the locked set stays consistent.
+# taken from uv.lock so the rest of the locked set stays consistent; torch's CUDA-only
+# dependencies (nvidia-*, cuda-*, triton) are dropped from the export, and --no-deps keeps them
+# from coming back.
 RUN --mount=type=cache,target=/root/.cache/uv \
     TORCH_VERSION="$(sed -n '/^name = "torch"$/{n;s/version = "\(.*\)"/\1/p;q}' uv.lock)" && \
     test -n "$TORCH_VERSION" && \
     uv pip install --python /app/.venv/bin/python \
         --index-url https://download.pytorch.org/whl/cpu "torch==${TORCH_VERSION}" && \
     uv export --frozen --no-dev --extra cohere --no-hashes --no-emit-project \
-        --no-emit-package torch -o /tmp/cohere.txt && \
-    uv pip install --python /app/.venv/bin/python -r /tmp/cohere.txt
+        --no-emit-package torch | grep -vE '^(nvidia-|cuda-|triton==)' > /tmp/cohere.txt && \
+    uv pip install --python /app/.venv/bin/python --no-deps -r /tmp/cohere.txt && \
+    uv pip check --python /app/.venv/bin/python
 
 # ---- runtime ------------------------------------------------------------------------------------
 FROM python:${PYTHON_VERSION}-slim AS base
