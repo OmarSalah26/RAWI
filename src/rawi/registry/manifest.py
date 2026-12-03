@@ -64,6 +64,8 @@ class ModelSpec(_Strict):
     license: str | None = None
     gated: bool = False
     requires_extra: str | None = None
+    # Default per-call engine options (e.g. tiny-voca's case_endings: false for dialect voices).
+    options: dict[str, str | int | float | bool] = {}
     description_ar: str | None = None
     description_en: str | None = None
 

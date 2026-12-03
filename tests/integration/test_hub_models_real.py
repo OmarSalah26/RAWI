@@ -1,0 +1,74 @@
+"""Real downloads of the second batch of Hugging Face models (tiny-voca v2.1, Saudi tiny-voca,
+dialectal Whisper), each checked with a TTS → STT round trip.
+
+Run with: uv run pytest -m slow tests/integration/test_hub_models_real.py
+"""
+
+from __future__ import annotations
+
+import pytest
+
+from rawi.engines.base import STTEngine
+from rawi.engines.factory import create_engine
+from rawi.engines.tts.tiny_voca import TinyVocaEngine
+from rawi.registry.manifest import Registry
+from rawi.registry.store import Store
+from rawi.text.metrics import cer
+
+pytestmark = pytest.mark.slow
+
+SENTENCE = "مرحبا بكم في راوي، منصة الكلام العربي"
+
+
+@pytest.fixture(scope="module")
+def store(tmp_path_factory: pytest.TempPathFactory) -> Store:
+    return Store(tmp_path_factory.mktemp("models"))
+
+
+def _tts(store: Store, name: str) -> TinyVocaEngine:
+    local = store.pull(Registry.load().get(name))
+    e = TinyVocaEngine(local.spec, local.path)
+    e.load()
+    return e
+
+
+def _stt(store: Store, name: str) -> STTEngine:
+    local = store.pull(Registry.load().get(name))
+    e = create_engine(local.spec, local.path, "auto")
+    assert isinstance(e, STTEngine)
+    return e
+
+
+@pytest.fixture(scope="module")
+def whisper(store: Store) -> STTEngine:
+    return _stt(store, "whisper-turbo")
+
+
+def test_v2_every_voice(store: Store, whisper: STTEngine) -> None:
+    tts = _tts(store, "tiny-voca-ar-v2")
+    for v in tts.spec.voices:
+        result = tts.synthesize(SENTENCE, voice=v.name)
+        assert result.warnings == [] and result.duration_s > 1.0
+        text = whisper.transcribe(result.audio, result.sample_rate, language="ar").text
+        score = cer(SENTENCE, text)
+        print(f"tiny-voca-ar-v2/{v.name} → whisper-turbo: {text!r} CER={score:.3f}")
+        assert score < 0.35, (v.name, text, score)
+
+
+def test_saudi_round_trip(store: Store, whisper: STTEngine) -> None:
+    tts = _tts(store, "tiny-voca-saudi")
+    result = tts.synthesize(SENTENCE)
+    assert result.duration_s > 1.0
+    text = whisper.transcribe(result.audio, result.sample_rate, language="ar").text
+    score = cer(SENTENCE, text)
+    print(f"tiny-voca-saudi → whisper-turbo: {text!r} CER={score:.3f}")
+    assert score < 0.4, (text, score)  # dialect reading, so a looser bound
+
+
+def test_whisper_dialectal_round_trip(store: Store) -> None:
+    result = _tts(store, "tiny-voca-ar").synthesize(SENTENCE)
+    stt = _stt(store, "whisper-dialectal")
+    text = stt.transcribe(result.audio, result.sample_rate, language="ar").text
+    score = cer(SENTENCE, text)
+    print(f"tiny-voca-ar → whisper-dialectal: {text!r} CER={score:.3f}")
+    assert score < 0.3, (text, score)

@@ -12,6 +12,8 @@ completed as each component lands (see CHANGELOG.md).
 - tiny-voca-arabic (oddadmix/tiny-voca-arabic), Apache-2.0
   Based on tiny-voca by Muhammed Nazeem (n4ze3m/tiny-voca).
   Front-end code vendored in src/rawi/vendor/tiny_voca_ar/ (see vendor/README.md).
+- tiny-voca-arabic v2.1 (oddadmix/tiny-voca-arabic-v2.1), Apache-2.0
+- tiny-voca-arabic Saudi (Messam174/tiny-voca-arabic-TTS-saudi), Apache-2.0
 - CATT Arabic diacritizer (abjadai/catt, catt-tashkeel 1.0.2), Apache-2.0
   Copyright Faris Alasmary / Abjad AI.
   Code vendored in src/rawi/vendor/catt_tashkeel/; weights downloaded by `rawi pull`.
@@ -20,5 +22,6 @@ completed as each component lands (see CHANGELOG.md).
   vendored in src/rawi/vendor/supertonic/; weights downloaded by `rawi pull`.
 - Cohere Transcribe Arabic (CohereLabs/cohere-transcribe-arabic-07-2026), Apache-2.0
 - Qwen3-ASR (Qwen/Qwen3-ASR-1.7B-hf), Apache-2.0
+- whisper-large-v3-arabic-dialectal-v2 (oddadmix), CT2 conversion by SohailElsek, Apache-2.0
 - faster-whisper (SYSTRAN/faster-whisper), MIT
 - faster-whisper-large-v3-turbo-ct2 (deepdml), MIT
