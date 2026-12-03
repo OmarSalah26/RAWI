@@ -42,5 +42,7 @@ jobs:
           enable-cache: true
       - name: Install
         run: uv sync --extra dev --python 3.11
-      - name: Real model tests (ungated models only)
-        run: uv run pytest -m slow tests/integration
+      - name: Real model tests (Cohere runs only if the HF_TOKEN secret is set)
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: uv run pytest -m slow tests/integration -rs -s

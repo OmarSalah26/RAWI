@@ -49,3 +49,10 @@ def test_invalid_values_rejected(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("RAWI_DEVICE", "cuda")
     with pytest.raises(ValidationError):
         Settings()
+
+
+def test_empty_token_is_none(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("HF_TOKEN", "")
+    monkeypatch.setenv("RAWI_API_KEY", "  ")
+    s = Settings()
+    assert s.hf_token is None and s.api_key is None

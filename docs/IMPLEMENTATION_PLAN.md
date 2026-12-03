@@ -47,7 +47,7 @@
 
 ### 1.2 STT (primary) — `CohereLabs/cohere-transcribe-arabic-07-2026`
 - 2B params, BF16, Conformer encoder-decoder. Apache‑2.0. **Gated** on Hugging Face → user must accept terms and provide `HF_TOKEN`.
-- Requires `transformers>=5.4.0`, `torch`, `soundfile`, `librosa`, `sentencepiece`, `protobuf`, `accelerate`.
+- Requires `transformers>=5.4.0`, `torch`, `soundfile`, `librosa`, `sentencepiece`, `protobuf`, `accelerate`. Verified 2026-12-03: transformers ships `CohereAsrForConditionalGeneration` natively (`models/cohere_asr`), so no `trust_remote_code`; the repo's own `modeling_*.py` files are not used. Gate type is "auto" (access granted on accepting the terms).
 - Usage:
   ```python
   processor = AutoProcessor.from_pretrained(MODEL_ID)

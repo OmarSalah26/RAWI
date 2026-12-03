@@ -187,3 +187,8 @@ def test_require_not_pulled(store: Store) -> None:
     with pytest.raises(ModelNotPulledError) as info:
         store.require("tiny")
     assert info.value.fix == "rawi pull tiny"
+
+
+def test_empty_token_is_not_sent(tmp_path: Path) -> None:
+    assert Store(tmp_path, hf_token="").hf_token is None
+    assert Store(tmp_path, hf_token=" hf_x ").hf_token == "hf_x"
