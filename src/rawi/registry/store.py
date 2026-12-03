@@ -62,7 +62,8 @@ def _sha256(path: Path) -> str:
 class Store:
     def __init__(self, models_dir: Path, hf_token: str | None = None) -> None:
         self.models_dir = models_dir
-        self.hf_token = hf_token
+        # An empty HF_TOKEN (e.g. an unset CI secret) must mean "no token", not "Bearer ".
+        self.hf_token = hf_token.strip() if hf_token and hf_token.strip() else None
 
     # ---- queries -------------------------------------------------------------------------
 
