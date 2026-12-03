@@ -10,6 +10,7 @@ import pytest
 import soundfile as sf
 from fastapi.testclient import TestClient
 
+from rawi.audio import io as aio
 from rawi.config import Settings
 from rawi.manager import ModelManager
 from rawi.server.app import create_app
@@ -56,6 +57,9 @@ def test_speech_formats(client: TestClient, fmt: str) -> None:
     r = client.post(
         "/v1/audio/speech", json={"model": "tiny-voca-ar", "input": AR, "response_format": fmt}
     )
+    if fmt == "mp3" and aio.ffmpeg_path() is None:
+        assert r.status_code == 400 and "install ffmpeg" in _err(r)["message"]
+        return
     assert r.status_code == 200, r.text
     assert len(r.content) > 40
 
@@ -128,7 +132,10 @@ def test_transcription_errors(client: TestClient, settings: Settings) -> None:
         data={"model": "whisper-1"},
         files={"file": ("a.wav", b"not audio at all", "audio/wav")},
     )
-    assert r.status_code == 422 and _err(r)["code"] == "bad_audio"
+    if aio.ffmpeg_path() is None:  # soundfile can't read it and there is no fallback
+        assert r.status_code == 415 and "ffmpeg" in _err(r)["message"]
+    else:
+        assert r.status_code == 422 and _err(r)["code"] == "bad_audio"
     r = client.post(
         "/v1/audio/transcriptions",
         data={"model": "cohere-ar"},

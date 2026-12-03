@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import wave
 from pathlib import Path
 
@@ -56,5 +57,6 @@ def test_ps_without_server(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> N
 
 
 def test_serve_help() -> None:
-    r = runner.invoke(app, ["serve", "--help"])
-    assert r.exit_code == 0 and "--keep-alive" in r.output
+    r = runner.invoke(app, ["serve", "--help"], env={"NO_COLOR": "1", "TERM": "dumb"})
+    plain = re.sub(r"\x1b\[[0-9;]*m", "", r.output)
+    assert r.exit_code == 0 and "--keep-alive" in plain
