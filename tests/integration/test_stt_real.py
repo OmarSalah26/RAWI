@@ -94,4 +94,7 @@ def test_cli_transcribes_file(
     wav.write_bytes(encode_wav(audio, sr))  # type: ignore[arg-type]
     r = CliRunner().invoke(app, ["run", "whisper-turbo", str(wav), "-y"])
     assert r.exit_code == 0, r.output
-    assert cer(SENTENCE, r.output.splitlines()[0]) < 0.25
+    # The pull's progress bars go to stderr; the transcript is the last stdout line.
+    lines = [line for line in r.stdout.splitlines() if line.strip()]
+    assert lines, r.output
+    assert cer(SENTENCE, lines[-1]) < 0.25, r.output
