@@ -13,6 +13,7 @@ def test_builtin_manifest_is_valid() -> None:
     names = [s.name for s in m.models]
     assert names == [
         "tiny-voca-ar",
+        "supertonic-3",
         "whisper-turbo",
         "whisper-small",
         "whisper-large-v3",

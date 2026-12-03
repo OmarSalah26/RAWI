@@ -9,6 +9,12 @@ All notable changes to this project are documented here. The format follows
 - New STT models on the existing faster-whisper engine, picked from the Open Universal Arabic ASR
   Leaderboard: `whisper-large-v3` (`Systran/faster-whisper-large-v3`, avg WER 36.86 vs 40.05 for
   turbo, ~3.1 GB) and `whisper-medium` (`Systran/faster-whisper-medium`, ~1.5 GB). Both MIT, ungated.
+- New TTS model `supertonic-3` (`Supertone/supertonic-3`, #2 for Arabic on the Open TTS
+  Leaderboard, WER 4.45) on a new `supertonic_onnx` engine: four ONNX graphs on CPU, 44.1 kHz,
+  ten preset voices (`M1`-`M5`, `F1`-`F5`), 31 languages (`language` option, default `ar`),
+  `steps` (default 8) and `seed` options, numbers spelled out for Arabic, text chunked at
+  300 characters. Front end vendored from `supertone-inc/supertonic` (MIT); weights OpenRAIL-M,
+  ~400 MB. Custom voice styles (voice cloning) are not supported.
 - `whisper-small` is now pinned to a commit SHA; a test checks every built-in model is pinned.
 
 ### M4 — Server & model manager

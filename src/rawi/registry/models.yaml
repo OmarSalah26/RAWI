@@ -27,6 +27,34 @@ models:
     description_ar: "نموذج تحويل نص إلى كلام بالعربية الفصحى، صغير وسريع على المعالج"
     description_en: "Tiny, fast MSA text-to-speech (CPU)."
 
+  # From the Open TTS Leaderboard (Arabic WER 4.45, #2 after tiny-voca-ar).
+  - name: supertonic-3
+    task: tts
+    engine: supertonic_onnx
+    repo: Supertone/supertonic-3
+    revision: 3cadd1ee6394adea1bd021217a0e650ede09a323   # verified 2026-12-03
+    files: ["onnx/*.onnx", "onnx/*.json", "voice_styles/*.json", "LICENSE"]
+    dialects: [msa]
+    languages: [ar, en, ko, ja, bg, cs, da, de, el, es, et, fi, fr, hi, hr, hu, id, it, lt, lv,
+                nl, pl, pt, ro, ru, sk, sl, sv, tr, uk, vi]
+    voices:
+      - {id: M1, name: male-1}
+      - {id: M2, name: male-2}
+      - {id: M3, name: male-3}
+      - {id: M4, name: male-4}
+      - {id: M5, name: male-5}
+      - {id: F1, name: female-1}
+      - {id: F2, name: female-2}
+      - {id: F3, name: female-3}
+      - {id: F4, name: female-4}
+      - {id: F5, name: female-5}
+    sample_rate: 44100
+    size_mb: 400
+    license: OpenRAIL-M
+    gated: false
+    description_ar: "نموذج Supertonic 3 لتحويل النص إلى كلام بعشرة أصوات جاهزة، سريع على المعالج"
+    description_en: "Supertonic 3: multilingual TTS with 10 preset voices, fast on CPU (44.1 kHz)."
+
   - name: whisper-turbo
     task: stt
     engine: faster_whisper

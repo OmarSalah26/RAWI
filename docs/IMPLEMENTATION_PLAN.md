@@ -45,6 +45,12 @@
   ```
 - Author requests that listeners be told audio is synthetic → add `X-Rawi-Synthetic: true` response header and mention in README.
 
+### 1.1b TTS (second engine) — `Supertone/supertonic-3` (added 2026-12-03 from the Open TTS Leaderboard)
+- ONNX, CPU, ~400 MB, 44.1 kHz. Four graphs: `duration_predictor`, `text_encoder`, `vector_estimator` (flow matching, run `steps` times, SDK default 8), `vocoder`; config `onnx/tts.json`, char ids from `onnx/unicode_indexer.json`.
+- Text is raw Unicode (NFKD) wrapped in `<lang>…</lang>`: no phonemizer or diacritizer. Reference chunks text at 300 chars and joins chunks with 0.3 s silence; default speed 1.05.
+- Voices: 10 preset style JSONs (`voice_styles/M1..M5, F1..F5`). Custom styles come from Supertone's paid Voice Builder (reference-audio cloning), which stays a non-goal.
+- License: model OpenRAIL-M; reference code MIT (front end vendored in `src/rawi/vendor/supertonic/`).
+
 ### 1.2 STT (primary) — `CohereLabs/cohere-transcribe-arabic-07-2026`
 - 2B params, BF16, Conformer encoder-decoder. Apache‑2.0. **Gated** on Hugging Face → user must accept terms and provide `HF_TOKEN`.
 - Requires `transformers>=5.4.0`, `torch`, `soundfile`, `librosa`, `sentencepiece`, `protobuf`, `accelerate`. Verified 2026-12-03: transformers ships `CohereAsrForConditionalGeneration` natively (`models/cohere_asr`), so no `trust_remote_code`; the repo's own `modeling_*.py` files are not used. Gate type is "auto" (access granted on accepting the terms).

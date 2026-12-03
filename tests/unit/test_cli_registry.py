@@ -82,6 +82,7 @@ def test_models_available_lists_all() -> None:
     assert r.exit_code == 0
     for name in (
         "tiny-voca-ar",
+        "supertonic-3",
         "whisper-turbo",
         "whisper-small",
         "whisper-large-v3",
