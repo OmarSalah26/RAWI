@@ -67,7 +67,8 @@ Content-Type: application/json
 | `voice` | string | model default | Voice id or name. Unknown names (e.g. `alloy`) use the default voice and add a warning |
 | `response_format` | string | `wav` | `wav`, `flac`, `pcm`, `mp3`, `opus`, `aac` (the last three need ffmpeg) |
 | `speed` | number | `1.0` | tiny-voca models 0.25 to 4.0; `supertonic-3`, F5 (SILMA, Habibi) and Kokoro (Nabra) models 0.5 to 2.0; Chatterbox and VoxCPM ignore it |
-| `stream` | boolean | `false` | With `wav` or `pcm`, send audio sentence by sentence as it is generated |
+| `stream` | boolean | `false` | Rawi extra: send raw audio piece by piece as it is generated (`wav`, `pcm`, `mp3`, `aac`). See [Streaming](#streaming) |
+| `stream_format` | string | none | OpenAI's field. `"sse"` streams server-sent events (`speech.audio.delta` / `speech.audio.done`). `"audio"` streams raw audio when `stream` is `true`, and otherwise changes nothing |
 | `keep_alive` | string or number | server default | How long to keep the model loaded: `"30s"`, `"10m"`, `"1h"`, seconds, `"0"`, `"-1"` |
 | `pitch_shift` | number | `0.0` | Rawi extra: pitch shift in semitones (tiny-voca models) |
 | `pitch_range` | number | `1.0` | Rawi extra: intonation multiplier (tiny-voca models) |
@@ -85,10 +86,51 @@ models and most PyTorch models, 44,100 Hz for `supertonic-3`, 48,000 Hz for `vox
 | `X-Rawi-Synthetic: true` | Always present: the audio is synthetic |
 | `X-Rawi-Warnings` | Present when something was adjusted (voice fallback, skipped non-Arabic text). Percent-encoded UTF-8 |
 | `X-Rawi-Processing-Ms` | Synthesis time in milliseconds (non-streaming responses) |
+| `X-Rawi-First-Chunk-Ms` | Time to the first piece of audio in milliseconds (streaming responses) |
 
-With `"stream": true`, the response uses chunked transfer encoding: a WAV header first (for
-`wav`), then one chunk of PCM per sentence. Errors in the input are returned as JSON before
-streaming starts.
+### Streaming
+
+Streaming is off by default: without `stream` or `stream_format: "sse"` the response is the
+whole file, sent once synthesis is done. Every TTS model can stream. Clients pick one of two
+modes:
+
+| Request | Response |
+| --- | --- |
+| `"stream": true` | Chunked transfer of raw audio bytes. `wav` sends a WAV header first, then 16-bit PCM. `pcm` sends PCM only. `mp3` and `aac` send each piece as its own run of frames, which decoders play as one stream |
+| `"stream_format": "sse"` | `Content-Type: text/event-stream`, in OpenAI's event format (below). Works with or without `stream` |
+
+Audio is produced one piece at a time and sent as soon as each piece is ready:
+
+- The text is split into sentences at `. ! ? ؟ …` and at line breaks.
+- A sentence longer than 50 characters is cut again at `، , ; ؛ :`, so the first audio is ready
+  after one short clause instead of a whole long sentence.
+- A short pause sits between pieces: the model's sentence gap after a sentence (120 ms for
+  tiny-voca models), and half of it after a clause. The pause goes at the start of the next
+  piece, so the stream never ends in silence.
+
+Non-streaming responses still synthesize whole sentences, so they keep the best prosody.
+
+`flac` and `opus` cannot be streamed: asking for them with `stream` returns a 400 error. Input
+errors (no Arabic text, unknown voice settings, ffmpeg missing for `mp3`/`aac`) come back as a
+normal JSON error before any audio is sent. If a model fails after streaming has started, a raw
+audio stream simply ends early, and an SSE stream ends with an error event.
+
+#### Server-sent events
+
+With `"stream_format": "sse"` each piece of audio arrives as one event, with the bytes of the
+requested `response_format` in base64 (for `wav` the first event carries the WAV header). The
+last event is `speech.audio.done`:
+
+```text
+data: {"type": "speech.audio.delta", "audio": "UklGRiQAAABXQVZF..."}
+
+data: {"type": "speech.audio.delta", "audio": "AAABAAIA..."}
+
+data: {"type": "speech.audio.done", "usage": {"input_tokens": 0, "output_tokens": 0, "total_tokens": 0}}
+```
+
+Local models have no token billing, so `usage` is always zero. An error after the first event
+is sent as `{"type": "error", "error": {"message", "type", "code"}}`, then the stream ends.
 
 ### Examples
 

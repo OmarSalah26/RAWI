@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import base64
+import json
+import logging
 import time
 from collections.abc import AsyncIterator, Iterator
 from typing import Annotated, Any
@@ -19,12 +22,16 @@ from rawi.registry.manifest import ModelSpec
 from rawi.server.schemas import SpeechRequest
 from rawi.server.state import AppState, get_state
 
+log = logging.getLogger("rawi.server.speech")
+
 router = APIRouter(prefix="/v1")
 
 TTS_ALIASES = {"tts-1", "tts-1-hd", "gpt-4o-mini-tts"}
 STT_ALIASES = {"whisper-1", "gpt-4o-transcribe", "gpt-4o-mini-transcribe"}
 TRANSCRIPT_FORMATS = ("json", "text", "verbose_json")
-STREAMABLE = ("wav", "pcm")
+# Formats whose pieces can be sent back to back: raw PCM16 (after one WAV header for wav),
+# and MP3 / AAC (ADTS) frames, which decoders read as one stream when concatenated.
+STREAMABLE = ("wav", "pcm", "mp3", "aac")
 
 
 def _resolve(state: AppState, model: str, task: str) -> ModelSpec:
@@ -60,8 +67,15 @@ async def speech(body: SpeechRequest, state: Annotated[AppState, Depends(get_sta
     spec = _resolve(state, body.model, "tts")
     opts: dict[str, Any] = {"pitch_shift": body.pitch_shift, "pitch_range": body.pitch_range}
 
-    if body.stream and fmt in STREAMABLE:
-        return await _stream_speech(state, spec, body, fmt, opts)
+    sse = body.stream_format == "sse"
+    if body.stream or sse:
+        if fmt not in STREAMABLE:
+            raise InvalidInputError(
+                f"response_format '{fmt}' cannot be streamed. "
+                f"Streaming supports: {', '.join(STREAMABLE)}.",
+                fix='Use "response_format": "pcm" (or wav, mp3, aac), or drop "stream"',
+            )
+        return await _stream_speech(state, spec, body, fmt, opts, sse)
 
     started = time.perf_counter()
     async with state.manager.use(spec.name, body.keep_alive) as engine:
@@ -81,9 +95,19 @@ async def speech(body: SpeechRequest, state: Annotated[AppState, Depends(get_sta
 
 
 async def _stream_speech(
-    state: AppState, spec: ModelSpec, body: SpeechRequest, fmt: str, opts: dict[str, Any]
+    state: AppState,
+    spec: ModelSpec,
+    body: SpeechRequest,
+    fmt: str,
+    opts: dict[str, Any],
+    sse: bool,
 ) -> Response:
-    """Chunked transfer, one chunk per sentence (WAV header first, or raw PCM16)."""
+    """Send audio piece by piece (sentence, or clause of a long sentence) as it is generated.
+
+    ``sse=False``: chunked transfer of raw audio bytes (a WAV header first for wav).
+    ``sse=True``: OpenAI's server-sent events, ``speech.audio.delta`` with base64 audio, then
+    ``speech.audio.done``. Errors before the first piece get a normal JSON error response.
+    """
     ctx = state.manager.use(spec.name, body.keep_alive)
     engine = await ctx.__aenter__()
     assert isinstance(engine, TTSEngine)
@@ -91,27 +115,69 @@ async def _stream_speech(
     chunks: Iterator[SpeechResult] = engine.synthesize_stream(
         body.input, voice=body.voice, speed=body.speed, **opts
     )
-    try:  # surface input errors (e.g. no Arabic text) before the 200 status is sent
+
+    def piece_bytes(result: SpeechResult | None, first: bool) -> bytes:
+        data = b""
+        if first and fmt == "wav":
+            data = wav_header(result.sample_rate if result else sample_rate)
+        if result is None or not result.audio.size:
+            return data
+        if fmt in ("wav", "pcm"):
+            return data + to_pcm16(result.audio)
+        return data + encode(result.audio, result.sample_rate, fmt)
+
+    started = time.perf_counter()
+    try:  # surface input errors (e.g. no Arabic text, no ffmpeg) before the 200 status is sent
         first = await anyio.to_thread.run_sync(next, chunks, None)
+        first_bytes = await anyio.to_thread.run_sync(piece_bytes, first, True)
     except BaseException:
         await ctx.__aexit__(None, None, None)
         raise
+    first_ms = int((time.perf_counter() - started) * 1000)
 
-    async def gen() -> AsyncIterator[bytes]:
+    async def pieces() -> AsyncIterator[bytes]:
+        yield first_bytes
+        async for chunk in iterate_in_threadpool(chunks):
+            yield await anyio.to_thread.run_sync(piece_bytes, chunk, False)
+
+    async def audio_stream() -> AsyncIterator[bytes]:
         try:
-            if fmt == "wav":
-                yield wav_header(sample_rate)
-            if first is not None:
-                yield to_pcm16(first.audio)
-            async for chunk in iterate_in_threadpool(chunks):
-                yield to_pcm16(chunk.audio)
+            async for data in pieces():
+                if data:
+                    yield data
+        except Exception:
+            # Headers are already sent: all we can do is end the stream early.
+            log.exception("speech stream failed after the first chunk")
+        finally:
+            await ctx.__aexit__(None, None, None)
+
+    def event(payload: dict[str, Any]) -> bytes:
+        return f"data: {json.dumps(payload, ensure_ascii=False)}\n\n".encode()
+
+    async def sse_stream() -> AsyncIterator[bytes]:
+        try:
+            async for data in pieces():
+                if data:
+                    audio = base64.b64encode(data).decode()
+                    yield event({"type": "speech.audio.delta", "audio": audio})
+            # Local models have no token billing; the counts are zero for OpenAI clients.
+            usage = {"input_tokens": 0, "output_tokens": 0, "total_tokens": 0}
+            yield event({"type": "speech.audio.done", "usage": usage})
+        except RawiError as exc:
+            yield event({"type": "error", **exc.to_openai()})
+        except Exception as exc:
+            log.exception("speech stream failed after the first chunk")
+            err = {"message": f"Internal error: {exc}", "type": "server_error"}
+            yield event({"type": "error", "error": {**err, "code": "internal_error"}})
         finally:
             await ctx.__aexit__(None, None, None)
 
     warnings = first.warnings if first is not None else []
-    return StreamingResponse(
-        gen(), media_type=CONTENT_TYPES[fmt], headers=_speech_headers(warnings)
-    )
+    headers = _speech_headers(warnings, {"X-Rawi-First-Chunk-Ms": str(first_ms)})
+    if sse:
+        headers["Cache-Control"] = "no-cache"
+        return StreamingResponse(sse_stream(), media_type="text/event-stream", headers=headers)
+    return StreamingResponse(audio_stream(), media_type=CONTENT_TYPES[fmt], headers=headers)
 
 
 @router.post("/audio/transcriptions")

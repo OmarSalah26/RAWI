@@ -104,6 +104,19 @@ with open("salam.wav", "rb") as f:
     print(client.audio.transcriptions.create(model="whisper-turbo", file=f).text)
 ```
 
+### البث (Streaming)
+
+البث اختياري ومتاح لكل نماذج تحويل النص إلى كلام. أضف `"stream": true` لتصلك الأصوات جملةً
+جملة فور جاهزيتها (والجمل الطويلة تُقسَّم عند الفواصل)، أو `"stream_format": "sse"` لأحداث
+OpenAI بصيغة SSE:
+
+```bash
+curl -N http://127.0.0.1:11435/v1/audio/speech \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "tiny-voca-ar", "input": "مرحبا. أهلا وسهلا.", "response_format": "pcm", "stream": true}' \
+  | ffplay -f s16le -ar 24000 -ac 1 -nodisp -autoexit -
+```
+
 ## ٤. Docker
 
 ```bash

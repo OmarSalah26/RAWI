@@ -5,6 +5,21 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Streaming TTS for every model
+- `/v1/audio/speech` streams on request for every TTS model; non-streaming stays the default.
+  `"stream": true` sends raw audio by chunked transfer (`wav`, `pcm`, and now `mp3` and `aac`).
+  OpenAI's `"stream_format": "sse"` sends `speech.audio.delta` events with base64 audio, then
+  `speech.audio.done`. `flac`/`opus` with streaming return a clear 400 error instead of quietly
+  not streaming.
+- Streaming cuts sentences longer than 50 characters at commas and sends each clause as soon as
+  it is ready, so the first audio no longer waits for a whole long sentence. The pause between
+  pieces goes in front of the next piece, so streams never end in silence.
+- New `rawi.engines.base.stream_pieces` and `rawi.text.arabic.split_clauses`. Engines that only
+  implement `synthesize` now stream through a generic sentence/clause fallback.
+- New header `X-Rawi-First-Chunk-Ms` on streaming responses. Each streamed piece carries only
+  the warnings that are new since the previous piece.
+- Docs: API reference (streaming section, SSE format), TTS guide, adding-a-model guide.
+
 ### Sirocco-ASR-v1
 - New STT model `sirocco-asr` (AI71ai/Sirocco-ASR-v1 @ `9a34ecf`), first on the Open Universal
   Arabic ASR Leaderboard (average WER 19.35). **CC-BY-NC-4.0: non-commercial use only.**

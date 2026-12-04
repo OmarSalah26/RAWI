@@ -131,6 +131,18 @@ def test_stream_yields_per_sentence(engine: TinyVocaEngine) -> None:
     assert len(chunks) == 3
 
 
+def test_stream_cuts_long_sentences_at_commas(engine: TinyVocaEngine) -> None:
+    long = "ذهبنا إلى السوق في الصباح الباكر، واشترينا خبزا وجبنا، ثم عدنا إلى البيت."
+    engine.budget = 10_000
+    session = engine._session
+    assert isinstance(session, FakeSession)
+    chunks = list(engine.synthesize_stream(long))
+    assert len(chunks) == 3 and len(session.calls) == 3  # one model call per clause
+    session.calls.clear()
+    engine.synthesize(long)
+    assert len(session.calls) == 1  # non-streaming keeps the whole sentence
+
+
 def test_warnings_and_voice_fallback(engine: TinyVocaEngine) -> None:
     result = engine.synthesize("مرحبا hello", voice="alloy")
     assert any("alloy" in w for w in result.warnings)
