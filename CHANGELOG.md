@@ -5,6 +5,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Website design: Arabic identity
+- Docs site and model hub restyled with an Arabic-identity palette (ink `#1c1c1e`, graphite
+  `#3a3a3c`, copper `#a8784f`, warm paper `#f6f4f2`) and IBM Plex Sans Arabic. Dark (ink) is the
+  default with a warm-paper light mode; copper buttons, section rules and accents; an Arabic-first
+  hero on the docs home page; buttons for the docs on the hub page.
+
 ### Arabic TTS Arena models
 - Eleven TTS models from the Arabic TTS Arena with MIT/Apache-2.0 weights, on four new PyTorch
   engines that share `engines/tts/torch_base.py` (extra check, CUDA → MPS → CPU fallback,
