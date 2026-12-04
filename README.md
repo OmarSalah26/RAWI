@@ -1,128 +1,307 @@
-# Rawi (راوي)
+<div align="center">
 
-**Run Arabic speech models on your own machine.** Rawi is an Ollama-style runtime for Arabic
-text-to-speech (TTS) and speech-to-text (STT): `rawi pull` a model, `rawi run` it from the
-terminal, or `rawi serve` an OpenAI-compatible API that Open WebUI, the OpenAI SDKs and any other
-OpenAI client can call by changing one URL.
+<img src="docs/assets/rawi-poster.svg" alt="Rawi (راوي): Arabic speech models running on your own machine. Text-to-speech and speech-to-text with an OpenAI-compatible API." width="100%">
 
-Everything runs locally. No text or audio leaves your computer, and there is no account to create.
+<br>
 
-[English](#quick-start) · [العربية](#راوي-بالعربية) · [Documentation](https://omarsalah26.github.io/RAWI/docs/) · [Model hub](https://omarsalah26.github.io/RAWI/docs/hub/)
+[![CI](https://github.com/OmarSalah26/RAWI/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/OmarSalah26/RAWI/actions/workflows/ci.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-a8784f?style=flat)](LICENSE)
+[![Python 3.11](https://img.shields.io/badge/python-3.11-3a3a3c?style=flat&logo=python&logoColor=white)](https://www.python.org/)
+[![Platforms](https://img.shields.io/badge/macOS%20%C2%B7%20Linux%20%C2%B7%20Docker-3a3a3c?style=flat)](docs/INSTALL.md)
+[![OpenAI-compatible](https://img.shields.io/badge/API-OpenAI--compatible-a8784f?style=flat)](docs/API.md)
+[![Status](https://img.shields.io/badge/status-v0.0.1%20pre--release-87847f?style=flat)](CHANGELOG.md)
 
-> **Status:** v0.0.1, pre-release. Not on PyPI yet, so you install it from GitHub. The CLI and
-> the OpenAI-compatible API are working; options may still grow.
+**[Installation](#installation)** · **[Quick start](#quick-start)** · **[Models](#models)** · **[API](#use-it-from-your-apps)** · **[Docs](https://omarsalah26.github.io/RAWI/docs/)** · **[Model hub](https://omarsalah26.github.io/RAWI/docs/hub/)** · **[العربية](#راوي-بالعربية)**
 
-## Features
+</div>
 
-- **Arabic first:** voices for Modern Standard Arabic and Saudi Arabic, and transcription that
-  handles Egyptian, Gulf, Levantine, Maghrebi, Iraqi and other dialects. Text is normalized,
-  numbers are spelled out, and missing tashkeel is added automatically.
-- **OpenAI-compatible:** `/v1/audio/speech` and `/v1/audio/transcriptions`, including the `tts-1`
-  and `whisper-1` aliases, streaming, and OpenAI's error format.
-- **Ollama-style:** `pull`, `run`, `list`, `ps`, `serve`. Models load on first use and unload
-  after an idle timeout (`keep_alive`).
-- **Light base install:** every TTS model and every Whisper model runs on the CPU with ONNX
-  Runtime or CTranslate2, no PyTorch. Heavier, more accurate STT models are optional extras.
-- **macOS, Linux and Docker:** native on Apple Silicon and Intel Macs, plus multi-arch images and
-  a ready-made Open WebUI setup.
-- **Reproducible:** every built-in model is pinned to an exact Hugging Face commit.
+---
 
-## Install
+**Rawi** (راوي, *"the narrator"*) is an Ollama-style runtime for **Arabic text-to-speech (TTS)
+and speech-to-text (STT)**. `rawi pull` a model, `rawi run` it from the terminal, or
+`rawi serve` an **OpenAI-compatible API** that Open WebUI, the OpenAI SDKs and any other OpenAI
+client can call by changing one URL.
+
+> [!NOTE]
+> Everything runs locally. No text or audio leaves your computer, and you don't need an account.
+
+## Contents
+
+- [Why Rawi](#why-rawi)
+- [Installation](#installation)
+- [Quick start](#quick-start)
+- [Models](#models)
+- [Use it from your apps](#use-it-from-your-apps)
+- [Docker](#docker)
+- [How it works](#how-it-works)
+- [Documentation](#documentation)
+- [Development](#development)
+- [Synthetic voice disclosure](#synthetic-voice-disclosure) · [License](#license)
+- [راوي بالعربية](#راوي-بالعربية)
+
+## Why Rawi
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### 🗣️ Arabic first
+Voices for Modern Standard Arabic, Saudi, Egyptian, Iraqi, Moroccan and other varieties, and
+transcription that handles Gulf, Levantine, Maghrebi and more. Text is normalized, numbers are
+spelled out, and missing tashkeel is added automatically.
+
+</td>
+<td width="50%" valign="top">
+
+### 🔌 OpenAI-compatible
+`/v1/audio/speech` and `/v1/audio/transcriptions`, including the `tts-1` and `whisper-1`
+aliases, streaming (chunked or SSE), and OpenAI's error format. Point your existing client at
+Rawi and it works.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### 🦙 Ollama-style workflow
+`pull`, `run`, `list`, `ps`, `serve`. Models load on first use and unload after an idle timeout
+(`keep_alive`), so your machine stays free when nothing is talking.
+
+</td>
+<td valign="top">
+
+### 🪶 Light base install
+Ten models (5 voices, 5 Whisper models) run on the CPU with ONNX Runtime or CTranslate2. There's
+no PyTorch in the base install. Heavier, more accurate models are opt-in extras.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### 💻 macOS, Linux & Docker
+Native on Apple Silicon and Intel Macs, plus multi-arch Docker images and a ready-made
+Open WebUI setup with voice input and output.
+
+</td>
+<td valign="top">
+
+### 📌 Reproducible
+Every built-in model is pinned to an exact Hugging Face commit, so `rawi pull` gives you the
+same weights tomorrow as today.
+
+</td>
+</tr>
+</table>
+
+## Installation
+
+> [!IMPORTANT]
+> Rawi is a **v0.0.1 pre-release** and isn't on PyPI yet, so you install it straight from
+> GitHub. The CLI and the OpenAI-compatible API work today; options may still grow.
+
+### Requirements
+
+| | |
+| --- | --- |
+| **OS** | macOS (Apple Silicon or Intel) or Linux. On Windows, use [Docker](#docker). |
+| **Python** | 3.11. You don't need to install it yourself: `uv` downloads a suitable Python when needed. |
+| **uv** | Installs Rawi as an isolated command-line tool. [pipx](https://pipx.pypa.io/) works too. |
+| **ffmpeg** *(optional)* | Adds mp3/opus/aac output and decoding of mp3, m4a and webm uploads. Without it you get wav, flac and pcm. |
+| **Disk** | 115 MB for the smallest voice, 1.6 GB for the default speech-to-text model. Models go in `~/.rawi` (set `RAWI_HOME` to change it). |
+
+### Step 1: Install uv and ffmpeg
+
+<details open>
+<summary><b>macOS</b> (Homebrew)</summary>
 
 ```bash
-# macOS (Linux: install ffmpeg with your package manager)
 brew install uv ffmpeg
-uv tool install "rawi @ git+https://github.com/OmarSalah26/RAWI"
-rawi version
 ```
 
-Or with pipx: `pipx install "git+https://github.com/OmarSalah26/RAWI"`. ffmpeg is optional; it
-adds mp3/opus/aac output and decoding of mp3, m4a and webm uploads.
+</details>
 
-Optional extras for the heavier models (each pulls in PyTorch; install only the ones you use):
+<details>
+<summary><b>Linux</b> (Debian / Ubuntu)</summary>
 
-| Extra | Unlocks | Install |
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+sudo apt-get update && sudo apt-get install -y ffmpeg
+```
+
+Other distributions: install `ffmpeg` with your package manager.
+
+</details>
+
+### Step 2: Install Rawi
+
+```bash
+uv tool install "rawi @ git+https://github.com/OmarSalah26/RAWI"
+```
+
+<details>
+<summary>Prefer pipx?</summary>
+
+```bash
+pipx install "git+https://github.com/OmarSalah26/RAWI"
+```
+
+</details>
+
+### Step 3: Check the install
+
+```bash
+rawi version
+rawi --help
+```
+
+If your shell says `rawi: command not found`, run `uv tool update-shell` and open a new terminal.
+
+### Step 4: Download a model and try it
+
+```bash
+rawi pull tiny-voca-ar                                   # 115 MB Arabic voice
+rawi run tiny-voca-ar "مرحبًا بكم في راوي" -o hello.wav --play
+```
+
+You should hear the sentence (`--play` works on macOS; on Linux, open `hello.wav` in any
+player). That's it: continue with the [Quick start](#quick-start).
+
+### Optional extras for heavier models
+
+The base install covers the light models. The bigger, more accurate models each need an extra,
+which pulls in PyTorch, so install only the ones you use. Re-run the install with `--force` and
+the extra's name:
+
+```bash
+uv tool install --force "rawi[qwen] @ git+https://github.com/OmarSalah26/RAWI"
+```
+
+<details>
+<summary><b>All extras</b> (click to expand)</summary>
+
+| Extra | Unlocks | Notes |
 | --- | --- | --- |
-| `qwen` | `qwen3-asr` | `uv tool install --force "rawi[qwen] @ git+https://github.com/OmarSalah26/RAWI"` |
-| `sirocco` | `sirocco-asr` (non-commercial) | `uv tool install --force "rawi[sirocco] @ git+https://github.com/OmarSalah26/RAWI"` |
-| `cohere` | `cohere-ar` (gated: accept the terms and set `HF_TOKEN`) | `uv tool install --force "rawi[cohere] @ git+https://github.com/OmarSalah26/RAWI"` |
-| `chatterbox` | `chatterbox-ar`, `lahgtna`, `lahgtna-v0` (can't share an install with the others) | `uv tool install --force "rawi[chatterbox] @ git+https://github.com/OmarSalah26/RAWI"` |
-| `voxcpm` | `voxcpm2` | `uv tool install --force "rawi[voxcpm] @ git+https://github.com/OmarSalah26/RAWI"` |
-| `f5` | `silma-tts`, `habibi-msa`, `habibi-egy`, `habibi-irq`, `habibi-mar`, `habibi-alg`; non-commercial: `habibi`, `habibi-sau`, `habibi-uae`, `arabic-f5` | `uv tool install --force "rawi[f5] @ git+https://github.com/OmarSalah26/RAWI"` |
-| `kokoro` | `nabra` (uses espeak-ng, GPL-3.0) | `uv tool install --force "rawi[kokoro] @ git+https://github.com/OmarSalah26/RAWI"` |
-| `xtts` | `xtts-v2`, `fasih` (non-commercial) | `uv tool install --force "rawi[xtts] @ git+https://github.com/OmarSalah26/RAWI"` |
-| `speecht5` | `speecht5-ar` (non-commercial) | `uv tool install --force "rawi[speecht5] @ git+https://github.com/OmarSalah26/RAWI"` |
-| `omnivoice` | `omnivoice` (non-commercial) | `uv tool install --force "rawi[omnivoice] @ git+https://github.com/OmarSalah26/RAWI"` |
-| `mlx` | `voxtral-tts`, `higgs-tts-3`, `fish-s2-pro` (Mac with Apple Silicon only) | `uv tool install --force "rawi[mlx] @ git+https://github.com/OmarSalah26/RAWI"` |
-| `all` | `qwen` + `cohere` + `sirocco` | `uv tool install --force "rawi[all] @ git+https://github.com/OmarSalah26/RAWI"` |
+| `qwen` | `qwen3-asr` | |
+| `sirocco` | `sirocco-asr` | Non-commercial |
+| `cohere` | `cohere-ar` | Gated: accept the model's terms and set `HF_TOKEN` |
+| `chatterbox` | `chatterbox-ar`, `lahgtna`, `lahgtna-v0` | Can't share an install with the other extras |
+| `voxcpm` | `voxcpm2` | GPU recommended |
+| `f5` | `silma-tts`, `habibi-msa`, `habibi-egy`, `habibi-irq`, `habibi-mar`, `habibi-alg` | Also non-commercial `habibi`, `habibi-sau`, `habibi-uae`, `arabic-f5` |
+| `kokoro` | `nabra` | Uses espeak-ng (GPL-3.0) |
+| `xtts` | `xtts-v2`, `fasih` | Non-commercial |
+| `speecht5` | `speecht5-ar` | Non-commercial |
+| `omnivoice` | `omnivoice` | Non-commercial |
+| `mlx` | `voxtral-tts`, `higgs-tts-3`, `fish-s2-pro` | Mac with Apple Silicon only |
+| `all` | `qwen` + `cohere` + `sirocco` | |
 
-More in [docs/INSTALL.md](docs/INSTALL.md).
+For the gated Cohere model:
+
+```bash
+uv tool install --force "rawi[cohere] @ git+https://github.com/OmarSalah26/RAWI"
+export HF_TOKEN=hf_...          # https://huggingface.co/settings/tokens
+rawi pull cohere-ar
+```
+
+PyTorch models use the Apple GPU (MPS) or CUDA when available and fall back to the CPU.
+
+</details>
+
+### Update or uninstall
+
+```bash
+uv tool install --force "rawi @ git+https://github.com/OmarSalah26/RAWI"   # update to the latest main
+uv tool uninstall rawi                                                     # remove the CLI
+rm -rf ~/.rawi                                                             # also delete downloaded models
+```
+
+More options (Docker images, GPU notes, every environment variable) are in
+[docs/INSTALL.md](docs/INSTALL.md).
 
 ## Quick start
 
 ```bash
+# Speak
 rawi pull tiny-voca-ar
-rawi run tiny-voca-ar "مرحبًا بكم في راوي" -o hello.wav --play   # speak (--play on macOS)
+rawi run tiny-voca-ar "مرحبًا بكم في راوي" -o hello.wav --play
 rawi run tiny-voca-ar -f story.txt -o story.wav                  # long text from a file
 
+# Transcribe
 rawi pull whisper-turbo
-rawi run whisper-turbo hello.wav                                 # transcribe
+rawi run whisper-turbo hello.wav
 rawi run whisper-turbo call.mp3 --format json --language auto    # segments, detected language
 
+# Serve the OpenAI-compatible API
 rawi serve                                                       # http://127.0.0.1:11435/v1
 ```
 
-Other commands: `rawi models available` (every model), `rawi list` (downloaded), `rawi show <model>`
-(voices, license, size), `rawi ps` (loaded in the server), `rawi rm <model>`. If you skip
-`rawi pull`, `rawi run` offers to download the model (`-y` says yes).
+| Command | What it does |
+| --- | --- |
+| `rawi models available` | Every model Rawi can run |
+| `rawi list` | Models you've downloaded |
+| `rawi show <model>` | Voices, license, size, and whether it's downloaded |
+| `rawi ps` | Models loaded in the running server |
+| `rawi rm <model>` | Delete a downloaded model |
+
+If you skip `rawi pull`, `rawi run` offers to download the model (`-y` says yes).
 
 ## Models
 
-| Model | Task | Size | Notes |
+35 models: 27 for speech synthesis and 8 for transcription. ★ marks the default for its task.
+
+#### Text to speech: base install
+
+| Model | Size | Notes |
+| --- | --- | --- |
+| `tiny-voca-ar` ★ | 115 MB | Small, fast MSA voice on the CPU (24 kHz) |
+| `tiny-voca-ar-v2` | 110 MB | Eight MSA voices in four styles: assistant, news, story, promo |
+| `tiny-voca-saudi` | 110 MB | Saudi (Gulf) male voice, reads without MSA case endings |
+| `tiny-voca-ar-en` | 115 MB | MSA with English words mixed in (`اجتماع الـ team على Zoom`), male and female voices |
+| `supertonic-3` | 400 MB | Ten preset voices (`M1`-`M5`, `F1`-`F5`), 44.1 kHz; OpenRAIL-M |
+
+<details>
+<summary><b>Text to speech: optional extras</b> (22 models)</summary>
+
+| Model | Size | Notes | Extra |
 | --- | --- | --- | --- |
-| `tiny-voca-ar` ★ | TTS | 115 MB | Small, fast MSA voice on the CPU (24 kHz) |
-| `tiny-voca-ar-v2` | TTS | 110 MB | Eight MSA voices in four styles: assistant, news, story, promo |
-| `tiny-voca-saudi` | TTS | 110 MB | Saudi (Gulf) male voice, reads without MSA case endings |
-| `tiny-voca-ar-en` | TTS | 115 MB | MSA with English words mixed in (`اجتماع الـ team على Zoom`), male + female voices |
-| `supertonic-3` | TTS | 400 MB | Ten preset voices (`M1`-`M5`, `F1`-`F5`), 44.1 kHz; OpenRAIL-M |
-| `tiny-voca-ar-en` | TTS | 115 MB | Arabic with English words mixed in; male and female voices |
-| `nabra` | TTS | 415 MB | Small female MSA voice (Kokoro); needs `rawi[kokoro]` |
-| `silma-tts` | TTS | 2.8 GB | Light MSA model with automatic tashkeel; needs `rawi[f5]` |
-| `habibi-msa`, `-egy`, `-irq`, `-mar`, `-alg` | TTS | 1.4 GB each | One variety each: MSA, Egyptian, Iraqi, Moroccan, Algerian; needs `rawi[f5]` |
-| `chatterbox-ar` | TTS | 3.2 GB | Natural, expressive MSA; needs `rawi[chatterbox]` |
-| `lahgtna`, `lahgtna-v0` | TTS | 3.2 GB | Many Arabic dialects in one model; needs `rawi[chatterbox]` |
-| `voxcpm2` | TTS | 5.0 GB | 48 kHz, voice designed from a description; needs `rawi[voxcpm]` |
-| `chatterbox-ar` | TTS | 3.2 GB | Chatterbox Multilingual V3, 23 languages; needs `rawi[chatterbox]` |
-| `lahgtna` | TTS | 3.2 GB | Arabic dialects (Egypt, Gulf, Maghreb, Iraq, Levant, Sudan); `rawi[chatterbox]` |
-| `lahgtna-v0` | TTS | 3.2 GB | First Lahgtna release, for comparison; `rawi[chatterbox]` |
-| `voxcpm2` | TTS | 5 GB | 2B, 48 kHz, voices designed from a description (GPU recommended); `rawi[voxcpm]` |
-| `silma-tts` | TTS | 2.8 GB | SILMA TTS v1 Small, Arabic + English, auto tashkeel; `rawi[f5]` |
-| `habibi-msa`, `-egy`, `-irq`, `-mar`, `-alg` | TTS | 1.4 GB each | Habibi dialect models (MSA, Egyptian, Iraqi, Moroccan, Algerian); `rawi[f5]` |
-| `nabra` | TTS | 415 MB | Nabra-82M, female MSA voice, fast on CPU; `rawi[kokoro]` |
-| `habibi` | TTS | 1.4 GB | Habibi Unified: MSA and six dialects, the voice picks the dialect; `rawi[f5]`, non-commercial |
-| `habibi-sau`, `habibi-uae` | TTS | 1.4 GB each | Habibi Saudi (Najdi, Hijazi, Gulf voices) and Emirati; `rawi[f5]`, non-commercial |
-| `arabic-f5` | TTS | 5.5 GB | Arabic F5-TTS v2, MSA with auto tashkeel; `rawi[f5]`, non-commercial research |
-| `fasih` | TTS | 2 GB | Fasih: professional male MSA voice (XTTS v2 fine-tune); `rawi[xtts]`, non-commercial |
-| `xtts-v2` | TTS | 1.9 GB | Coqui XTTS v2, multilingual with built-in speakers; `rawi[xtts]`, non-commercial |
-| `speecht5-ar` | TTS | 610 MB | SpeechT5 ClArTTS, Classical Arabic male voice, 16 kHz; `rawi[speecht5]`, non-commercial |
-| `omnivoice` | TTS | 3.3 GB | OmniVoice, 600+ languages, voice from a description; `rawi[omnivoice]`, non-commercial |
-| `voxtral-tts`, `higgs-tts-3`, `fish-s2-pro` | TTS | 2.5-11 GB | Mac with Apple Silicon only, through mlx-audio; `rawi[mlx]`, mostly non-commercial |
-| `whisper-turbo` ★ | STT | 1.6 GB | Fast and accurate, ungated |
-| `whisper-small` | STT | 490 MB | For low-memory machines |
-| `whisper-medium` | STT | 1.5 GB | Between small and turbo |
-| `whisper-large-v3` | STT | 3.1 GB | A bit more accurate than turbo on Arabic, slower |
-| `whisper-dialectal` | STT | 3.1 GB | Fine-tuned on 13 Arabic dialects |
-| `qwen3-asr` | STT | 4.1 GB | More accurate than Whisper on Arabic; needs `rawi[qwen]` |
-| `sirocco-asr` | STT | 4.3 GB | Most accurate open Arabic ASR (MSA + dialects, punctuated); `rawi[sirocco]`, non-commercial |
-| `cohere-ar` | STT | 4.1 GB | Best Arabic and dialect accuracy; gated, needs `rawi[cohere]` |
+| `nabra` | 415 MB | Nabra-82M, female MSA voice, fast on the CPU | `kokoro` |
+| `silma-tts` | 2.8 GB | SILMA TTS v1 Small, Arabic and English, automatic tashkeel | `f5` |
+| `habibi-msa`, `-egy`, `-irq`, `-mar`, `-alg` | 1.4 GB each | One variety each: MSA, Egyptian, Iraqi, Moroccan, Algerian | `f5` |
+| `chatterbox-ar` | 3.2 GB | Chatterbox Multilingual V3: natural, expressive MSA (23 languages) | `chatterbox` |
+| `lahgtna` | 3.2 GB | Arabic dialects in one model (Egypt, Gulf, Maghreb, Iraq, Levant, Sudan) | `chatterbox` |
+| `lahgtna-v0` | 3.2 GB | First Lahgtna release, for comparison | `chatterbox` |
+| `voxcpm2` | 5 GB | 2B, 48 kHz, voices designed from a description (GPU recommended) | `voxcpm` |
+| `habibi` | 1.4 GB | Habibi Unified: MSA and six dialects, the voice picks the dialect. **Non-commercial** | `f5` |
+| `habibi-sau`, `habibi-uae` | 1.4 GB each | Saudi (Najdi, Hijazi, Gulf voices) and Emirati. **Non-commercial** | `f5` |
+| `arabic-f5` | 5.5 GB | Arabic F5-TTS v2, MSA with automatic tashkeel. **Non-commercial research** | `f5` |
+| `fasih` | 2 GB | Professional male MSA voice (XTTS v2 fine-tune). **Non-commercial** | `xtts` |
+| `xtts-v2` | 1.9 GB | Coqui XTTS v2, multilingual with built-in speakers. **Non-commercial** | `xtts` |
+| `speecht5-ar` | 610 MB | SpeechT5 ClArTTS, Classical Arabic male voice, 16 kHz. **Non-commercial** | `speecht5` |
+| `omnivoice` | 3.3 GB | 600+ languages, voice from a description. **Non-commercial** | `omnivoice` |
+| `voxtral-tts`, `higgs-tts-3`, `fish-s2-pro` | 2.5-11 GB | Apple Silicon only, through mlx-audio. Mostly non-commercial | `mlx` |
 
-★ default for its task. Licenses and sources are in [NOTICE](NOTICE); browse the models on the
-[model hub](https://omarsalah26.github.io/RAWI/docs/hub/) or add your own with
-[docs/MODELS.md](docs/MODELS.md).
+</details>
 
-## Use it from apps
+#### Speech to text
 
-Point any OpenAI SDK at Rawi:
+| Model | Size | Notes | Extra |
+| --- | --- | --- | --- |
+| `whisper-turbo` ★ | 1.6 GB | Fast and accurate, ungated | |
+| `whisper-small` | 490 MB | For low-memory machines | |
+| `whisper-medium` | 1.5 GB | Between small and turbo | |
+| `whisper-large-v3` | 3.1 GB | A bit more accurate than turbo on Arabic, slower | |
+| `whisper-dialectal` | 3.1 GB | Fine-tuned on 13 Arabic dialects | |
+| `qwen3-asr` | 4.1 GB | More accurate than Whisper on Arabic | `qwen` |
+| `sirocco-asr` | 4.3 GB | Top of the Open Universal Arabic ASR Leaderboard (MSA and dialects, punctuated). **Non-commercial** | `sirocco` |
+| `cohere-ar` | 4.1 GB | Best Arabic and dialect accuracy; gated | `cohere` |
+
+Licenses and sources are in [NOTICE](NOTICE), and `rawi show <model>` prints each model's
+license. Browse the models on the [model hub](https://omarsalah26.github.io/RAWI/docs/hub/) or
+add your own with [docs/MODELS.md](docs/MODELS.md).
+
+## Use it from your apps
+
+Start the server with `rawi serve`, then point any OpenAI SDK at it:
 
 ```python
 from openai import OpenAI
@@ -145,15 +324,24 @@ curl http://127.0.0.1:11435/v1/audio/speech -H 'Content-Type: application/json' 
 curl http://127.0.0.1:11435/v1/audio/transcriptions -F file=@salam.wav -F model=whisper-turbo
 ```
 
-OpenAI's model names work too: `tts-1` maps to `RAWI_DEFAULT_TTS` and `whisper-1` to
-`RAWI_DEFAULT_STT`. Models stay loaded for `RAWI_KEEP_ALIVE` (default `5m`). Set `RAWI_API_KEY`
-to require a bearer token. The full API, with streaming, errors and the `/api` management
-routes, is in [docs/API.md](docs/API.md).
+| Setting | Default | Purpose |
+| --- | --- | --- |
+| `RAWI_DEFAULT_TTS` / `RAWI_DEFAULT_STT` | `tiny-voca-ar` / `whisper-turbo` | What OpenAI's `tts-1` and `whisper-1` map to |
+| `RAWI_KEEP_ALIVE` | `5m` | How long an idle model stays loaded |
+| `RAWI_API_KEY` | *(unset)* | Require `Authorization: Bearer <key>` |
 
-**Open WebUI:** in Admin Panel > Settings > Audio, set both the Speech-to-Text and Text-to-Speech
-engines to *OpenAI*, with API base URL `http://localhost:11435/v1` (from Docker:
+The full API, with streaming, errors and the `/api` management routes, is in
+[docs/API.md](docs/API.md).
+
+<details>
+<summary><b>Open WebUI setup</b></summary>
+
+In **Admin Panel > Settings > Audio**, set both the Speech-to-Text and Text-to-Speech engines to
+*OpenAI*, with API base URL `http://localhost:11435/v1` (from Docker:
 `http://host.docker.internal:11435/v1`) and any API key. Use model `whisper-turbo` for STT, and
 model `tiny-voca-ar` with voice `default` for TTS.
+
+</details>
 
 ## Docker
 
@@ -169,20 +357,37 @@ docker compose -f docker/docker-compose.yml --profile webui up -d
 Images `ghcr.io/omarsalah26/rawi:latest` and `:cohere` are published for `linux/amd64` and
 `linux/arm64` when a release is tagged. Details in [docs/INSTALL.md](docs/INSTALL.md#docker).
 
+## How it works
+
+```mermaid
+flowchart LR
+    A["Your app<br/>OpenAI SDK · curl · Open WebUI"] -->|"/v1/audio/*"| S["rawi serve<br/>FastAPI"]
+    C["rawi run"] --> M
+    S --> M["Model manager<br/>load on demand · keep_alive"]
+    M --> T["TTS engines<br/>ONNX · PyTorch · MLX"]
+    M --> R["STT engines<br/>faster-whisper · transformers"]
+    T & R --> H[("~/.rawi<br/>pinned Hugging Face weights")]
+```
+
+Arabic text is normalized, numbers spelled out and tashkeel added before synthesis; long text
+is split into sentences, and with `"stream": true` each piece is sent as soon as it's ready. See
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the details.
+
 ## Documentation
 
 | | |
 | --- | --- |
-| [Documentation website](https://omarsalah26.github.io/RAWI/docs/) | Full guides and reference (source in `website/`) |
-| [docs/INSTALL.md](docs/INSTALL.md) | macOS, Linux, Docker, extras |
-| [docs/API.md](docs/API.md) | HTTP API: every route, field and error code |
-| [docs/MODELS.md](docs/MODELS.md) | Adding a model |
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | How Rawi is built |
-| [CHANGELOG.md](CHANGELOG.md) | What changed |
+| 📚 [Documentation website](https://omarsalah26.github.io/RAWI/docs/) | Full guides and reference (source in `website/`) |
+| 🧰 [docs/INSTALL.md](docs/INSTALL.md) | macOS, Linux, Docker, extras |
+| 🔌 [docs/API.md](docs/API.md) | HTTP API: every route, field and error code |
+| ➕ [docs/MODELS.md](docs/MODELS.md) | Adding a model |
+| 🏗️ [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | How Rawi is built |
+| 📝 [CHANGELOG.md](CHANGELOG.md) | What changed |
 
 ## Development
 
 ```bash
+git clone https://github.com/OmarSalah26/RAWI && cd RAWI
 uv sync --extra dev               # add --extra cohere / qwen / voxcpm / f5 / kokoro / chatterbox / xtts / speecht5 / omnivoice / mlx
 uv run rawi --help
 uv run pytest -m "not slow"       # fast tests; -m slow downloads real models
@@ -214,17 +419,47 @@ their own licenses; see [NOTICE](NOTICE) for model and code attributions.
 
 > **الحالة:** إصدار تجريبي مبكر (0.0.1)، غير منشور على PyPI بعد، لذا يُثبَّت من GitHub.
 
-### التثبيت والبدء السريع
+### التثبيت
+
+**الخطوة 1: ثبّت uv و ffmpeg**
+
+على macOS:
 
 ```bash
 brew install uv ffmpeg
-uv tool install "rawi @ git+https://github.com/OmarSalah26/RAWI"
+```
 
+على Linux (Debian / Ubuntu):
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+sudo apt-get install -y ffmpeg
+```
+
+**الخطوة 2: ثبّت راوي**
+
+```bash
+uv tool install "rawi @ git+https://github.com/OmarSalah26/RAWI"
+```
+
+**الخطوة 3: تحقّق من التثبيت**
+
+```bash
+rawi version
+```
+
+**الخطوة 4: نزّل نموذجًا وجرّبه**
+
+```bash
 rawi pull tiny-voca-ar
 rawi run tiny-voca-ar "مرحبًا بكم في راوي" -o hello.wav
 rawi run whisper-turbo hello.wav
 rawi serve
 ```
+
+النماذج الأثقل تحتاج إلى إضافة (extra)، مثل:
+`uv tool install --force "rawi[qwen] @ git+https://github.com/OmarSalah26/RAWI"`.
+القائمة الكاملة في قسم [Installation](#installation).
 
 ### النماذج
 
