@@ -110,6 +110,9 @@ All notable changes to this project are documented here. The format follows
 - After the first real CI run: `voxtral-tts` now uses the 4-bit MLX conversion (2.5 GB instead
   of 8 GB, fits 8 GB Macs and the CI runner); `moss-tts-nano` was removed (no recognizable Arabic,
   CER 0.8); the `xtts` extra installs `coqui-tts[codec]` (torchcodec, needed with torch >= 2.9).
+- Main CI follow-ups: `habibi` and `arabic-f5` round trip at CER 0.000; the XTTS engine no longer
+  chains `Xtts.eval()` (it returns None), and the `mlx` extra requires `mistral-common>=1.13`
+  (Voxtral's `tekken.json` uses `voice_num_audio_tokens`).
 ### Documentation on GitHub Pages
 - The model hub deploy (`hub.yml`) now also builds the MkDocs site from `website/` and publishes
   it at https://omarsalah26.github.io/RAWI/docs/. The hub page links to it, and the README's
