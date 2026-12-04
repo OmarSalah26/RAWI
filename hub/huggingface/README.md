@@ -40,7 +40,7 @@ repository at a pinned commit.
 | `cohere-ar` | Speech to text | [CohereLabs/cohere-transcribe-arabic-07-2026](https://huggingface.co/CohereLabs/cohere-transcribe-arabic-07-2026) | Apache-2.0 | best Arabic and dialect accuracy; gated, needs `rawi[cohere]` |
 
 Browse them with sizes, dialects and install commands on the
-[model hub](https://omarsalah26.github.io/RAWI/).
+[model hub](https://omarsalah26.github.io/RAWI/docs/hub/).
 
 ## What this organization is for
 

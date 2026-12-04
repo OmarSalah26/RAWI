@@ -82,7 +82,7 @@ markdown_extensions:
 
 nav:
   - Home: index.md
-  - Model hub: https://omarsalah26.github.io/RAWI/
+  - Model hub: hub.md
   - Getting started:
       - Installation: getting-started/installation.md
       - Quick start: getting-started/quickstart.md

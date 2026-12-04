@@ -2,7 +2,7 @@ name: Model hub
 
 # Renders src/rawi/registry/models.yaml into a static site, builds the MkDocs documentation from
 # website/ into its docs/ folder, and deploys both to GitHub Pages:
-#   https://omarsalah26.github.io/RAWI/        model hub
+#   https://omarsalah26.github.io/RAWI/        redirects to the model hub at /RAWI/docs/hub/
 #   https://omarsalah26.github.io/RAWI/docs/   documentation
 # One-time setup: repository Settings > Pages > Source: "GitHub Actions".
 
@@ -39,7 +39,7 @@ jobs:
       - name: Render
         run: |
           uv sync --python 3.11
-          uv run python hub/build.py --out hub/_site
+          uv run python hub/build.py --out hub/_site --docs-page website/docs/hub.md --redirect docs/hub/
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
