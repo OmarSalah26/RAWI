@@ -12,6 +12,7 @@ from rawi.registry.manifest import ModelSpec
 
 ENGINES: dict[str, str] = {
     "tiny_voca_onnx": "rawi.engines.tts.tiny_voca:TinyVocaEngine",
+    "tiny_voca_cs_onnx": "rawi.engines.tts.tiny_voca_cs:TinyVocaCodeSwitchEngine",
     "supertonic_onnx": "rawi.engines.tts.supertonic:SupertonicEngine",
     "faster_whisper": "rawi.engines.stt.faster_whisper:FasterWhisperEngine",
     "cohere_asr": "rawi.engines.stt.cohere:CohereAsrEngine",

@@ -1,0 +1,30 @@
+# TEMPORARY: runs the vendoring script where Hugging Face is reachable and commits the result.
+# Removed again before the PR is ready.
+name: vendor tiny-voca-cs (temporary)
+
+on:
+  push:
+    branches: [claude/project-thread-ycpyaq]
+    paths: [.github/workflows/vendor-tmp.yml, scripts/vendor_tiny_voca_cs.py]
+
+permissions:
+  contents: write
+
+jobs:
+  vendor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --extra dev --python 3.11
+      - id: v
+        run: |
+          uv run python scripts/vendor_tiny_voca_cs.py | tee out.txt
+          echo "rev=$(awk '/^revision/{print $2}' out.txt)" >> "$GITHUB_OUTPUT"
+      - run: sed -i "s/PASTE_SHA_HERE/${{ steps.v.outputs.rev }}/" src/rawi/registry/models.yaml
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add src/rawi/vendor src/rawi/registry/models.yaml
+          git commit -m "Vendor tiny-voca code-switching front end (scripts/vendor_tiny_voca_cs.py)"
+          git push
