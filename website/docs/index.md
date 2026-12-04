@@ -5,10 +5,12 @@ hide:
 
 <div class="hero" markdown>
 
-# Rawi <span dir="rtl">راوي</span>
+<span class="eyebrow">Local · Open source · OpenAI-compatible</span>
 
-<p class="tagline">Run Arabic speech models on your own machine.<br>
-Text to speech and speech to text, behind an OpenAI-compatible API.</p>
+<h1 dir="rtl">راوي: الكلام العربي <span class="copper">على جهازك</span><span class="latin" dir="ltr">Rawi runs Arabic speech models on your own machine</span></h1>
+
+<p class="tagline">Text to speech and speech to text for Arabic, behind an OpenAI-compatible API.
+No audio leaves your computer.</p>
 
 [Install Rawi](getting-started/installation.md){ .md-button .md-button--primary }
 [Quick start](getting-started/quickstart.md){ .md-button }
