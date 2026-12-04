@@ -1,0 +1,135 @@
+# Installation
+
+Rawi runs natively on **macOS** (Apple Silicon or Intel) and **Linux**, or anywhere Docker runs.
+Models are not bundled: `rawi pull` downloads them on demand into `~/.rawi` (change this with
+[`RAWI_HOME`](../reference/configuration.md)).
+
+!!! info "Not on PyPI yet"
+    Rawi is in early development and not yet published to PyPI, so these instructions install it
+    straight from GitHub. Once it is published, `uv tool install rawi` (or `pipx install rawi`)
+    will be enough.
+
+## Requirements
+
+| | Minimum | Notes |
+| --- | --- | --- |
+| Python | 3.10 (3.11 recommended) | `uv` downloads a suitable Python for you |
+| Disk | ~150 MB for the base install | plus the models you pull, 110 MB to 4 GB each |
+| Memory | 2 GB free | 8 GB or more for `whisper-large-v3`, `whisper-dialectal`, `qwen3-asr`, `cohere-ar` |
+| ffmpeg | optional, recommended | needed for mp3/opus/aac output and to decode mp3, m4a, webm uploads |
+
+## macOS
+
+=== "uv (recommended)"
+
+    ```bash
+    # 1. Tools: uv (Python package manager) and ffmpeg (audio formats)
+    brew install uv ffmpeg
+    #    no Homebrew? curl -LsSf https://astral.sh/uv/install.sh | sh
+
+    # 2. Rawi
+    uv tool install "rawi @ git+https://github.com/OmarSalah26/RAWI"
+
+    # 3. Check it works
+    rawi version
+    ```
+
+=== "pipx"
+
+    ```bash
+    brew install pipx ffmpeg
+    pipx ensurepath
+    pipx install "git+https://github.com/OmarSalah26/RAWI"
+    rawi version
+    ```
+
+=== "pip in a virtualenv"
+
+    ```bash
+    brew install ffmpeg
+    python3 -m venv ~/.venvs/rawi
+    source ~/.venvs/rawi/bin/activate
+    pip install "rawi @ git+https://github.com/OmarSalah26/RAWI"
+    rawi version
+    ```
+
+`uv tool install` puts the `rawi` command on your `PATH` (in `~/.local/bin`). If your shell
+can't find it, run `uv tool update-shell` and open a new terminal.
+
+On Apple Silicon, the Cohere and Qwen3 models use the Apple GPU (MPS) when available. Whisper and
+the TTS models run on the CPU, which is already fast on M-series chips.
+
+## Linux
+
+The same commands work; install ffmpeg with your package manager:
+
+```bash
+sudo apt-get install ffmpeg          # Debian / Ubuntu
+# sudo dnf install ffmpeg            # Fedora (RPM Fusion)
+curl -LsSf https://astral.sh/uv/install.sh | sh
+uv tool install "rawi @ git+https://github.com/OmarSalah26/RAWI"
+```
+
+## Windows
+
+Windows is not tested yet. Use [Docker](../guides/docker.md) or WSL 2 with the Linux
+instructions.
+
+## Docker
+
+```bash
+docker build -f docker/Dockerfile -t rawi .        # from a clone of the repository
+docker run -d --name rawi -p 11435:11435 -v rawi-data:/data rawi
+docker exec rawi rawi pull tiny-voca-ar
+```
+
+Prebuilt images (`ghcr.io/omarsalah26/rawi:latest` and `:cohere`) are published when a release
+is tagged. See the [Docker guide](../guides/docker.md) for Compose, Open WebUI, and the Cohere
+image.
+
+## Optional extras
+
+The base install covers `tiny-voca-ar`, `tiny-voca-ar-v2`, `tiny-voca-saudi`, `supertonic-3` and
+every Whisper model, with no PyTorch. Two speech-to-text models need an extra set of
+dependencies (PyTorch and Hugging Face Transformers, roughly 1 to 3 GB):
+
+| Extra | Unlocks | Install |
+| --- | --- | --- |
+| `cohere` | `cohere-ar` (gated, also needs `HF_TOKEN`) | `uv tool install "rawi[cohere] @ git+https://github.com/OmarSalah26/RAWI"` |
+| `qwen` | `qwen3-asr` | `uv tool install "rawi[qwen] @ git+https://github.com/OmarSalah26/RAWI"` |
+| `all` | both | `uv tool install "rawi[all] @ git+https://github.com/OmarSalah26/RAWI"` |
+
+With pip or pipx, the same names work: `pipx install "rawi[qwen] @ git+https://github.com/OmarSalah26/RAWI"`.
+If you already installed Rawi with uv, re-run `uv tool install` with the extra and `--force`.
+
+If you try a model whose extra is missing, Rawi stops and prints the exact install command.
+
+### Gated models and `HF_TOKEN`
+
+`cohere-ar` is gated on Hugging Face: you must accept its terms before you can download it.
+
+1. Sign in at [huggingface.co](https://huggingface.co) and open
+   [CohereLabs/cohere-transcribe-arabic-07-2026](https://huggingface.co/CohereLabs/cohere-transcribe-arabic-07-2026).
+   Accept the terms.
+2. Create a read token at [huggingface.co/settings/tokens](https://huggingface.co/settings/tokens).
+3. Make it available to Rawi:
+
+    ```bash
+    export HF_TOKEN=hf_...            # add to ~/.zshrc or ~/.bashrc to keep it
+    rawi pull cohere-ar
+    ```
+
+The token is only used to download. Transcription itself runs offline.
+
+## Upgrading and uninstalling
+
+```bash
+uv tool upgrade rawi                 # or: uv tool install --force "rawi @ git+https://github.com/OmarSalah26/RAWI"
+uv tool uninstall rawi               # or: pipx uninstall rawi
+rm -rf ~/.rawi                       # also delete downloaded models and settings
+```
+
+## Next steps
+
+- [Quick start](quickstart.md): speak and transcribe your first Arabic sentence.
+- [Model catalog](../reference/models.md): pick the right model for your machine.
