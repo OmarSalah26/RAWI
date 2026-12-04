@@ -64,7 +64,13 @@
   - `voxcpm` (`rawi[voxcpm]`): `openbmb/VoxCPM2` (`voxcpm2`), Apache-2.0, 48 kHz. Voices are voice-design prompts; denoiser and torch.compile off.
   - `f5_tts` (`rawi[f5]`): `silma-ai/silma-tts` (`silma-tts`, Apache-2.0, own 150M arch, CATT tashkeel) and the Apache-2.0 Habibi specialized models (`habibi-msa/-egy/-irq/-mar/-alg`; SAU, UAE and Unified are CC-BY-NC-SA). Reference clips and the Vocos vocoder are manifest assets; sampling follows Habibi's `infer_batch_process` (dialect tag `<id>〈text〉`).
   - `kokoro` (`rawi[kokoro]`): `oddadmix/Nabra-82M-v0.1` (`nabra`), Apache-2.0. Front end from the model card's `arabic_g2p.py`, with CATT in place of camel-tools.
-- Skipped from this batch: MOSS-TTS (8.5B) and MOSS-TTS-Nano (needs its GitHub code and pynini; README says not yet licensed for redistribution). Non-commercial open weights (OmniVoice, Higgs TTS 3, Fish Speech S2 Pro/S1-mini, XTTS v2, Fasih, Voxtral, Arabic F5/Spark, OuteTTS, SpeechT5 Arabic, KaniTTS under the LFM license, Habibi SAU/UAE/Unified) follow in a separate change, flagged by license.
+- Non-commercial open weights (second change, 2026-12-04; omar asked for these too, each flagged by its license):
+  - `f5_tts`: Habibi `habibi` (Unified; voices msa/najdi/uae/egy/irq/mar/alg pick dialect + reference clip through per-voice options `ref_audio:<voice>`), `habibi-sau` (Najdi/Hijazi/Gulf voices), `habibi-uae` (CC-BY-NC-SA); `IbrahimSalah/Arabic-F5-TTS-v2` (`arabic-f5`, new arch `f5_base_arabic`: 18 heads, 8 conv layers, `pe_attn_head` 1; CATT tashkeel, cfg 1.8).
+  - New `xtts` engine (`rawi[xtts]`, coqui-tts MPL-2.0): `coqui/XTTS-v2` (`xtts-v2`, built-in speakers) and `NightPrince/Fasih-TTS-V1` (`fasih`, `speaker_latents.pt`, CATT tashkeel), CPML.
+  - New `speecht5` engine (`rawi[speecht5]`): `MBZUAI/speecht5_tts_clartts_ar` (`speecht5-ar`, CC-BY-NC-4.0) + `microsoft/speecht5_hifigan` and the `herwoww/arabic_xvector_embeddings` parquet (row 105) as assets.
+  - New `omnivoice` engine (`rawi[omnivoice]`): `k2-fsa/OmniVoice` (CC-BY-NC weights), voice-design tag lists as voices.
+  - New `mlx_audio` engine (`rawi[mlx]`, Apple Silicon only; Voxtral and Higgs have no CPU/torch path): `voxtral-tts` (voice `ar_male`), `higgs-tts-3`, `fish-s2-pro`, `moss-tts-nano` (the mlx-community conversion, Apache-2.0; the last three speak in the voice of the Habibi MSA reference clip).
+- Still skipped: Fish Speech S1-mini (gated, older dual-AR arch), KaniTTS (needs NeMo, LFM license), Arabic Spark (custom code; mlx-audio's Spark support for it is unverified), OuteTTS (mlx-audio picks it by repo name and fetches the DAC codec at runtime), MOSS-TTS 8B (too large for the value).
 
 ### 1.2 STT (primary) — `CohereLabs/cohere-transcribe-arabic-07-2026`
 - 2B params, BF16, Conformer encoder-decoder. Apache‑2.0. **Gated** on Hugging Face → user must accept terms and provide `HF_TOKEN`.
@@ -114,7 +120,7 @@
 **Dependency extras** (keep base install light):
 - `rawi` (base): CLI, server, tiny-voca TTS, faster-whisper STT.
 - `rawi[cohere]`: torch + transformers>=5.4 + librosa + sentencepiece + protobuf + accelerate.
-- `rawi[qwen]`, `rawi[chatterbox]`, `rawi[voxcpm]`, `rawi[f5]`, `rawi[kokoro]`: one per torch engine (§1.1d).
+- `rawi[qwen]`, `rawi[chatterbox]`, `rawi[voxcpm]`, `rawi[f5]`, `rawi[kokoro]`, `rawi[xtts]`, `rawi[speecht5]`, `rawi[omnivoice]`: one per torch engine (§1.1d). `rawi[mlx]`: mlx-audio, Apple Silicon only.
 - `rawi[dev]`: test/lint tools.
 - `rawi[all]`.
 

@@ -6,15 +6,19 @@ one reference clip (a manifest asset) and its transcript, so the voice is fixed 
 
 Supported checkpoints (``options`` in the manifest):
 
-* ``arch``: ``f5_v1_base`` (F5-TTS v1 Base, used by Habibi) or ``silma_v1_small`` (SILMA's
-  150M variant).
+* ``arch``: ``f5_v1_base`` (F5-TTS v1 Base, used by Habibi), ``silma_v1_small`` (SILMA's
+  150M variant) or ``f5_base_arabic`` (the 18-head, 8-conv-layer Base used by Arabic-F5-TTS).
 * ``ckpt`` / ``vocab``: paths inside the model folder.
 * ``use_ema``: read the EMA weights (Habibi) or the plain weights (SILMA).
 * ``ref_audio`` / ``ref_text``: the voice clip (path inside the model folder) and transcript.
 * ``dialect``: Habibi dialect tag (``MSA``, ``EGY``, ``IRQ``, ``MAR``, ``ALG``, ...). The text
   is wrapped as ``<tag>〈text〉`` like the Habibi reference code.
 * ``tashkeel``: diacritize the text with CATT first (SILMA expects tashkeel).
-* ``nfe_step``: flow-matching steps (quality vs speed).
+* ``nfe_step`` / ``cfg_strength``: flow-matching steps and guidance (quality vs speed).
+
+A model can offer several voices (for example the Habibi Unified model, one per dialect): the
+keys ``ref_audio``, ``ref_text`` and ``dialect`` may be given per voice as ``ref_audio:<voice>``
+and so on, falling back to the plain key.
 
 The Vocos vocoder (``charactr/vocos-mel-24khz``, MIT) is a manifest asset; its tiny config is
 written next to it on first load. Output is 24 kHz. Speed is supported.
@@ -25,6 +29,7 @@ Per call: ``nfe_step``, ``cfg_strength`` (default 2.0).
 from __future__ import annotations
 
 import logging
+from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
@@ -52,6 +57,19 @@ ARCHS: dict[str, dict[str, Any]] = {
         qk_norm=None,
         conv_layers=4,
         pe_attn_head=None,
+        attn_backend="torch",
+        attn_mask_enabled=False,
+        checkpoint_activations=False,
+    ),
+    "f5_base_arabic": dict(
+        dim=1024,
+        depth=22,
+        heads=18,
+        ff_mult=2,
+        text_dim=512,
+        text_mask_padding=False,
+        conv_layers=8,
+        pe_attn_head=1,
         attn_backend="torch",
         attn_mask_enabled=False,
         checkpoint_activations=False,
@@ -142,6 +160,18 @@ def frames_for(ref_frames: int, ref_text: str, text: str, speed: float) -> int:
     return ref_frames + int(ref_frames / max(utf8_len(ref_text), 1) * utf8_len(text) / local_speed)
 
 
+@dataclass
+class Reference:
+    """One voice: the reference clip (24 kHz, RMS-normalized), its transcript and dialect tag."""
+
+    audio: Any
+    text: str
+    dialect: str | None
+    rms: float = TARGET_RMS
+    seconds: float = 5.0
+    tensor: Any = None
+
+
 class F5Engine(TorchTTSEngine):
     EXTRA = "f5"
     SUPPORTS_SPEED = True
@@ -150,10 +180,7 @@ class F5Engine(TorchTTSEngine):
         super().__init__(*args, **kwargs)
         self._model: Any = None
         self._vocoder: Any = None
-        self._ref: Any = None  # torch tensor (1, T) at 24 kHz, RMS-normalized
-        self._ref_audio: Any = None
-        self._ref_rms = TARGET_RMS
-        self._ref_seconds = 5.0
+        self._refs: dict[str, Reference] = {}
         self._budget = 200
         self.sample_rate = SAMPLE_RATE
 
@@ -162,13 +189,18 @@ class F5Engine(TorchTTSEngine):
     def _opt(self, key: str, default: Any = None) -> Any:
         return self.spec.options.get(key, default)
 
-    @property
-    def ref_text(self) -> str:
-        return str(self._opt("ref_text", "")).strip()
+    def voice_opt(self, key: str, voice: str, default: Any = None) -> Any:
+        """Per-voice option (``key:voice``), else the plain key."""
+        return self.spec.options.get(f"{key}:{voice}", self.spec.options.get(key, default))
 
-    @property
-    def dialect(self) -> str | None:
-        value = self._opt("dialect")
+    def voice_ids(self) -> list[str]:
+        return [v.id for v in self.spec.voices] or ["default"]
+
+    def ref_text(self, voice: str) -> str:
+        return str(self.voice_opt("ref_text", voice, "")).strip()
+
+    def dialect(self, voice: str) -> str | None:
+        value = self.voice_opt("dialect", voice)
         return str(value).upper() if value else None
 
     @property
@@ -180,30 +212,38 @@ class F5Engine(TorchTTSEngine):
 
     def required_files(self) -> list[Path]:
         d = self.model_dir
+        refs = {str(self.voice_opt("ref_audio", v, "ref/ref.wav")) for v in self.voice_ids()}
         return [
             d / str(self._opt("ckpt", "model.pt")),
             d / str(self._opt("vocab", "vocab.txt")),
-            d / str(self._opt("ref_audio", "ref/ref.wav")),
+            *(d / r for r in sorted(refs)),
             d / "vocos" / "pytorch_model.bin",
         ]
 
     # ---- lifecycle -----------------------------------------------------------------------
 
-    def _load_ref(self) -> None:
+    def _load_ref(self, voice: str) -> Reference:
         import numpy as np
 
         from rawi.audio.io import decode
 
-        path = self.model_dir / str(self._opt("ref_audio"))
+        path = self.model_dir / str(self.voice_opt("ref_audio", voice))
         audio, _ = decode(path.read_bytes(), target_sr=SAMPLE_RATE)
         audio = audio.astype(np.float32)
-        self._ref_seconds = len(audio) / SAMPLE_RATE
         rms = float(np.sqrt(np.mean(np.square(audio)))) if audio.size else TARGET_RMS
-        self._ref_rms = rms
         if 0 < rms < TARGET_RMS:
             audio = audio * (TARGET_RMS / rms)
-        self._ref_audio = audio
-        self._budget = piece_budget(self.ref_text, self._ref_seconds)
+        return Reference(
+            audio=audio,
+            text=self.ref_text(voice),
+            dialect=self.dialect(voice),
+            rms=rms,
+            seconds=len(audio) / SAMPLE_RATE,
+        )
+
+    def _load_refs(self) -> None:
+        self._refs = {v: self._load_ref(v) for v in self.voice_ids()}
+        self._budget = min(piece_budget(r.text, r.seconds) for r in self._refs.values())
 
     def _load_model(self, device: str) -> None:
         import torch
@@ -217,7 +257,7 @@ class F5Engine(TorchTTSEngine):
         config = vocos_dir / "config.yaml"
         if not config.is_file():
             config.write_text(VOCOS_CONFIG, encoding="utf-8")
-        self._load_ref()
+        self._load_refs()
         if as_bool(self._opt("tashkeel", False)):
             self._configure_tashkeel()
         self._vocoder = load_vocoder("vocos", True, str(vocos_dir), device)
@@ -231,7 +271,8 @@ class F5Engine(TorchTTSEngine):
             use_ema=as_bool(self._opt("use_ema", True)),
             device=device,
         )
-        self._ref = torch.from_numpy(self._ref_audio).unsqueeze(0).to(device)
+        for ref in self._refs.values():
+            ref.tensor = torch.from_numpy(ref.audio).unsqueeze(0).to(device)
 
     def _configure_tashkeel(self) -> None:
         from rawi.vendor.tiny_voca_ar import arabic_frontend
@@ -242,7 +283,7 @@ class F5Engine(TorchTTSEngine):
     def _unload_model(self) -> None:
         self._model = None
         self._vocoder = None
-        self._ref = None
+        self._refs = {}
 
     # ---- synthesis -----------------------------------------------------------------------
 
@@ -260,12 +301,13 @@ class F5Engine(TorchTTSEngine):
     ) -> npt.NDArray[np.float32]:
         import torch
 
-        ref_frames = self._ref.shape[-1] // HOP_LENGTH
-        duration = frames_for(ref_frames, self.ref_text, piece, speed)
-        text = format_text(self.ref_text, piece, self.dialect)
+        ref = self._refs.get(voice) or next(iter(self._refs.values()))
+        ref_frames = ref.tensor.shape[-1] // HOP_LENGTH
+        duration = frames_for(ref_frames, ref.text, piece, speed)
+        text = format_text(ref.text, piece, ref.dialect)
         with torch.inference_mode():
             mel, _ = self._model.sample(
-                cond=self._ref,
+                cond=ref.tensor,
                 text=[text],
                 duration=duration,
                 steps=int(self._option(opts, "nfe_step", 32)),
@@ -274,6 +316,6 @@ class F5Engine(TorchTTSEngine):
             )
             mel = mel.to(torch.float32)[:, ref_frames:, :].permute(0, 2, 1)
             wave = self._vocoder.decode(mel)
-        if self._ref_rms < TARGET_RMS:
-            wave = wave * (self._ref_rms / TARGET_RMS)
+        if ref.rms < TARGET_RMS:
+            wave = wave * (ref.rms / TARGET_RMS)
         return as_mono_float(wave)

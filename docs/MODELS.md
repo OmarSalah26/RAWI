@@ -16,8 +16,12 @@ Engines today:
 | `qwen3_asr` | STT | Qwen3-ASR transformers checkpoints | `qwen` |
 | `chatterbox` | TTS | Chatterbox Multilingual checkpoints and fine-tunes (`options.t3_file`) | `chatterbox` |
 | `voxcpm` | TTS | VoxCPM / VoxCPM 2 | `voxcpm` |
-| `f5_tts` | TTS | F5-TTS checkpoints with a reference clip (`options`: `arch`, `ckpt`, `vocab`, `ref_audio`, `ref_text`, `dialect`, `tashkeel`) | `f5` |
+| `f5_tts` | TTS | F5-TTS checkpoints with a reference clip (`options`: `arch`, `ckpt`, `vocab`, `ref_audio`, `ref_text`, `dialect`, `tashkeel`, `cfg_strength`; per voice: `ref_audio:<voice>` etc.) | `f5` |
 | `kokoro` | TTS | Kokoro/StyleTTS2 Arabic fine-tunes (espeak-ng + CATT front end) | `kokoro` |
+| `xtts` | TTS | Coqui XTTS v2 and fine-tunes; built-in speakers or `options.latents` (precomputed voice), optional CATT `tashkeel` | `xtts` |
+| `speecht5` | TTS | SpeechT5 TTS checkpoints with the HiFi-GAN vocoder and an x-vector parquet (assets) | `speecht5` |
+| `omnivoice` | TTS | OmniVoice; voices are voice-design tag lists (`male, middle-aged, moderate pitch`) | `omnivoice` |
+| `mlx_audio` | TTS | any TTS model mlx-audio loads (Voxtral, Higgs TTS 3, Fish S2, MOSS-TTS-Nano, ...); `options.voice` preset or `ref_audio`/`ref_text`; Apple Silicon only | `mlx` |
 
 The torch TTS engines share `rawi/engines/tts/torch_base.py` (device fallback, sentence
 splitting, number reading, silence between sentences); a new one only implements loading and

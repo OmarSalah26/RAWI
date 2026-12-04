@@ -54,6 +54,8 @@ qwen = [
 # Chatterbox Multilingual V3 and Lahgtna (MIT).
 chatterbox = [
     "chatterbox-tts>=0.1.7",
+    # resemble-perth (Chatterbox's watermarker) still imports pkg_resources, removed in 81.
+    "setuptools<81",
 ]
 # VoxCPM 2 (Apache-2.0).
 voxcpm = [
@@ -70,6 +72,28 @@ kokoro = [
     "misaki>=0.9.4; python_version < '3.13'",
     "phonemizer-fork>=3.3.2",
     "espeakng-loader>=0.2.4",
+]
+# Non-commercial Arena models (each model's license is in `rawi show <model>`).
+# Coqui XTTS v2 and Fasih (weights CPML; coqui-tts is MPL-2.0).
+xtts = [
+    "coqui-tts>=0.27.5",
+    "torch>=2.4",
+    "torchaudio>=2.4",
+]
+# SpeechT5 fine-tuned on ClArTTS (weights CC-BY-NC-4.0); pyarrow reads the x-vector file.
+speecht5 = [
+    "torch>=2.4",
+    "transformers>=4.40",
+    "sentencepiece>=0.2",
+    "pyarrow>=15",
+]
+# OmniVoice (weights CC-BY-NC-4.0, code Apache-2.0).
+omnivoice = [
+    "omnivoice>=0.2.1",
+]
+# Apple Silicon only: Voxtral TTS, Higgs TTS 3, Fish S2 Pro, MOSS-TTS-Nano through mlx-audio.
+mlx = [
+    "mlx-audio>=0.6.9; sys_platform == 'darwin' and platform_machine == 'arm64' and python_version >= '3.11'",
 ]
 dev = [
     "pytest>=8.2",
@@ -96,6 +120,12 @@ conflicts = [
     [{ extra = "chatterbox" }, { extra = "f5" }],
     [{ extra = "chatterbox" }, { extra = "kokoro" }],
     [{ extra = "chatterbox" }, { extra = "all" }],
+    [{ extra = "chatterbox" }, { extra = "xtts" }],
+    [{ extra = "chatterbox" }, { extra = "speecht5" }],
+    [{ extra = "chatterbox" }, { extra = "omnivoice" }],
+    [{ extra = "chatterbox" }, { extra = "mlx" }],
+    [{ extra = "f5" }, { extra = "mlx" }],
+    [{ extra = "mlx" }, { extra = "voxcpm" }],
 ]
 
 [build-system]
@@ -141,7 +171,7 @@ ignore_errors = true
 follow_imports = "skip"
 
 [[tool.mypy.overrides]]
-module = ["onnxruntime", "onnxruntime.*", "faster_whisper", "faster_whisper.*", "soxr", "soundfile", "torch", "torch.*", "transformers", "transformers.*", "chatterbox.*", "voxcpm", "voxcpm.*", "f5_tts.*", "kokoro", "kokoro.*", "misaki.*", "safetensors.*"]
+module = ["onnxruntime", "onnxruntime.*", "faster_whisper", "faster_whisper.*", "soxr", "soundfile", "torch", "torch.*", "transformers", "transformers.*", "chatterbox.*", "voxcpm", "voxcpm.*", "f5_tts.*", "kokoro", "kokoro.*", "misaki.*", "safetensors.*", "TTS.*", "pyarrow", "pyarrow.*", "omnivoice", "omnivoice.*", "mlx", "mlx.*", "mlx_audio", "mlx_audio.*"]
 ignore_missing_imports = true
 
 [[tool.mypy.overrides]]
