@@ -1,6 +1,9 @@
 name: Model hub
 
-# Renders src/rawi/registry/models.yaml into a static site and deploys it to GitHub Pages.
+# Renders src/rawi/registry/models.yaml into a static site, builds the MkDocs documentation from
+# website/ into its docs/ folder, and deploys both to GitHub Pages:
+#   https://omarsalah26.github.io/RAWI/        model hub
+#   https://omarsalah26.github.io/RAWI/docs/   documentation
 # One-time setup: repository Settings > Pages > Source: "GitHub Actions".
 
 on:
@@ -9,11 +12,13 @@ on:
     paths:
       - "src/rawi/registry/models.yaml"
       - "hub/**"
+      - "website/**"
       - ".github/workflows/hub.yml"
   pull_request:
     paths:
       - "src/rawi/registry/models.yaml"
       - "hub/**"
+      - "website/**"
   workflow_dispatch:
 
 permissions:
@@ -35,6 +40,15 @@ jobs:
         run: |
           uv sync --python 3.11
           uv run python hub/build.py --out hub/_site
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Build the documentation into docs/
+        env:
+          NO_MKDOCS_2_WARNING: "1"
+        run: |
+          pip install -r website/requirements.txt
+          mkdocs build -f website/mkdocs.yml --strict --site-dir "$GITHUB_WORKSPACE/hub/_site/docs"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: hub/_site

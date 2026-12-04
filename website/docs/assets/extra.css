@@ -1,0 +1,13 @@
+/* Arabic text: a font with good Arabic glyphs, and right-to-left blocks. */
+[dir="rtl"], .rtl {
+  direction: rtl;
+  text-align: right;
+  font-family: "Noto Naskh Arabic", "Noto Sans Arabic", "Geeza Pro", "Segoe UI", sans-serif;
+  line-height: 1.9;
+}
+/* Keep code left-to-right inside Arabic pages. */
+[dir="rtl"] pre, [dir="rtl"] code { direction: ltr; text-align: left; unicode-bidi: embed; }
+.md-typeset .arabic-sample { font-size: 1.15em; }
+.md-typeset .hero { text-align: center; padding: 1.5rem 0 0.5rem; }
+.md-typeset .hero h1 { margin-bottom: 0.2rem; }
+.md-typeset .hero .tagline { font-size: 1.15rem; opacity: 0.85; }

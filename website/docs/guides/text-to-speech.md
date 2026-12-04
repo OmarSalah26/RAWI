@@ -1,0 +1,152 @@
+# Text to speech
+
+Rawi reads Arabic text aloud with one of four TTS models. This guide covers choosing a model,
+voices, speed and pitch, long text, output formats and streaming.
+
+## Choosing a model
+
+| Model | Best for | Voices | Sample rate | Speed range |
+| --- | --- | --- | --- | --- |
+| `tiny-voca-ar` (default) | Fast, clear MSA on any CPU | 1 (`a000`) | 24 kHz | 0.25 to 4.0 |
+| `tiny-voca-ar-v2` | MSA with a choice of voice and style | 8 | 24 kHz | 0.25 to 4.0 |
+| `tiny-voca-saudi` | Saudi (Gulf) pronunciation | 1 (`saudi-male`) | 24 kHz | 0.25 to 4.0 |
+| `supertonic-3` | Natural preset voices, higher fidelity | 10 | 44.1 kHz | 0.5 to 2.0 |
+
+All four run on the CPU with ONNX Runtime, need no PyTorch and no Hugging Face token.
+
+## Voices
+
+Pass `--voice` on the command line or `voice` in the API. Rawi accepts either the voice **id**
+or its **name**. If you leave it out, the model's first voice is used.
+
+=== "tiny-voca-ar-v2"
+
+    | id | name | Style |
+    | --- | --- | --- |
+    | `0` | `a000` | assistant |
+    | `1` | `am6` | assistant |
+    | `2` | `nf2` | news |
+    | `3` | `nm2` | news |
+    | `4` | `sf1` | story |
+    | `5` | `sm3` | story |
+    | `6` | `pf4` | promo |
+    | `7` | `pm2` | promo |
+
+    In the names, the first letter is the style (a, n, s, p) and the second is female (`f`) or
+    male (`m`).
+
+    ```bash
+    rawi run tiny-voca-ar-v2 "إليكم موجز الأنباء" --voice nm2 -o news.wav
+    ```
+
+=== "supertonic-3"
+
+    | id | name |
+    | --- | --- |
+    | `M1` to `M5` | `male-1` to `male-5` |
+    | `F1` to `F5` | `female-1` to `female-5` |
+
+    Names are case-insensitive, so `f3` and `female-3` both work. The default is `M1`.
+
+    ```bash
+    rawi run supertonic-3 "مرحبًا، كيف يمكنني مساعدتك؟" --voice F3 -o hi.wav
+    ```
+
+=== "tiny-voca-ar / tiny-voca-saudi"
+
+    One voice each (`a000` / `saudi-male`); `--voice` can be left out.
+
+**OpenAI voice names.** Apps written for OpenAI send voices like `alloy` or `nova`. Rawi doesn't
+fail on these: it uses the model's default voice and adds a warning (in the CLI output, or the
+`X-Rawi-Warnings` response header).
+
+## Speed and pitch
+
+```bash
+rawi run tiny-voca-ar "تمهل في القراءة" --speed 0.8 -o slow.wav
+rawi run tiny-voca-ar "صوت أعلى قليلًا" --pitch 2 -o higher.wav
+```
+
+- `speed`: `1.0` is natural, higher is faster. tiny-voca models accept 0.25 to 4.0, Supertonic
+  0.5 to 2.0. A value out of range returns an error that says the allowed range.
+- `pitch` / `pitch_shift`: in semitones (tiny-voca models). The API also accepts `pitch_range`, a
+  multiplier for intonation (`1.0` natural, lower is flatter).
+- Supertonic ignores pitch settings.
+
+## What happens to your text
+
+Rawi prepares Arabic text before it reaches the model:
+
+1. **Normalization**: unusual Unicode forms and spacing are cleaned up.
+2. **Numbers** are spelled out in Arabic words (`25` → خمسة وعشرون).
+3. **Sentences** are split at punctuation, and long sentences are split again at clauses, so the
+   model never gets more than it can handle (about 500 phonemes for tiny-voca, 300 characters for
+   Supertonic).
+4. **Diacritization** (tiny-voca models): the CATT diacritizer adds missing tashkeel so the
+   pronunciation is right. Tashkeel you write yourself is respected.
+5. **Phonemes**: rule-based MSA phonemes feed the acoustic model. `tiny-voca-saudi` drops the
+   optional MSA case endings (i'rab) the way Saudi speakers read.
+
+Text in other scripts (Latin letters, for example) is skipped by the tiny-voca models with a
+warning. Write English words in Arabic letters if you need them read.
+
+!!! tip "Getting the best pronunciation"
+    - Add tashkeel to names and ambiguous words: `عَلِم` vs `عِلْم`.
+    - End sentences with punctuation; it shapes the intonation.
+    - Write numbers as digits or words; both work.
+
+## Long text
+
+The CLI and the API accept up to 20,000 characters per request. For a book chapter, use a file:
+
+```bash
+rawi run tiny-voca-ar -f chapter1.txt -o chapter1.wav
+```
+
+Rawi synthesizes sentence by sentence and joins them with short pauses.
+
+## Output formats
+
+The CLI always writes WAV. The API's `response_format` accepts:
+
+| Format | Notes |
+| --- | --- |
+| `wav` (default) | 16-bit PCM, mono. OpenAI's default is mp3; Rawi's is wav. |
+| `flac` | lossless, smaller |
+| `pcm` | raw 16-bit little-endian mono samples, no header (sample rate from the model table) |
+| `mp3`, `opus`, `aac` | need [ffmpeg](../getting-started/installation.md#requirements) on the server |
+
+## Streaming
+
+With `"stream": true` and `wav` or `pcm`, the server sends audio as each sentence is ready, so
+playback can start before the whole text is done:
+
+```python
+from openai import OpenAI
+
+client = OpenAI(base_url="http://127.0.0.1:11435/v1", api_key="unused")
+with client.audio.speech.with_streaming_response.create(
+    model="tiny-voca-ar",
+    voice="alloy",
+    response_format="pcm",          # 24 kHz, 16-bit, mono for tiny-voca
+    input="الجملة الأولى. الجملة الثانية. الجملة الثالثة.",
+    extra_body={"stream": True},
+) as resp:
+    for chunk in resp.iter_bytes():
+        ...  # write to an audio device
+```
+
+```bash
+curl -N http://127.0.0.1:11435/v1/audio/speech \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "tiny-voca-ar", "input": "مرحبا. أهلا وسهلا.", "response_format": "pcm", "stream": true}' \
+  | ffplay -f s16le -ar 24000 -ac 1 -nodisp -autoexit -
+```
+
+Input errors (for example text with no Arabic in it) come back as a JSON error before any audio
+is sent.
+
+## Speaking through the server
+
+When `rawi serve` is running, `rawi run` sends the request to the server, which keeps the model
+loaded for the next call. Add `--local` to run in the CLI process instead.
