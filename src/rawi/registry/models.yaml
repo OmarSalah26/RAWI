@@ -779,19 +779,19 @@ models:
     description_en: "OmniVoice: 600+ language TTS that designs the voice from a short description. Non-commercial weights. Needs rawi[omnivoice]."
 
   # ---- Apple Silicon only (mlx-audio): these have no CPU/PyTorch path that Rawi can use.
-  # Arena: Voxtral TTS (Mistral). Built-in Arabic voice ar_male.
+  # Arena: Voxtral TTS (Mistral), 4-bit MLX conversion (2.5 GB, fits 8 GB Macs). Built-in Arabic voice ar_male.
   - name: voxtral-tts
     task: tts
     engine: mlx_audio
-    repo: mlx-community/Voxtral-4B-TTS-2603-mlx-bf16
-    revision: dd85c02adbae551f5bb29ded35ee60ccdfb90927   # verified 2026-12-04
-    files: ["config.json", "params.json", "tekken.json", "model-*.safetensors", "voice_embedding/*"]
+    repo: mlx-community/Voxtral-4B-TTS-2603-mlx-4bit
+    revision: f98fc91b9cb5adc7dab56102c690458276c14c6a   # verified 2026-12-04
+    files: ["config.json", "params.json", "tekken.json", "model.safetensors", "model.safetensors.index.json", "voice_embedding/*"]
     dialects: [msa]
     languages: [ar, en, fr, es, de, it, pt, nl, hi]
     voices: [{id: ar_male, name: male}]
     options: {voice: ar_male}
     sample_rate: 24000
-    size_mb: 8030
+    size_mb: 2530
     license: CC-BY-NC-4.0
     gated: false
     requires_extra: mlx
@@ -849,34 +849,6 @@ models:
     requires_extra: mlx
     description_ar: "Fish Audio S2 Pro، على أجهزة Mac بشريحة Apple فقط، للأبحاث والاستخدام غير التجاري"
     description_en: "Fish Audio S2 Pro, voice from an MSA reference clip. Apple Silicon only. Fish Audio research license. Needs rawi[mlx]."
-
-  # Arena: MOSS-TTS-Nano (OpenMOSS, Apache-2.0). 100M; voice from the MSA reference clip. Its audio
-  # tokenizer is fetched from the Hub on first use.
-  - name: moss-tts-nano
-    task: tts
-    engine: mlx_audio
-    repo: mlx-community/MOSS-TTS-Nano-100M
-    revision: 229a9c51bb0ffff6fd0dbe53b5bf0c441e438a79   # verified 2026-12-04
-    files: ["config.json", "model.safetensors", "tokenizer.model", "tokenizer_config.json", "special_tokens_map.json"]
-    assets:
-      - url: https://raw.githubusercontent.com/SWivid/Habibi-TTS/6a1fc8b4b7aac086674bce5a6e78d23f25761aa7/src/habibi_tts/assets/MSA.mp3
-        sha256: 5cd939e826bc42becc13a55eade1ac242f18014ddefb6e01819ec798ca7a03b0
-        dest: ref
-        size_mb: 1
-    dialects: [msa]
-    languages: [ar, en, "*"]
-    voices: [{id: default, name: male}]
-    options:
-      ref_audio: ref/MSA.mp3
-      ref_text: "كان اللعيب حاضرًا في العديد من الأنشطة والفعاليات المرتبطة بكأس العالم، مما سمح للجماهير بالتفاعل معه والتقاط الصور التذكارية."
-    sample_rate: 48000
-    size_mb: 290
-    license: Apache-2.0
-    gated: false
-    requires_extra: mlx
-    description_ar: "MOSS-TTS-Nano: نموذج صغير (100 مليون معامل)، على أجهزة Mac بشريحة Apple فقط"
-    description_en: "MOSS-TTS-Nano 100M, voice from an MSA reference clip. Apple Silicon only. Needs rawi[mlx]."
-
 
   - name: whisper-turbo
     task: stt

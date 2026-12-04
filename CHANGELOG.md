@@ -77,7 +77,10 @@ All notable changes to this project are documented here. The format follows
 - The torch engine base now leaves the framework to a `_devices()` / `_seed()` hook, so the MLX
   engine shares the sentence splitting and streaming.
 - CI: new arena jobs for `xtts`, `speecht5`, `omnivoice`, `habibi` + `arabic-f5`, and an
-  Apple Silicon job for `moss-tts-nano`.
+  Apple Silicon job for `voxtral-tts`.
+- After the first real CI run: `voxtral-tts` now uses the 4-bit MLX conversion (2.5 GB instead
+  of 8 GB, fits 8 GB Macs and the CI runner); `moss-tts-nano` was removed (no recognizable Arabic,
+  CER 0.8); the `xtts` extra installs `coqui-tts[codec]` (torchcodec, needed with torch >= 2.9).
 ### Documentation on GitHub Pages
 - The model hub deploy (`hub.yml`) now also builds the MkDocs site from `website/` and publishes
   it at https://omarsalah26.github.io/RAWI/docs/. The hub page links to it, and the README's

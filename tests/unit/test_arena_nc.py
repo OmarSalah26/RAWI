@@ -32,7 +32,6 @@ NC = {
     "voxtral-tts": ("mlx_audio", MLXAudioEngine),
     "higgs-tts-3": ("mlx_audio", MLXAudioEngine),
     "fish-s2-pro": ("mlx_audio", MLXAudioEngine),
-    "moss-tts-nano": ("mlx_audio", MLXAudioEngine),
 }
 
 

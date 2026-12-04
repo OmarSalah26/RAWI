@@ -97,7 +97,7 @@ jobs:
           - extra: xtts
             models: fasih,xtts-v2
             torch: ">=2.4"
-            packages: '"coqui-tts>=0.27.5"'
+            packages: '"coqui-tts[codec]>=0.27.5"'
           - extra: speecht5
             models: speecht5-ar
             torch: ">=2.4"
@@ -125,8 +125,8 @@ jobs:
         run: uv run --no-sync pytest -m slow tests/integration/test_arena_tts_real.py -rs -s
 
   arena-tts-mlx:
-    # Apple Silicon only models through mlx-audio; the small MOSS-TTS-Nano stands in for the
-    # multi-GB ones (Voxtral, Higgs, Fish S2), which share the same engine code.
+    # Apple Silicon only models through mlx-audio; the 4-bit Voxtral (2.5 GB) stands in for the
+    # bigger Higgs and Fish S2, which share the same engine code.
     name: integration / arena TTS / mlx (macOS arm64)
     runs-on: macos-latest
     needs: test
@@ -139,5 +139,5 @@ jobs:
         run: uv sync --extra dev --extra mlx --python 3.11
       - name: Round trip through whisper-turbo
         env:
-          RAWI_ARENA_MODELS: moss-tts-nano
+          RAWI_ARENA_MODELS: voxtral-tts
         run: uv run --no-sync pytest -m slow tests/integration/test_arena_tts_real.py -rs -s

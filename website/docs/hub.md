@@ -10,7 +10,7 @@ description: Arabic speech models you can run locally with Rawi.
 
 <span dir="rtl">نماذج كلام عربية تعمل على جهازك مباشرة عبر راوي، دون أن يغادر أي صوت حاسوبك.</span>
 
-Every model Rawi can run: 35 in total, 28 for text to speech and 7 for speech to
+Every model Rawi can run: 34 in total, 27 for text to speech and 7 for speech to
 text. Pick one, `rawi pull` it, then use it from the terminal or any OpenAI-compatible app.
 For details on each model see the [model catalog](reference/models.md); to add one, see
 [Adding a model](contributing/adding-a-model.md).
@@ -22,8 +22,8 @@ non-commercial or research-only weights.
 
 <div class="hub-filters" data-group="task">
 <span class="label">Task</span>
-<button type="button" class="md-button md-button--primary" data-task="all">All (35)</button>
-<button type="button" class="md-button" data-task="tts">Text to speech (28)</button>
+<button type="button" class="md-button md-button--primary" data-task="all">All (34)</button>
+<button type="button" class="md-button" data-task="tts">Text to speech (27)</button>
 <button type="button" class="md-button" data-task="stt">Speech to text (7)</button>
 </div>
 <div class="hub-filters" data-group="engine">
@@ -32,7 +32,7 @@ non-commercial or research-only weights.
 <button type="button" class="md-button" data-engine="chatterbox" data-task="tts">Chatterbox (3)</button>
 <button type="button" class="md-button" data-engine="f5_tts" data-task="tts">F5-TTS (10)</button>
 <button type="button" class="md-button" data-engine="kokoro" data-task="tts">Kokoro (1)</button>
-<button type="button" class="md-button" data-engine="mlx_audio" data-task="tts">MLX Audio (4)</button>
+<button type="button" class="md-button" data-engine="mlx_audio" data-task="tts">MLX Audio (3)</button>
 <button type="button" class="md-button" data-engine="omnivoice" data-task="tts">OmniVoice (1)</button>
 <button type="button" class="md-button" data-engine="speecht5" data-task="tts">SpeechT5 (1)</button>
 <button type="button" class="md-button" data-engine="supertonic_onnx" data-task="tts">Supertonic (ONNX) (1)</button>
@@ -205,16 +205,6 @@ Lahgtna v0: the first Chatterbox dialect fine-tune (kept for comparison). Needs 
 <td>3.2 GB</td>
 <td>MIT<br><small><a href="https://huggingface.co/oddadmix/lahgtna-chatterbox-v0">Hugging Face</a></small></td>
 </tr>
-<tr id="moss-tts-nano" data-task="tts" data-engine="mlx_audio">
-<td><strong><a href="#moss-tts-nano">moss-tts-nano</a></strong><br>
-MOSS-TTS-Nano 100M, voice from an MSA reference clip. Apple Silicon only. Needs rawi[mlx].<br>
-<small dir="rtl" lang="ar">MOSS-TTS-Nano: نموذج صغير (100 مليون معامل)، على أجهزة Mac بشريحة Apple فقط</small><br>
-<code>rawi pull moss-tts-nano</code><br><small>needs <code>rawi[mlx]</code></small></td>
-<td>MLX Audio</td>
-<td>MSA</td>
-<td>290 MB</td>
-<td>Apache-2.0<br><small><a href="https://huggingface.co/mlx-community/MOSS-TTS-Nano-100M">Hugging Face</a></small></td>
-</tr>
 <tr id="nabra" data-task="tts" data-engine="kokoro">
 <td><strong><a href="#nabra">nabra</a></strong><br>
 Nabra-82M: small Kokoro fine-tune with one female MSA voice, fast on CPU. Needs rawi[kokoro] (espeak-ng).<br>
@@ -322,8 +312,8 @@ Mistral Voxtral TTS 4B with its Arabic male voice. Apple Silicon only. Non-comme
 <code>rawi pull voxtral-tts</code><br><small>needs <code>rawi[mlx]</code></small></td>
 <td>MLX Audio</td>
 <td>MSA</td>
-<td>8.0 GB</td>
-<td>CC-BY-NC-4.0 <span class="hub-nc" title="Weights are not for commercial use">NC</span><br><small><a href="https://huggingface.co/mlx-community/Voxtral-4B-TTS-2603-mlx-bf16">Hugging Face</a></small></td>
+<td>2.5 GB</td>
+<td>CC-BY-NC-4.0 <span class="hub-nc" title="Weights are not for commercial use">NC</span><br><small><a href="https://huggingface.co/mlx-community/Voxtral-4B-TTS-2603-mlx-4bit">Hugging Face</a></small></td>
 </tr>
 <tr id="xtts-v2" data-task="tts" data-engine="xtts">
 <td><strong><a href="#xtts-v2">xtts-v2</a></strong><br>

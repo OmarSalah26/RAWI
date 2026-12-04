@@ -30,8 +30,7 @@ These run with ONNX Runtime, need no PyTorch and no Hugging Face token, and are 
 
 ### Non-commercial and Apple Silicon models
 
-These are for trying out and personal use only: their weights don't allow commercial use
-(`moss-tts-nano` is the exception, Apache-2.0).
+These are for trying out and personal use only: their weights don't allow commercial use.
 
 | Model | Best for | Voices | Sample rate | Extra |
 | --- | --- | --- | --- | --- |
@@ -42,7 +41,7 @@ These are for trying out and personal use only: their weights don't allow commer
 | `fasih` | Professional male MSA voice | 1 | 24 kHz | `xtts` |
 | `speecht5-ar` | Small Classical Arabic model | 1 | 16 kHz | `speecht5` |
 | `omnivoice` | 600+ languages, voice from tags | 4 presets | 24 kHz | `omnivoice` |
-| `voxtral-tts`, `higgs-tts-3`, `fish-s2-pro`, `moss-tts-nano` | Large recent models on a Mac with Apple Silicon | 1 each | 24 to 48 kHz | `mlx` |
+| `voxtral-tts`, `higgs-tts-3`, `fish-s2-pro` | Large recent models on a Mac with Apple Silicon | 1 each | 24 to 44.1 kHz | `mlx` |
 
 Install the extras from [Optional extras](../getting-started/installation.md#optional-extras).
 F5, Kokoro, XTTS and OmniVoice models accept speed 0.5 to 2.0; Chatterbox, VoxCPM, SpeechT5 and

@@ -52,7 +52,7 @@ Optional extras for the heavier models (each pulls in PyTorch; install only the 
 | `xtts` | `xtts-v2`, `fasih` (non-commercial) | `uv tool install --force "rawi[xtts] @ git+https://github.com/OmarSalah26/RAWI"` |
 | `speecht5` | `speecht5-ar` (non-commercial) | `uv tool install --force "rawi[speecht5] @ git+https://github.com/OmarSalah26/RAWI"` |
 | `omnivoice` | `omnivoice` (non-commercial) | `uv tool install --force "rawi[omnivoice] @ git+https://github.com/OmarSalah26/RAWI"` |
-| `mlx` | `voxtral-tts`, `higgs-tts-3`, `fish-s2-pro`, `moss-tts-nano` (Mac with Apple Silicon only) | `uv tool install --force "rawi[mlx] @ git+https://github.com/OmarSalah26/RAWI"` |
+| `mlx` | `voxtral-tts`, `higgs-tts-3`, `fish-s2-pro` (Mac with Apple Silicon only) | `uv tool install --force "rawi[mlx] @ git+https://github.com/OmarSalah26/RAWI"` |
 | `all` | `qwen` + `cohere` | `uv tool install --force "rawi[all] @ git+https://github.com/OmarSalah26/RAWI"` |
 
 More in [docs/INSTALL.md](docs/INSTALL.md).
@@ -105,7 +105,7 @@ Other commands: `rawi models available` (every model), `rawi list` (downloaded),
 | `xtts-v2` | TTS | 1.9 GB | Coqui XTTS v2, multilingual with built-in speakers; `rawi[xtts]`, non-commercial |
 | `speecht5-ar` | TTS | 610 MB | SpeechT5 ClArTTS, Classical Arabic male voice, 16 kHz; `rawi[speecht5]`, non-commercial |
 | `omnivoice` | TTS | 3.3 GB | OmniVoice, 600+ languages, voice from a description; `rawi[omnivoice]`, non-commercial |
-| `voxtral-tts`, `higgs-tts-3`, `fish-s2-pro`, `moss-tts-nano` | TTS | 0.3-11 GB | Mac with Apple Silicon only, through mlx-audio; `rawi[mlx]`, mostly non-commercial |
+| `voxtral-tts`, `higgs-tts-3`, `fish-s2-pro` | TTS | 2.5-11 GB | Mac with Apple Silicon only, through mlx-audio; `rawi[mlx]`, mostly non-commercial |
 | `whisper-turbo` ★ | STT | 1.6 GB | Fast and accurate, ungated |
 | `whisper-small` | STT | 490 MB | For low-memory machines |
 | `whisper-medium` | STT | 1.5 GB | Between small and turbo |
@@ -245,7 +245,7 @@ rawi serve
 | `fasih`، `xtts-v2` | نص إلى كلام | 2 GB | فصيح (صوت رجالي فصيح) و XTTS v2، يتطلب `rawi[xtts]`، غير تجاري |
 | `speecht5-ar` | نص إلى كلام | 610 MB | SpeechT5 للعربية الكلاسيكية، يتطلب `rawi[speecht5]`، غير تجاري |
 | `omnivoice` | نص إلى كلام | 3.3 GB | OmniVoice يصمم الصوت من وصف، يتطلب `rawi[omnivoice]`، غير تجاري |
-| `voxtral-tts`، `higgs-tts-3`، `fish-s2-pro`، `moss-tts-nano` | نص إلى كلام | 0.3-11 GB | لأجهزة Mac بشريحة Apple فقط، يتطلب `rawi[mlx]` |
+| `voxtral-tts`، `higgs-tts-3`، `fish-s2-pro` | نص إلى كلام | 2.5-11 GB | لأجهزة Mac بشريحة Apple فقط، يتطلب `rawi[mlx]` |
 | `whisper-turbo` ★ | كلام إلى نص | 1.6 GB | سريع ودقيق، لا يحتاج إلى حساب |
 | `whisper-small` | كلام إلى نص | 490 MB | للأجهزة محدودة الذاكرة |
 | `whisper-medium` | كلام إلى نص | 1.5 GB | حل وسط بين الدقة والسرعة |

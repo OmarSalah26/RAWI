@@ -76,7 +76,7 @@ kokoro = [
 # Non-commercial Arena models (each model's license is in `rawi show <model>`).
 # Coqui XTTS v2 and Fasih (weights CPML; coqui-tts is MPL-2.0).
 xtts = [
-    "coqui-tts>=0.27.5",
+    "coqui-tts[codec]>=0.27.5",
     "torch>=2.4",
     "torchaudio>=2.4",
 ]
@@ -91,7 +91,7 @@ speecht5 = [
 omnivoice = [
     "omnivoice>=0.2.1",
 ]
-# Apple Silicon only: Voxtral TTS, Higgs TTS 3, Fish S2 Pro, MOSS-TTS-Nano through mlx-audio.
+# Apple Silicon only: Voxtral TTS, Higgs TTS 3, Fish S2 Pro through mlx-audio.
 mlx = [
     "mlx-audio>=0.6.9; sys_platform == 'darwin' and platform_machine == 'arm64' and python_version >= '3.11'",
 ]

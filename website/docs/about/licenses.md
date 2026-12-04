@@ -28,10 +28,9 @@ especially commercially.
 | `fasih` | [NightPrince/Fasih-TTS-V1](https://huggingface.co/NightPrince/Fasih-TTS-V1) | CPML, non-commercial |
 | `speecht5-ar` | [MBZUAI/speecht5_tts_clartts_ar](https://huggingface.co/MBZUAI/speecht5_tts_clartts_ar) | CC-BY-NC-4.0 |
 | `omnivoice` | [k2-fsa/OmniVoice](https://huggingface.co/k2-fsa/OmniVoice) | CC-BY-NC-4.0 (code Apache-2.0) |
-| `voxtral-tts` | [mlx-community/Voxtral-4B-TTS-2603-mlx-bf16](https://huggingface.co/mlx-community/Voxtral-4B-TTS-2603-mlx-bf16), from Mistral AI | CC-BY-NC-4.0 |
+| `voxtral-tts` | [mlx-community/Voxtral-4B-TTS-2603-mlx-4bit](https://huggingface.co/mlx-community/Voxtral-4B-TTS-2603-mlx-4bit), from Mistral AI | CC-BY-NC-4.0 |
 | `higgs-tts-3` | [bosonai/higgs-tts-3-4b](https://huggingface.co/bosonai/higgs-tts-3-4b), Boson AI | Boson research, non-commercial |
 | `fish-s2-pro` | [mlx-community/fish-audio-s2-pro-bf16](https://huggingface.co/mlx-community/fish-audio-s2-pro-bf16), from Fish Audio | Fish Audio research |
-| `moss-tts-nano` | [mlx-community/MOSS-TTS-Nano-100M](https://huggingface.co/mlx-community/MOSS-TTS-Nano-100M) | Apache-2.0 |
 | `chatterbox-ar` | [ResembleAI/chatterbox](https://huggingface.co/ResembleAI/chatterbox), Resemble AI | MIT |
 | `lahgtna`, `lahgtna-v0` | [oddadmix/lahgtna-chatterbox-v1](https://huggingface.co/oddadmix/lahgtna-chatterbox-v1), [v0](https://huggingface.co/oddadmix/lahgtna-chatterbox-v0) | MIT |
 | `voxcpm2` | [openbmb/VoxCPM2](https://huggingface.co/openbmb/VoxCPM2), OpenBMB | Apache-2.0 |

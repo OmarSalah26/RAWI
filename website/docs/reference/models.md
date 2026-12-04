@@ -36,10 +36,9 @@ exact Hugging Face commit, so `rawi pull` always downloads the same weights.
 | [`fasih`](#xtts-v2-and-fasih) | TTS | 2.0 GB | CPML † | no | `xtts` | MSA |
 | [`speecht5-ar`](#speecht5-ar) | TTS | 610 MB | CC-BY-NC-4.0 † | no | `speecht5` | Classical / MSA |
 | [`omnivoice`](#omnivoice) | TTS | 3.3 GB | CC-BY-NC-4.0 † | no | `omnivoice` | MSA + 600 languages |
-| [`voxtral-tts`](#apple-silicon-models-mlx) | TTS | 8.0 GB | CC-BY-NC-4.0 † | no | `mlx` ‡ | MSA |
+| [`voxtral-tts`](#apple-silicon-models-mlx) | TTS | 2.5 GB | CC-BY-NC-4.0 † | no | `mlx` ‡ | MSA |
 | [`higgs-tts-3`](#apple-silicon-models-mlx) | TTS | 9.3 GB | Boson-NC † | no | `mlx` ‡ | MSA |
 | [`fish-s2-pro`](#apple-silicon-models-mlx) | TTS | 11.0 GB | Fish-Research † | no | `mlx` ‡ | MSA |
-| [`moss-tts-nano`](#apple-silicon-models-mlx) | TTS | 290 MB | Apache-2.0 | no | `mlx` ‡ | MSA |
 | [`whisper-turbo`](#whisper-turbo) ★ | STT | 1.6 GB | MIT | no | | multilingual |
 | [`whisper-small`](#whisper-small) | STT | 490 MB | MIT | no | | multilingual |
 | [`whisper-medium`](#whisper-medium) | STT | 1.5 GB | MIT | no | | multilingual |
@@ -389,20 +388,18 @@ has its own Arabic male voice, each speaks in the voice of an MSA reference clip
 
 | Model | What it is | License | Size | Sample rate |
 | --- | --- | --- | --- | --- |
-| `voxtral-tts` | Mistral Voxtral TTS 4B, voice `ar_male` | CC-BY-NC-4.0 | 8.0 GB | 24 kHz |
+| `voxtral-tts` | Mistral Voxtral TTS 4B (4-bit), voice `ar_male` | CC-BY-NC-4.0 | 2.5 GB | 24 kHz |
 | `higgs-tts-3` | Boson AI Higgs Audio TTS 3 (4B) | Boson research, non-commercial | 9.3 GB | 24 kHz |
 | `fish-s2-pro` | Fish Audio S2 Pro | Fish Audio research | 11.0 GB | 44.1 kHz |
-| `moss-tts-nano` | MOSS-TTS-Nano 100M, small and quick | Apache-2.0 | 290 MB | 48 kHz |
 
-Sources: [mlx-community/Voxtral-4B-TTS-2603-mlx-bf16](https://huggingface.co/mlx-community/Voxtral-4B-TTS-2603-mlx-bf16) @ `dd85c02`,
+Sources: [mlx-community/Voxtral-4B-TTS-2603-mlx-4bit](https://huggingface.co/mlx-community/Voxtral-4B-TTS-2603-mlx-4bit) @ `f98fc91`,
 [bosonai/higgs-tts-3-4b](https://huggingface.co/bosonai/higgs-tts-3-4b) @ `239f63f`,
-[mlx-community/fish-audio-s2-pro-bf16](https://huggingface.co/mlx-community/fish-audio-s2-pro-bf16) @ `eccd57b`,
-[mlx-community/MOSS-TTS-Nano-100M](https://huggingface.co/mlx-community/MOSS-TTS-Nano-100M) @ `229a9c5`.
+[mlx-community/fish-audio-s2-pro-bf16](https://huggingface.co/mlx-community/fish-audio-s2-pro-bf16) @ `eccd57b`.
 The MLX models ignore speed (with a warning).
 
 ```bash
 uv tool install --force "rawi[mlx] @ git+https://github.com/OmarSalah26/RAWI"
-rawi run moss-tts-nano "مرحبا بكم في راوي" -o moss.wav -y
+rawi run voxtral-tts "مرحبا بكم في راوي" -o voxtral.wav -y
 ```
 
 ---
