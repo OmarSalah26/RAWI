@@ -87,6 +87,8 @@ kokoro = [
 xtts = [
     "coqui-tts[codec]>=0.27.5",
     "six",  # imported by coqui-tts but not declared
+    # coqui-tts 0.28 XTTS generation breaks on transformers 5.24 (no past_key_values on the first step).
+    "transformers>=4.57,<5.21",
     "torch>=2.4",
     "torchaudio>=2.4",
 ]

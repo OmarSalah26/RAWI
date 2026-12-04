@@ -14718,6 +14718,7 @@ xtts = [
     { name = "torch", version = "2.14.1", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.11' and extra == 'extra-4-rawi-all') or (python_full_version < '3.11' and extra != 'extra-4-rawi-chatterbox') or (extra == 'extra-4-rawi-all' and extra == 'extra-4-rawi-chatterbox') or (extra == 'extra-4-rawi-chatterbox' and extra == 'extra-4-rawi-cohere') or (extra == 'extra-4-rawi-chatterbox' and extra == 'extra-4-rawi-f5') or (extra == 'extra-4-rawi-chatterbox' and extra == 'extra-4-rawi-kokoro') or (extra == 'extra-4-rawi-chatterbox' and extra == 'extra-4-rawi-mlx') or (extra == 'extra-4-rawi-chatterbox' and extra == 'extra-4-rawi-omnivoice') or (extra == 'extra-4-rawi-chatterbox' and extra == 'extra-4-rawi-qwen') or (extra == 'extra-4-rawi-chatterbox' and extra == 'extra-4-rawi-sirocco') or (extra == 'extra-4-rawi-chatterbox' and extra == 'extra-4-rawi-speecht5') or (extra == 'extra-4-rawi-chatterbox' and extra == 'extra-4-rawi-voxcpm') or (extra == 'extra-4-rawi-chatterbox' and extra == 'extra-4-rawi-xtts') or (extra == 'extra-4-rawi-f5' and extra == 'extra-4-rawi-mlx') or (extra == 'extra-4-rawi-mlx' and extra == 'extra-4-rawi-voxcpm')" },
     { name = "torch", version = "2.15.0", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.11' and extra == 'extra-4-rawi-all') or (python_full_version >= '3.11' and extra != 'extra-4-rawi-chatterbox') or (extra == 'extra-4-rawi-all' and extra == 'extra-4-rawi-chatterbox') or (extra == 'extra-4-rawi-f5' and extra == 'extra-4-rawi-mlx') or (extra == 'extra-4-rawi-mlx' and extra == 'extra-4-rawi-voxcpm') or (extra == 'extra-4-rawi-chatterbox' and extra == 'extra-4-rawi-cohere') or (extra == 'extra-4-rawi-chatterbox' and extra == 'extra-4-rawi-f5') or (extra == 'extra-4-rawi-chatterbox' and extra == 'extra-4-rawi-kokoro') or (extra == 'extra-4-rawi-chatterbox' and extra == 'extra-4-rawi-mlx') or (extra == 'extra-4-rawi-chatterbox' and extra == 'extra-4-rawi-omnivoice') or (extra == 'extra-4-rawi-chatterbox' and extra == 'extra-4-rawi-qwen') or (extra == 'extra-4-rawi-chatterbox' and extra == 'extra-4-rawi-sirocco') or (extra == 'extra-4-rawi-chatterbox' and extra == 'extra-4-rawi-speecht5') or (extra == 'extra-4-rawi-chatterbox' and extra == 'extra-4-rawi-voxcpm') or (extra == 'extra-4-rawi-chatterbox' and extra == 'extra-4-rawi-xtts')" },
     { name = "torchaudio", version = "2.11.1", source = { registry = "https://pypi.org/simple" } },
+    { name = "transformers", version = "5.20.2", source = { registry = "https://pypi.org/simple" } },
 ]
 
 [package.metadata]
@@ -14777,6 +14778,7 @@ requires-dist = [
     { name = "transformers", marker = "extra == 'qwen'", specifier = ">=5.13.0" },
     { name = "transformers", marker = "extra == 'sirocco'", specifier = ">=5.14.1" },
     { name = "transformers", marker = "extra == 'speecht5'", specifier = ">=4.40" },
+    { name = "transformers", marker = "extra == 'xtts'", specifier = ">=4.57,<5.21" },
     { name = "typer", specifier = ">=0.12" },
     { name = "types-pyyaml", marker = "extra == 'dev'" },
     { name = "uvicorn", specifier = ">=0.30" },
