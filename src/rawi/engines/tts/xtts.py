@@ -76,7 +76,9 @@ class XTTSEngine(TorchTTSEngine):
             use_deepspeed=False,
             speaker_file_path=str(speakers) if speakers.is_file() else None,
         )
-        self._model = model.to(device).eval()
+        model.to(device)
+        model.eval()  # Xtts.eval() returns None, so don't chain it
+        self._model = model
         latents = self._latents_file()
         if latents:
             data = torch.load(d / latents, map_location=device, weights_only=True)
