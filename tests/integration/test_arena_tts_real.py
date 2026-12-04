@@ -1,7 +1,8 @@
 """Real synthesis with the Arabic TTS Arena models and a round trip through whisper-turbo.
 
 Each model needs its extra (``rawi[chatterbox]``, ``rawi[voxcpm]``, ``rawi[f5]``,
-``rawi[kokoro]``) and is skipped without it. Choose models with ``RAWI_ARENA_MODELS``
+``rawi[kokoro]``, ``rawi[xtts]``, ``rawi[speecht5]``, ``rawi[omnivoice]``, ``rawi[mlx]``) and is
+skipped without it. Choose models with ``RAWI_ARENA_MODELS``
 (comma-separated; default: every Arena model whose extra is installed).
 
 Run with: RAWI_ARENA_MODELS=nabra uv run pytest -m slow tests/integration/test_arena_tts_real.py
@@ -31,9 +32,27 @@ ARENA = [
     "chatterbox-ar",
     "lahgtna",
     "voxcpm2",
+    # non-commercial licenses
+    "habibi",
+    "arabic-f5",
+    "fasih",
+    "xtts-v2",
+    "speecht5-ar",
+    "omnivoice",
+    # Apple Silicon only
+    "moss-tts-nano",
 ]
-# Dialect and cloning models are judged loosely: Whisper hears dialect as MSA-ish text.
-MAX_CER = {"lahgtna": 0.6, "habibi-msa": 0.5}
+# Dialect, cloning and multilingual models are judged loosely: Whisper hears dialect as
+# MSA-ish text, and the multilingual models have a foreign accent in Arabic.
+MAX_CER = {
+    "lahgtna": 0.6,
+    "habibi-msa": 0.5,
+    "habibi": 0.5,
+    "xtts-v2": 0.5,
+    "speecht5-ar": 0.5,
+    "omnivoice": 0.5,
+    "moss-tts-nano": 0.6,
+}
 
 
 def _selected() -> list[str]:

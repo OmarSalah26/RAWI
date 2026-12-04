@@ -101,18 +101,10 @@ class TorchTTSEngine(TTSEngine):
         if self.EXTRA and not extra_installed(self.EXTRA):
             raise MissingExtraError(self.spec.name, self.EXTRA)
         self._check_files()
-        os.environ.setdefault("PYTORCH_ENABLE_MPS_FALLBACK", "1")
-        import torch
-
         from rawi.vendor.tiny_voca_ar import numbers
 
         self._numbers = numbers
-        threads = int(self.opts.get("threads") or 0)
-        if threads:
-            torch.set_num_threads(threads)
-        devices = candidate_devices(
-            self.device, torch.cuda.is_available(), torch.backends.mps.is_available()
-        )
+        devices = self._devices()
         last_error: Exception | None = None
         for device in devices:
             try:
@@ -132,6 +124,23 @@ class TorchTTSEngine(TTSEngine):
             raise RuntimeError(f"failed to load {self.spec.name}") from last_error
         self.loaded = True
         log.info("loaded %s on %s", self.spec.name, self.active_device)
+
+    def _devices(self) -> list[str]:
+        """Devices to try in order. Imports the framework (torch here; the MLX engine overrides)."""
+        os.environ.setdefault("PYTORCH_ENABLE_MPS_FALLBACK", "1")
+        import torch
+
+        threads = int(self.opts.get("threads") or 0)
+        if threads:
+            torch.set_num_threads(threads)
+        return candidate_devices(
+            self.device, torch.cuda.is_available(), torch.backends.mps.is_available()
+        )
+
+    def _seed(self, seed: int) -> None:
+        import torch
+
+        torch.manual_seed(seed)
 
     def unload(self) -> None:
         self._unload_model()
@@ -204,11 +213,9 @@ class TorchTTSEngine(TTSEngine):
         if speed != 1.0 and not self.SUPPORTS_SPEED:
             warnings.append(f"{self.spec.name} does not support speed; using normal speed")
             speed = 1.0
-        seed = opts.get("seed")
+        seed = self._option(opts, "seed")
         if seed is not None:
-            import torch
-
-            torch.manual_seed(int(seed))
+            self._seed(int(seed))
         gap = np.zeros(
             int(float(opts.get("silence_ms", DEFAULT_SILENCE_MS)) * self.sample_rate / 1000),
             dtype=np.float32,

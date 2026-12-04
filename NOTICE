@@ -37,6 +37,18 @@ completed as each component lands (see CHANGELOG.md).
 - Nabra-82M (oddadmix/Nabra-82M-v0.1), Apache-2.0, a fine-tune of hexgrad/Kokoro-82M.
   Loaded with kokoro and misaki (Apache-2.0); phonemes from espeak-ng via espeakng-loader and
   phonemizer-fork (GPL-3.0), installed only with the optional `kokoro` extra.
+- Non-commercial models (weights downloaded by `rawi pull`, never shipped with Rawi):
+  Habibi TTS Unified/SAU/UAE (SWivid/Habibi-TTS), CC-BY-NC-SA-4.0;
+  Arabic-F5-TTS-v2 (IbrahimSalah), Fair Noncommercial Research License;
+  XTTS v2 (coqui/XTTS-v2) and Fasih-TTS-V1 (NightPrince), Coqui Public Model License;
+  SpeechT5 ClArTTS (MBZUAI/speecht5_tts_clartts_ar), CC-BY-NC-4.0, with the SpeechT5 HiFi-GAN
+  vocoder (microsoft, MIT) and arabic_xvector_embeddings (herwoww, MIT);
+  OmniVoice (k2-fsa), CC-BY-NC-4.0, with the Higgs Audio v2 tokenizer (Boson AI community license);
+  Voxtral TTS (Mistral AI, mlx-community conversion), CC-BY-NC-4.0;
+  Higgs TTS 3 (bosonai), Boson research and non-commercial license;
+  Fish Audio S2 Pro (mlx-community conversion), Fish Audio research license.
+- MOSS-TTS-Nano (OpenMOSS, mlx-community conversion), Apache-2.0.
+- coqui-tts (idiap), MPL-2.0; omnivoice (k2-fsa), Apache-2.0; mlx-audio (Blaizzy), MIT.
 - Cohere Transcribe Arabic (CohereLabs/cohere-transcribe-arabic-07-2026), Apache-2.0
 - Qwen3-ASR (Qwen/Qwen3-ASR-1.7B-hf), Apache-2.0
 - whisper-large-v3-arabic-dialectal-v2 (oddadmix), CT2 conversion by SohailElsek, Apache-2.0
