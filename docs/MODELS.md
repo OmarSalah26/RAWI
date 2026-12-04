@@ -12,6 +12,16 @@ Engines today:
 | `tiny_voca_cs_onnx` | TTS | tiny-voca code-switching ONNX exports (CATT + MSA rules for Arabic, dizione for English; needs the repo's `phonemizer/` files) | |
 | `faster_whisper` | STT | any CTranslate2 Whisper conversion (`*-ct2`, `Systran/faster-whisper-*`) | |
 | `cohere_asr` | STT | Cohere Transcribe checkpoints (transformers) | `cohere` |
+| `supertonic_onnx` | TTS | Supertonic 3 ONNX graphs | |
+| `qwen3_asr` | STT | Qwen3-ASR transformers checkpoints | `qwen` |
+| `chatterbox` | TTS | Chatterbox Multilingual checkpoints and fine-tunes (`options.t3_file`) | `chatterbox` |
+| `voxcpm` | TTS | VoxCPM / VoxCPM 2 | `voxcpm` |
+| `f5_tts` | TTS | F5-TTS checkpoints with a reference clip (`options`: `arch`, `ckpt`, `vocab`, `ref_audio`, `ref_text`, `dialect`, `tashkeel`) | `f5` |
+| `kokoro` | TTS | Kokoro/StyleTTS2 Arabic fine-tunes (espeak-ng + CATT front end) | `kokoro` |
+
+The torch TTS engines share `rawi/engines/tts/torch_base.py` (device fallback, sentence
+splitting, number reading, silence between sentences); a new one only implements loading and
+one-piece generation.
 
 ## 1. Check the model
 

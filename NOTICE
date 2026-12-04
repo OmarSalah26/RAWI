@@ -25,6 +25,18 @@ completed as each component lands (see CHANGELOG.md).
 - Supertonic 3 (Supertone/supertonic-3), model under OpenRAIL-M, Copyright 2026 Supertone Inc.
   Text front-end code from supertone-inc/supertonic (MIT, Copyright (c) 2025 Supertone Inc.)
   vendored in src/rawi/vendor/supertonic/; weights downloaded by `rawi pull`.
+- Chatterbox Multilingual V3 (ResembleAI/chatterbox), MIT, Copyright Resemble AI.
+  Outputs carry Resemble's Perth watermark. Loaded with chatterbox-tts (MIT).
+- Lahgtna (oddadmix/lahgtna-chatterbox-v1, -v0), MIT.
+- VoxCPM 2 (openbmb/VoxCPM2), Apache-2.0. Loaded with voxcpm (Apache-2.0).
+- SILMA TTS v1 Small (silma-ai/silma-tts), weights Apache-2.0, code MIT, Copyright 2026 SILMA AI.
+  Reference voice clip downloaded from SILMA-AI/silma-tts by `rawi pull`.
+- Habibi TTS specialized MSA/EGY/IRQ/MAR/ALG models (SWivid/Habibi-TTS), Apache-2.0.
+  Reference clips downloaded from SWivid/Habibi-TTS (MIT repo) by `rawi pull`.
+- F5-TTS (SWivid/F5-TTS, f5-tts), MIT; Vocos vocoder (charactr/vocos-mel-24khz), MIT.
+- Nabra-82M (oddadmix/Nabra-82M-v0.1), Apache-2.0, a fine-tune of hexgrad/Kokoro-82M.
+  Loaded with kokoro and misaki (Apache-2.0); phonemes from espeak-ng via espeakng-loader and
+  phonemizer-fork (GPL-3.0), installed only with the optional `kokoro` extra.
 - Cohere Transcribe Arabic (CohereLabs/cohere-transcribe-arabic-07-2026), Apache-2.0
 - Qwen3-ASR (Qwen/Qwen3-ASR-1.7B-hf), Apache-2.0
 - whisper-large-v3-arabic-dialectal-v2 (oddadmix), CT2 conversion by SohailElsek, Apache-2.0

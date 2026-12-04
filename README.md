@@ -39,13 +39,17 @@ rawi version
 Or with pipx: `pipx install "git+https://github.com/OmarSalah26/RAWI"`. ffmpeg is optional; it
 adds mp3/opus/aac output and decoding of mp3, m4a and webm uploads.
 
-Optional extras for the heavier STT models:
+Optional extras for the heavier models (each pulls in PyTorch; install only the ones you use):
 
 | Extra | Unlocks | Install |
 | --- | --- | --- |
 | `qwen` | `qwen3-asr` | `uv tool install --force "rawi[qwen] @ git+https://github.com/OmarSalah26/RAWI"` |
 | `cohere` | `cohere-ar` (gated: accept the terms and set `HF_TOKEN`) | `uv tool install --force "rawi[cohere] @ git+https://github.com/OmarSalah26/RAWI"` |
-| `all` | both | `uv tool install --force "rawi[all] @ git+https://github.com/OmarSalah26/RAWI"` |
+| `chatterbox` | `chatterbox-ar`, `lahgtna`, `lahgtna-v0` (can't share an install with the others) | `uv tool install --force "rawi[chatterbox] @ git+https://github.com/OmarSalah26/RAWI"` |
+| `voxcpm` | `voxcpm2` | `uv tool install --force "rawi[voxcpm] @ git+https://github.com/OmarSalah26/RAWI"` |
+| `f5` | `silma-tts`, `habibi-msa`, `habibi-egy`, `habibi-irq`, `habibi-mar`, `habibi-alg` | `uv tool install --force "rawi[f5] @ git+https://github.com/OmarSalah26/RAWI"` |
+| `kokoro` | `nabra` (uses espeak-ng, GPL-3.0) | `uv tool install --force "rawi[kokoro] @ git+https://github.com/OmarSalah26/RAWI"` |
+| `all` | `qwen` + `cohere` | `uv tool install --force "rawi[all] @ git+https://github.com/OmarSalah26/RAWI"` |
 
 More in [docs/INSTALL.md](docs/INSTALL.md).
 
@@ -76,6 +80,13 @@ Other commands: `rawi models available` (every model), `rawi list` (downloaded),
 | `tiny-voca-saudi` | TTS | 110 MB | Saudi (Gulf) male voice, reads without MSA case endings |
 | `tiny-voca-ar-en` | TTS | 115 MB | MSA with English words mixed in (`اجتماع الـ team على Zoom`), male + female voices |
 | `supertonic-3` | TTS | 400 MB | Ten preset voices (`M1`-`M5`, `F1`-`F5`), 44.1 kHz; OpenRAIL-M |
+| `chatterbox-ar` | TTS | 3.2 GB | Chatterbox Multilingual V3, 23 languages; needs `rawi[chatterbox]` |
+| `lahgtna` | TTS | 3.2 GB | Arabic dialects (Egypt, Gulf, Maghreb, Iraq, Levant, Sudan); `rawi[chatterbox]` |
+| `lahgtna-v0` | TTS | 3.2 GB | First Lahgtna release, for comparison; `rawi[chatterbox]` |
+| `voxcpm2` | TTS | 5 GB | 2B, 48 kHz, voices designed from a description (GPU recommended); `rawi[voxcpm]` |
+| `silma-tts` | TTS | 2.8 GB | SILMA TTS v1 Small, Arabic + English, auto tashkeel; `rawi[f5]` |
+| `habibi-msa`, `-egy`, `-irq`, `-mar`, `-alg` | TTS | 1.4 GB each | Habibi dialect models (MSA, Egyptian, Iraqi, Moroccan, Algerian); `rawi[f5]` |
+| `nabra` | TTS | 415 MB | Nabra-82M, female MSA voice, fast on CPU; `rawi[kokoro]` |
 | `whisper-turbo` ★ | STT | 1.6 GB | Fast and accurate, ungated |
 | `whisper-small` | STT | 490 MB | For low-memory machines |
 | `whisper-medium` | STT | 1.5 GB | Between small and turbo |
@@ -151,7 +162,7 @@ Images `ghcr.io/omarsalah26/rawi:latest` and `:cohere` are published for `linux/
 ## Development
 
 ```bash
-uv sync --extra dev               # add --extra cohere / --extra qwen for those engines
+uv sync --extra dev               # add --extra cohere / qwen / voxcpm / f5 / kokoro / chatterbox
 uv run rawi --help
 uv run pytest -m "not slow"       # fast tests; -m slow downloads real models
 uv run ruff check . && uv run ruff format --check .
@@ -203,6 +214,13 @@ rawi serve
 | `tiny-voca-saudi` | نص إلى كلام | 110 MB | صوت سعودي |
 | `tiny-voca-ar-en` | نص إلى كلام | 115 MB | فصحى مع كلمات إنجليزية، صوتا رجل وامرأة |
 | `supertonic-3` | نص إلى كلام | 400 MB | عشرة أصوات جاهزة بجودة 44.1 kHz |
+| `chatterbox-ar` | نص إلى كلام | 3.2 GB | Chatterbox متعدد اللغات (V3)، يتطلب `rawi[chatterbox]` |
+| `lahgtna` | نص إلى كلام | 3.2 GB | لهجتنا: لهجات عربية (مصرية، خليجية، مغاربية، عراقية، شامية، سودانية) |
+| `lahgtna-v0` | نص إلى كلام | 3.2 GB | الإصدار الأول من لهجتنا |
+| `voxcpm2` | نص إلى كلام | 5 GB | 48 kHz، يصمم الصوت من وصف نصي، يتطلب `rawi[voxcpm]` |
+| `silma-tts` | نص إلى كلام | 2.8 GB | سلمى: عربي وإنجليزي مع تشكيل تلقائي، يتطلب `rawi[f5]` |
+| `habibi-msa`، `-egy`، `-irq`، `-mar`، `-alg` | نص إلى كلام | 1.4 GB | حبيبي: فصحى، مصرية، عراقية، مغربية، جزائرية، يتطلب `rawi[f5]` |
+| `nabra` | نص إلى كلام | 415 MB | نبرة: صوت نسائي فصيح وسريع، يتطلب `rawi[kokoro]` |
 | `whisper-turbo` ★ | كلام إلى نص | 1.6 GB | سريع ودقيق، لا يحتاج إلى حساب |
 | `whisper-small` | كلام إلى نص | 490 MB | للأجهزة محدودة الذاكرة |
 | `whisper-medium` | كلام إلى نص | 1.5 GB | حل وسط بين الدقة والسرعة |

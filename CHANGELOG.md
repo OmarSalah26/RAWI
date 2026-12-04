@@ -5,6 +5,22 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Arabic TTS Arena models
+- Eleven TTS models from the Arabic TTS Arena with MIT/Apache-2.0 weights, on four new PyTorch
+  engines that share `engines/tts/torch_base.py` (extra check, CUDA → MPS → CPU fallback,
+  numbers read in Arabic, sentence-by-sentence streaming, `seed` option):
+  - `chatterbox` engine (`rawi[chatterbox]`): `chatterbox-ar` (Chatterbox Multilingual V3),
+    `lahgtna` and `lahgtna-v0` (dialect fine-tunes).
+  - `voxcpm` engine (`rawi[voxcpm]`): `voxcpm2`, voices `male`, `female`, `narrator`, `news`
+    or any `"(description)"`.
+  - `f5_tts` engine (`rawi[f5]`): `silma-tts` and `habibi-msa`, `habibi-egy`, `habibi-irq`,
+    `habibi-mar`, `habibi-alg`. Reference clips and the Vocos vocoder download as assets.
+  - `kokoro` engine (`rawi[kokoro]`): `nabra` (Nabra-82M), CATT + espeak-ng front end.
+- The new extras are declared as uv conflicts where their pins clash (Chatterbox pins
+  torch 2.6 / transformers 5.2).
+- Closed/API-only Arena models are listed as not addable in the plan (§1.1d).
+- Plan change: Kokoro/espeak-ng (GPL) and cloning-based F5 models, skipped in §1.1c, are now in,
+  each behind an optional extra.
 ### Documentation on GitHub Pages
 - The model hub deploy (`hub.yml`) now also builds the MkDocs site from `website/` and publishes
   it at https://omarsalah26.github.io/RAWI/docs/. The hub page links to it, and the README's

@@ -57,6 +57,15 @@
 - `oddadmix/tiny-voca-arabic-code-switching` (`tiny-voca-ar-en`, added 2026-12-04): MSA with English words mixed in, voices `arcs_male`/`arcs_female`. Same ONNX inputs/outputs, but a different front end (86 symbols, fingerprint `5d58edec…`): English runs go through dizione (CMUdict lexicon + NumPy G2P, data in the repo's `phonemizer/`), and `الـ` before an English word is the Arabic article. So it gets its own engine, `tiny_voca_cs_onnx`, a subclass of the tiny-voca engine; the MSA rules and number reading are reused from `vendor/tiny_voca_ar/` (identical code). `scripts/vendor_tiny_voca_cs.py` re-vendors the front end at a pinned commit.
 - Skipped for now: tiny-voca distilled sizes (micro/nano/...), Kokoro/StyleTTS2 ONNX models (need espeak-ng, GPL), Piper/VITS dialect voices (need a new engine), cloning-based or non-commercial models.
 
+### 1.1d TTS — Arabic TTS Arena models (added 2026-12-04 from huggingface.co/spaces/Navid-AI/Arabic-TTS-Arena)
+- The Arena's `leaderboard.json` lists 31 models. Closed/API-only (not addable): Coda-V2, AIC TTS v1, Gemini 3.1 Flash TTS, Audar-TTS-V1-Pro, Grok Voice TTS, SILMA TTS v2 MSA, Hamsa TTS, SILMA TTS v1 Large. Already in Rawi: Supertonic 3.
+- Permissive open weights added on four new PyTorch engines, each behind its own extra (they pin clashing torch/transformers versions, declared as `[tool.uv] conflicts`):
+  - `chatterbox` (`rawi[chatterbox]`): `ResembleAI/chatterbox` Multilingual V3 (`chatterbox-ar`), `oddadmix/lahgtna-chatterbox-v1`/`-v0` (`lahgtna`, `lahgtna-v0`), MIT. PyPI `chatterbox-tts` 0.1.7 hardcodes the V2 T3 file, so the engine assembles the model itself with `options.t3_file`.
+  - `voxcpm` (`rawi[voxcpm]`): `openbmb/VoxCPM2` (`voxcpm2`), Apache-2.0, 48 kHz. Voices are voice-design prompts; denoiser and torch.compile off.
+  - `f5_tts` (`rawi[f5]`): `silma-ai/silma-tts` (`silma-tts`, Apache-2.0, own 150M arch, CATT tashkeel) and the Apache-2.0 Habibi specialized models (`habibi-msa/-egy/-irq/-mar/-alg`; SAU, UAE and Unified are CC-BY-NC-SA). Reference clips and the Vocos vocoder are manifest assets; sampling follows Habibi's `infer_batch_process` (dialect tag `<id>〈text〉`).
+  - `kokoro` (`rawi[kokoro]`): `oddadmix/Nabra-82M-v0.1` (`nabra`), Apache-2.0. Front end from the model card's `arabic_g2p.py`, with CATT in place of camel-tools.
+- Skipped from this batch: MOSS-TTS (8.5B) and MOSS-TTS-Nano (needs its GitHub code and pynini; README says not yet licensed for redistribution). Non-commercial open weights (OmniVoice, Higgs TTS 3, Fish Speech S2 Pro/S1-mini, XTTS v2, Fasih, Voxtral, Arabic F5/Spark, OuteTTS, SpeechT5 Arabic, KaniTTS under the LFM license, Habibi SAU/UAE/Unified) follow in a separate change, flagged by license.
+
 ### 1.2 STT (primary) — `CohereLabs/cohere-transcribe-arabic-07-2026`
 - 2B params, BF16, Conformer encoder-decoder. Apache‑2.0. **Gated** on Hugging Face → user must accept terms and provide `HF_TOKEN`.
 - Requires `transformers>=5.4.0`, `torch`, `soundfile`, `librosa`, `sentencepiece`, `protobuf`, `accelerate`. Verified 2026-12-03: transformers ships `CohereAsrForConditionalGeneration` natively (`models/cohere_asr`), so no `trust_remote_code`; the repo's own `modeling_*.py` files are not used. Gate type is "auto" (access granted on accepting the terms).
@@ -105,6 +114,7 @@
 **Dependency extras** (keep base install light):
 - `rawi` (base): CLI, server, tiny-voca TTS, faster-whisper STT.
 - `rawi[cohere]`: torch + transformers>=5.4 + librosa + sentencepiece + protobuf + accelerate.
+- `rawi[qwen]`, `rawi[chatterbox]`, `rawi[voxcpm]`, `rawi[f5]`, `rawi[kokoro]`: one per torch engine (§1.1d).
 - `rawi[dev]`: test/lint tools.
 - `rawi[all]`.
 
