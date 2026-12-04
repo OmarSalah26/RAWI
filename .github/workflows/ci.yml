@@ -97,7 +97,7 @@ jobs:
           - extra: xtts
             models: fasih,xtts-v2
             torch: ">=2.4"
-            packages: '"coqui-tts[codec]>=0.27.5"'
+            packages: '"coqui-tts[codec]>=0.27.5" six'
           - extra: speecht5
             models: speecht5-ar
             torch: ">=2.4"
