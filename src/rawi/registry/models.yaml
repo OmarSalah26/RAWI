@@ -109,6 +109,31 @@ models:
     description_ar: "صوت سعودي (رجل) مبني على tiny-voca-arabic، يقرأ بلا إعراب كما يتكلم السعوديون"
     description_en: "Saudi male voice fine-tuned from tiny-voca-arabic; reads without MSA case endings."
 
+  # Arabic + English code-switching. Same ONNX contract; the front end adds English (dizione).
+  - name: tiny-voca-ar-en
+    task: tts
+    engine: tiny_voca_cs_onnx
+    repo: oddadmix/tiny-voca-arabic-code-switching
+    revision: 3b44d63ef4e4c81ba412dbeb81afed1ea909e807
+    files: ["onnx/model.onnx", "onnx/model.json", "config.json", "phonemizer/*", "LICENSE"]
+    assets:
+      - url: https://github.com/abjadai/catt/releases/download/v2/ed_model_onnx.zip
+        sha256: 75d2a6360725c7e0bbb238b5a950f621fb8e30b21ad7c65e91e0f36759bcb3ce
+        unpack: zip
+        dest: catt/ed_model
+        size_mb: 86
+    dialects: [msa]
+    languages: [ar, en]
+    voices:
+      - {id: "0", name: arcs_male}
+      - {id: "1", name: arcs_female}
+    sample_rate: 24000
+    size_mb: 115
+    license: Apache-2.0
+    gated: false
+    description_ar: "فصحى مع كلمات إنجليزية في الجملة نفسها (اجتماع الـ team على Zoom)، صوتان: رجل وامرأة"
+    description_en: "MSA with English words mixed in (code-switching), male and female voices."
+
   - name: whisper-turbo
     task: stt
     engine: faster_whisper

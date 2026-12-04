@@ -20,6 +20,34 @@ are downloaded by `rawi pull` (see `src/rawi/registry/models.yaml`).
 - Not vendored: `app.py` (Gradio demo; its chunking logic is reimplemented in
   `rawi/text/arabic.py` and `rawi/engines/tts/tiny_voca.py`).
 
+## `tiny_voca_cs/` — tiny-voca-arabic-code-switching front end
+
+- Source: Hugging Face model repo [`oddadmix/tiny-voca-arabic-code-switching`](https://huggingface.co/oddadmix/tiny-voca-arabic-code-switching),
+  commit `3b44d63ef4e4c81ba412dbeb81afed1ea909e807`, file `code/tiny_voca/text.py`.
+- License: Apache-2.0 (`tiny_voca_cs/LICENSE`). Based on tiny-voca by Muhammed Nazeem.
+- Matches the front end the ONNX model was trained with: `text.frontend_fingerprint()` equals
+  `frontend_fingerprint` in the model's `onnx/model.json` (`5d58edec…a444`, 86 symbols).
+- Regenerate with `uv run python scripts/vendor_tiny_voca_cs.py --revision <sha>` (it checks the
+  fingerprint). Patches (marked `# rawi patch`):
+  - imports `arabic_frontend` and `numbers` from `tiny_voca_ar/` instead of its own copies. The
+    repo's `numbers.py` is byte-identical and its `arabic_frontend.py` differs only by the Rawi
+    patches listed above, so the MSA rules are shared;
+  - imports the vendored `dizione` package;
+  - the phrase → diacritization cache is cleared once it passes 4096 entries;
+  - `__init__.py`: added.
+- Not vendored: the PyTorch model, training and export code in `code/tiny_voca/`.
+
+## `dizione/` — English phonemizer
+
+- Source: same repo and commit, folder `code/dizione/` (dizione by Muhammed Nazeem,
+  [`n4ze3m/dizione`](https://github.com/n4ze3m/dizione); the copy in the model repo is the one the
+  model was trained with and differs from dizione's GitHub `main`).
+- License: Apache-2.0 (`dizione/LICENSE`).
+- Unmodified apart from the license headers; `__main__.py` (command-line demo) is left out.
+  Pure Python + NumPy. Its built data (CMUdict-derived lexicon, G2P weights, homograph models)
+  is not vendored: `rawi pull tiny-voca-ar-en` downloads the repo's `phonemizer/` folder and the
+  engine points `dizione.engine.Phonemizer` at it.
+
 ## `catt_tashkeel/` — CATT Arabic diacritizer (ONNX)
 
 - Source: PyPI [`catt-tashkeel` 1.0.2](https://pypi.org/project/catt-tashkeel/1.0.2/)

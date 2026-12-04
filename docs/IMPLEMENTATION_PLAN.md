@@ -54,6 +54,7 @@
 ### 1.1c TTS — more tiny-voca checkpoints (added 2026-12-03 from a wider Hub search)
 - `oddadmix/tiny-voca-arabic-v2.1` (`tiny-voca-ar-v2`): same ONNX layout and front-end fingerprint as v1, eight speakers (voice ids 0-7).
 - `Messam174/tiny-voca-arabic-TTS-saudi` (`tiny-voca-saudi`): Saudi fine-tune, same layout. The author's ONNX path reads text "colloquially" (drops the optional case endings the front end marks in `Phonemized.optional`); Rawi exposes that as the `case_endings` option, set to false for this model via the new manifest `options` field.
+- `oddadmix/tiny-voca-arabic-code-switching` (`tiny-voca-ar-en`, added 2026-12-04): MSA with English words mixed in, voices `arcs_male`/`arcs_female`. Same ONNX inputs/outputs, but a different front end (86 symbols, fingerprint `5d58edec…`): English runs go through dizione (CMUdict lexicon + NumPy G2P, data in the repo's `phonemizer/`), and `الـ` before an English word is the Arabic article. So it gets its own engine, `tiny_voca_cs_onnx`, a subclass of the tiny-voca engine; the MSA rules and number reading are reused from `vendor/tiny_voca_ar/` (identical code). `scripts/vendor_tiny_voca_cs.py` re-vendors the front end at a pinned commit.
 - Skipped for now: tiny-voca distilled sizes (micro/nano/...), Kokoro/StyleTTS2 ONNX models (need espeak-ng, GPL), Piper/VITS dialect voices (need a new engine), cloning-based or non-commercial models.
 
 ### 1.2 STT (primary) — `CohereLabs/cohere-transcribe-arabic-07-2026`

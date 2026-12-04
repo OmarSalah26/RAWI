@@ -33,6 +33,9 @@ SPEED_RANGE = (0.25, 4.0)
 class TinyVocaEngine(TTSEngine):
     """Options: ``threads`` (onnxruntime intra-op threads, 0 = auto)."""
 
+    # Vendored front-end module: phonemize(), drop(), NothingToPronounce, frontend_fingerprint().
+    front_end = "rawi.vendor.tiny_voca_ar.text"
+
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)
         self._session: Any = None
@@ -60,9 +63,13 @@ class TinyVocaEngine(TTSEngine):
     def load(self) -> None:
         if self.loaded:
             return
+        import importlib
+
         import onnxruntime as ort
 
-        from rawi.vendor.tiny_voca_ar import arabic_frontend, numbers, text
+        from rawi.vendor.tiny_voca_ar import arabic_frontend, numbers
+
+        text = importlib.import_module(self.front_end)
 
         model_path, meta_path, encoder, decoder = self._paths()
         meta = json.loads(meta_path.read_text(encoding="utf-8"))
@@ -79,6 +86,7 @@ class TinyVocaEngine(TTSEngine):
         threads = int(self.opts.get("threads") or 0) or min(4, os.cpu_count() or 1)
         os.environ.setdefault("CATT_THREADS", str(threads))
         arabic_frontend.configure_diacritizer(encoder, decoder)
+        self._configure_front_end()
         so = ort.SessionOptions()
         so.intra_op_num_threads = threads
         self._session = ort.InferenceSession(
@@ -88,6 +96,9 @@ class TinyVocaEngine(TTSEngine):
         self._numbers = numbers
         self.loaded = True
         log.info("loaded %s (budget %d phonemes, %d threads)", self.spec.name, self.budget, threads)
+
+    def _configure_front_end(self) -> None:
+        """Hook for subclasses whose front end needs model files (e.g. a phonemizer)."""
 
     def unload(self) -> None:
         self._session = None

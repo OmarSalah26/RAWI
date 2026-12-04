@@ -5,6 +5,18 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Models
+- New TTS model `tiny-voca-ar-en` (`oddadmix/tiny-voca-arabic-code-switching`, Apache-2.0,
+  ~115 MB): Modern Standard Arabic with English words mixed in (`اجتماع الـ team على Zoom`),
+  voices `arcs_male` (default) and `arcs_female`.
+- New engine `tiny_voca_cs_onnx` (`TinyVocaCodeSwitchEngine`): same ONNX contract as tiny-voca,
+  with the model's code-switching front end. English is read by dizione, the article written
+  `الـ` before an English word is kept, and digits inside English names (`iPhone 15`) stay English.
+- `TinyVocaEngine` gets a `front_end` module attribute and a `_configure_front_end()` hook.
+- Vendored `dizione` (English phonemizer, NumPy only) and the model's `text.py` in
+  `src/rawi/vendor/`; `scripts/vendor_tiny_voca_cs.py` re-vendors them at a pinned commit and
+  checks the front-end fingerprint against `onnx/model.json`.
+
 ### README
 - Rewritten for the current release: features, install with the `qwen`/`cohere`/`all` extras,
   quick start, all 11 built-in models, OpenAI SDK/curl/Open WebUI usage, Docker, a docs index
