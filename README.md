@@ -43,8 +43,11 @@ Optional extras for the heavier models (each pulls in PyTorch; install only the 
 
 | Extra | Unlocks | Install |
 | --- | --- | --- |
-| `qwen` | `qwen3-asr` | `uv tool install --force "rawi[qwen] @ git+https://github.com/OmarSalah26/RAWI"` |
-| `cohere` | `cohere-ar` (gated: accept the terms and set `HF_TOKEN`) | `uv tool install --force "rawi[cohere] @ git+https://github.com/OmarSalah26/RAWI"` |
+| `qwen` | `qwen3-asr`, `qwen3-asr-0.6b` | `uv tool install --force "rawi[qwen] @ git+https://github.com/OmarSalah26/RAWI"` |
+| `cohere` | `cohere-ar`, `cohere-transcribe`, `sygma-ar` (gated: accept the terms and set `HF_TOKEN`) | `uv tool install --force "rawi[cohere] @ git+https://github.com/OmarSalah26/RAWI"` |
+| `audar` | `audar-turbo`, `audar-flash` (custom AudarAI license; can't share an install with `qwen`/`cohere`) | `uv tool install --force "rawi[audar] @ git+https://github.com/OmarSalah26/RAWI"` |
+| `ctc` | `w2v-bert-ar`, `wav2vec2-xlsr-ar`; non-commercial: `mms-1b-all` | `uv tool install --force "rawi[ctc] @ git+https://github.com/OmarSalah26/RAWI"` |
+| `speechbrain` | `hubert-ar`, `speechbrain-ar` | `uv tool install --force "rawi[speechbrain] @ git+https://github.com/OmarSalah26/RAWI"` |
 | `chatterbox` | `chatterbox-ar`, `lahgtna`, `lahgtna-v0` (can't share an install with the others) | `uv tool install --force "rawi[chatterbox] @ git+https://github.com/OmarSalah26/RAWI"` |
 | `voxcpm` | `voxcpm2` | `uv tool install --force "rawi[voxcpm] @ git+https://github.com/OmarSalah26/RAWI"` |
 | `f5` | `silma-tts`, `habibi-msa`, `habibi-egy`, `habibi-irq`, `habibi-mar`, `habibi-alg`; non-commercial: `habibi`, `habibi-sau`, `habibi-uae`, `arabic-f5` | `uv tool install --force "rawi[f5] @ git+https://github.com/OmarSalah26/RAWI"` |
@@ -113,6 +116,15 @@ Other commands: `rawi models available` (every model), `rawi list` (downloaded),
 | `whisper-dialectal` | STT | 3.1 GB | Fine-tuned on 13 Arabic dialects |
 | `qwen3-asr` | STT | 4.1 GB | More accurate than Whisper on Arabic; needs `rawi[qwen]` |
 | `cohere-ar` | STT | 4.1 GB | Best Arabic and dialect accuracy; gated, needs `rawi[cohere]` |
+| `sygma-ar` | STT | 4.1 GB | cohere-ar with Sygma's 8-best decoding: more accurate, slower; gated, `rawi[cohere]` |
+| `audar-turbo` | STT | 4.7 GB | Audar ASR Turbo, top-tier dialect accuracy; `rawi[audar]`, custom license |
+| `audar-flash` | STT | 1.6 GB | Audar ASR Flash, small and fast; `rawi[audar]`, custom license |
+| `cohere-transcribe` | STT | 4.1 GB | Cohere Transcribe multilingual (14 languages); gated, `rawi[cohere]` |
+| `qwen3-asr-0.6b` | STT | 1.6 GB | Smaller, faster Qwen3-ASR; `rawi[qwen]` |
+| `whisper-large-v2`, `whisper-large-v1` | STT | 3.1 GB each | Older Whisper large versions |
+| `hubert-ar`, `speechbrain-ar` | STT | 1.3 GB each | Arabic CTC models (SpeechBrain); `rawi[speechbrain]` |
+| `w2v-bert-ar`, `wav2vec2-xlsr-ar` | STT | 1.3-2.4 GB | Arabic CTC models; `rawi[ctc]` |
+| `mms-1b-all` | STT | 3.9 GB | Meta MMS with the Arabic adapter; `rawi[ctc]`, non-commercial |
 
 ★ default for its task. Licenses and sources are in [NOTICE](NOTICE); browse the models on the
 [model hub](https://omarsalah26.github.io/RAWI/docs/hub/) or add your own with
@@ -253,6 +265,13 @@ rawi serve
 | `whisper-dialectal` | كلام إلى نص | 3.1 GB | مدرَّب على 13 لهجة عربية |
 | `qwen3-asr` | كلام إلى نص | 4.1 GB | أدق من Whisper في العربية، يتطلب `rawi[qwen]` |
 | `cohere-ar` | كلام إلى نص | 4.1 GB | الأدق في العربية ولهجاتها، يتطلب `rawi[cohere]` وقبول الشروط |
+| `sygma-ar` | كلام إلى نص | 4.1 GB | نموذج Cohere العربي مع فك ترميز Sygma، أدق وأبطأ، يتطلب `rawi[cohere]` |
+| `audar-turbo`، `audar-flash` | كلام إلى نص | 1.6-4.7 GB | Audar ASR للهجات العربية، يتطلب `rawi[audar]`، رخصة خاصة |
+| `cohere-transcribe` | كلام إلى نص | 4.1 GB | Cohere متعدد اللغات، يتطلب `rawi[cohere]` |
+| `qwen3-asr-0.6b` | كلام إلى نص | 1.6 GB | Qwen3-ASR الصغير، يتطلب `rawi[qwen]` |
+| `whisper-large-v2`، `whisper-large-v1` | كلام إلى نص | 3.1 GB | إصدارات Whisper large الأقدم |
+| `hubert-ar`، `speechbrain-ar`، `w2v-bert-ar`، `wav2vec2-xlsr-ar` | كلام إلى نص | 1.3-2.4 GB | نماذج CTC عربية، تتطلب `rawi[speechbrain]` أو `rawi[ctc]` |
+| `mms-1b-all` | كلام إلى نص | 3.9 GB | MMS من Meta، يتطلب `rawi[ctc]`، غير تجاري |
 
 ★ النموذج الافتراضي لمهمته. الدليل الكامل في
 [موقع التوثيق](https://omarsalah26.github.io/RAWI/docs/ar/).

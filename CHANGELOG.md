@@ -5,6 +5,22 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Open Universal Arabic ASR Leaderboard: remaining open models
+- 12 STT models: `sygma-ar`, `audar-turbo`, `audar-flash`, `cohere-transcribe`,
+  `qwen3-asr-0.6b`, `whisper-large-v2`, `whisper-large-v1`, `hubert-ar`, `speechbrain-ar`,
+  `w2v-bert-ar`, `wav2vec2-xlsr-ar` and the non-commercial `mms-1b-all`. Audar's weights use the
+  custom AudarAI Open License v1.0.
+- New engines `audar` (the repos' own modeling code with `trust_remote_code`; Audar ships
+  Qwen3-ASR in the original qwen-asr layout, not the transformers-native one), `hf_ctc` (transformers CTC, with MMS language adapters) and
+  `speechbrain` (writes a patched `hyperparams_rawi.yaml` so the encoder loads from the pulled
+  files, and maps a class path removed in SpeechBrain 1.0). They share
+  `engines/stt/torch_base.py`. New extras `audar`, `ctc`, `speechbrain`.
+- `cohere_asr` gains `options.decoding: sygma` (8-best beam search re-ranked with a word-count
+  bonus, from abedbanna/Sygma-ASR-Arabic; vendored in `vendor/sygma/`).
+- CI job `leaderboard-asr` runs a real tiny-voca-ar → model round trip for every new model.
+- Plan note: the leaderboard's `nvidia-conformer-ctc-large-arabic` is only on NVIDIA NGC and
+  the two `Parakeet-ctc-1.1b` entries were never published, so they are not added.
+
 ### Model hub inside the docs site
 - The model hub is now a page of the documentation site (`/RAWI/docs/hub/`), so it has the same
   header, tabs, search and light/dark toggle as every other page. `hub/build.py --docs-page`

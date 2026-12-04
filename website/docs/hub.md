@@ -20,9 +20,9 @@ from the terminal or any OpenAI-compatible app. No audio leaves your computer.
 <div class="rawi-hub">
 <nav class="filters" data-group="task" aria-label="Filter by task">
   <span class="label">Task · <bdi lang="ar">المهمة</bdi></span>
-  <button type="button" data-task="all" aria-pressed="true">All · الكل (35)</button>
+  <button type="button" data-task="all" aria-pressed="true">All · الكل (47)</button>
   <button type="button" data-task="tts" aria-pressed="false">Text to speech · نص إلى كلام (28)</button>
-  <button type="button" data-task="stt" aria-pressed="false">Speech to text · كلام إلى نص (7)</button>
+  <button type="button" data-task="stt" aria-pressed="false">Speech to text · كلام إلى نص (19)</button>
 </nav>
 <nav class="filters" data-group="engine" aria-label="Filter by engine">
   <span class="label">Engine · <bdi lang="ar">المحرك</bdi></span>
@@ -38,9 +38,12 @@ from the terminal or any OpenAI-compatible app. No audio leaves your computer.
   <button type="button" data-engine="tiny_voca_cs_onnx" data-task="tts" aria-pressed="false">Tiny-Voca code-switch (ONNX) (1)</button>
   <button type="button" data-engine="voxcpm" data-task="tts" aria-pressed="false">VoxCPM (1)</button>
   <button type="button" data-engine="xtts" data-task="tts" aria-pressed="false">XTTS (2)</button>
-  <button type="button" data-engine="cohere_asr" data-task="stt" aria-pressed="false">Cohere ASR (1)</button>
-  <button type="button" data-engine="faster_whisper" data-task="stt" aria-pressed="false">faster-whisper (5)</button>
-  <button type="button" data-engine="qwen3_asr" data-task="stt" aria-pressed="false">Qwen3-ASR (1)</button>
+  <button type="button" data-engine="audar" data-task="stt" aria-pressed="false">audar (2)</button>
+  <button type="button" data-engine="cohere_asr" data-task="stt" aria-pressed="false">Cohere ASR (3)</button>
+  <button type="button" data-engine="faster_whisper" data-task="stt" aria-pressed="false">faster-whisper (7)</button>
+  <button type="button" data-engine="hf_ctc" data-task="stt" aria-pressed="false">hf_ctc (3)</button>
+  <button type="button" data-engine="qwen3_asr" data-task="stt" aria-pressed="false">Qwen3-ASR (2)</button>
+  <button type="button" data-engine="speechbrain" data-task="stt" aria-pressed="false">speechbrain (2)</button>
 </nav>
 <p class="hub-empty" hidden>No model matches these filters.</p>
 <div class="grid">
@@ -599,6 +602,46 @@ rawi pull voxtral-tts</code></pre>
   <pre><code>uv tool install &quot;rawi[xtts] @ git+https://github.com/OmarSalah26/RAWI&quot;
 rawi pull xtts-v2</code></pre>
 </article>
+<article class="card" data-task="stt" data-engine="audar" id="audar-flash">
+  <header>
+    <h2><a href="#audar-flash">audar-flash</a></h2>
+    <div class="badges"><span class="badge stt">Speech to text</span><span class="badge extra">rawi[audar]</span></div>
+  </header>
+  <p class="desc">Audar ASR V1 Flash (0.78B): small and fast. Custom license. Needs rawi[audar].</p>
+  <p class="desc" lang="ar" dir="rtl">Audar ASR Flash: نسخة صغيرة وسريعة (0.78 مليار معامل، رخصة خاصة)</p>
+  <div class="chips"><span class="chip">MSA · <bdi lang="ar">الفصحى</bdi></span><span class="chip">Gulf · <bdi lang="ar">الخليجية</bdi></span><span class="chip">Egyptian · <bdi lang="ar">المصرية</bdi></span><span class="chip">Levantine · <bdi lang="ar">الشامية</bdi></span><span class="chip">Maghrebi · <bdi lang="ar">المغاربية</bdi></span></div>
+  <dl>
+    <dt>Task · <bdi lang="ar">المهمة</bdi></dt><dd>Speech to text · <bdi lang="ar">تحويل الكلام إلى نص</bdi></dd>
+    <dt>Engine</dt><dd>audar <code>audar</code></dd>
+    <dt>Languages</dt><dd>ar, en</dd>
+    <dt>Size · <bdi lang="ar">الحجم</bdi></dt><dd>1.6 GB</dd>
+    <dt>License · <bdi lang="ar">الترخيص</bdi></dt><dd>AudarAI-Open-1.0</dd>
+    <dt>Source</dt><dd><a href="https://huggingface.co/audarai/Audar-ASR-V1-Flash">audarai/Audar-ASR-V1-Flash</a> @ <code>54274d3</code></dd>
+    <dt>Speed</dt><dd>not measured yet</dd>
+  </dl>
+  <pre><code>uv tool install &quot;rawi[audar] @ git+https://github.com/OmarSalah26/RAWI&quot;
+rawi pull audar-flash</code></pre>
+</article>
+<article class="card" data-task="stt" data-engine="audar" id="audar-turbo">
+  <header>
+    <h2><a href="#audar-turbo">audar-turbo</a></h2>
+    <div class="badges"><span class="badge stt">Speech to text</span><span class="badge extra">rawi[audar]</span></div>
+  </header>
+  <p class="desc">Audar ASR V1 Turbo (2.3B): top-tier Arabic dialect accuracy. Custom license. Needs rawi[audar].</p>
+  <p class="desc" lang="ar" dir="rtl">Audar ASR Turbo: من أدق النماذج في اللهجات العربية (رخصة خاصة)</p>
+  <div class="chips"><span class="chip">MSA · <bdi lang="ar">الفصحى</bdi></span><span class="chip">Gulf · <bdi lang="ar">الخليجية</bdi></span><span class="chip">Egyptian · <bdi lang="ar">المصرية</bdi></span><span class="chip">Levantine · <bdi lang="ar">الشامية</bdi></span><span class="chip">Maghrebi · <bdi lang="ar">المغاربية</bdi></span></div>
+  <dl>
+    <dt>Task · <bdi lang="ar">المهمة</bdi></dt><dd>Speech to text · <bdi lang="ar">تحويل الكلام إلى نص</bdi></dd>
+    <dt>Engine</dt><dd>audar <code>audar</code></dd>
+    <dt>Languages</dt><dd>ar, en</dd>
+    <dt>Size · <bdi lang="ar">الحجم</bdi></dt><dd>4.7 GB</dd>
+    <dt>License · <bdi lang="ar">الترخيص</bdi></dt><dd>AudarAI-Open-1.0</dd>
+    <dt>Source</dt><dd><a href="https://huggingface.co/audarai/Audar-ASR-V1-Turbo">audarai/Audar-ASR-V1-Turbo</a> @ <code>371428b</code></dd>
+    <dt>Speed</dt><dd>not measured yet</dd>
+  </dl>
+  <pre><code>uv tool install &quot;rawi[audar] @ git+https://github.com/OmarSalah26/RAWI&quot;
+rawi pull audar-turbo</code></pre>
+</article>
 <article class="card" data-task="stt" data-engine="cohere_asr" id="cohere-ar">
   <header>
     <h2><a href="#cohere-ar">cohere-ar</a></h2>
@@ -620,6 +663,67 @@ rawi pull xtts-v2</code></pre>
 export HF_TOKEN=hf_...   # after accepting the model terms
 rawi pull cohere-ar</code></pre>
 </article>
+<article class="card" data-task="stt" data-engine="cohere_asr" id="cohere-transcribe">
+  <header>
+    <h2><a href="#cohere-transcribe">cohere-transcribe</a></h2>
+    <div class="badges"><span class="badge stt">Speech to text</span><span class="badge gated" title="Requires accepting terms">Gated</span><span class="badge extra">rawi[cohere]</span></div>
+  </header>
+  <p class="desc">Cohere Transcribe multilingual (14 languages). Gated, needs rawi[cohere].</p>
+  <p class="desc" lang="ar" dir="rtl">Cohere Transcribe متعدد اللغات (14 لغة)، يتطلب قبول الشروط</p>
+  
+  <dl>
+    <dt>Task · <bdi lang="ar">المهمة</bdi></dt><dd>Speech to text · <bdi lang="ar">تحويل الكلام إلى نص</bdi></dd>
+    <dt>Engine</dt><dd>Cohere ASR <code>cohere_asr</code></dd>
+    <dt>Languages</dt><dd>ar, en, de, el, es, fr, it, ja, ko, nl, pl, pt, vi, zh</dd>
+    <dt>Size · <bdi lang="ar">الحجم</bdi></dt><dd>4.1 GB</dd>
+    <dt>License · <bdi lang="ar">الترخيص</bdi></dt><dd>Apache-2.0</dd>
+    <dt>Source</dt><dd><a href="https://huggingface.co/CohereLabs/cohere-transcribe-03-2026">CohereLabs/cohere-transcribe-03-2026</a> @ <code>d552dad</code></dd>
+    <dt>Speed</dt><dd>not measured yet</dd>
+  </dl>
+  <pre><code>uv tool install &quot;rawi[cohere] @ git+https://github.com/OmarSalah26/RAWI&quot;
+export HF_TOKEN=hf_...   # after accepting the model terms
+rawi pull cohere-transcribe</code></pre>
+</article>
+<article class="card" data-task="stt" data-engine="speechbrain" id="hubert-ar">
+  <header>
+    <h2><a href="#hubert-ar">hubert-ar</a></h2>
+    <div class="badges"><span class="badge stt">Speech to text</span><span class="badge extra">rawi[speechbrain]</span></div>
+  </header>
+  <p class="desc">HuBERT large Arabic CTC (SpeechBrain). Needs rawi[speechbrain].</p>
+  <p class="desc" lang="ar" dir="rtl">HuBERT large مدرب على العربية (CTC)، جيد على Common Voice</p>
+  
+  <dl>
+    <dt>Task · <bdi lang="ar">المهمة</bdi></dt><dd>Speech to text · <bdi lang="ar">تحويل الكلام إلى نص</bdi></dd>
+    <dt>Engine</dt><dd>speechbrain <code>speechbrain</code></dd>
+    <dt>Languages</dt><dd>ar</dd>
+    <dt>Size · <bdi lang="ar">الحجم</bdi></dt><dd>1.3 GB</dd>
+    <dt>License · <bdi lang="ar">الترخيص</bdi></dt><dd>MIT</dd>
+    <dt>Source</dt><dd><a href="https://huggingface.co/asafaya/hubert-large-arabic-transcribe">asafaya/hubert-large-arabic-transcribe</a> @ <code>80ae584</code></dd>
+    <dt>Speed</dt><dd>not measured yet</dd>
+  </dl>
+  <pre><code>uv tool install &quot;rawi[speechbrain] @ git+https://github.com/OmarSalah26/RAWI&quot;
+rawi pull hubert-ar</code></pre>
+</article>
+<article class="card" data-task="stt" data-engine="hf_ctc" id="mms-1b-all">
+  <header>
+    <h2><a href="#mms-1b-all">mms-1b-all</a></h2>
+    <div class="badges"><span class="badge stt">Speech to text</span><span class="badge gated" title="Weights are not for commercial use">Non-commercial</span><span class="badge extra">rawi[ctc]</span></div>
+  </header>
+  <p class="desc">Meta MMS-1B-all with the Arabic adapter. Non-commercial. Needs rawi[ctc].</p>
+  <p class="desc" lang="ar" dir="rtl">نموذج MMS من Meta (1100 لغة) مع محوّل العربية، للاستخدام غير التجاري</p>
+  
+  <dl>
+    <dt>Task · <bdi lang="ar">المهمة</bdi></dt><dd>Speech to text · <bdi lang="ar">تحويل الكلام إلى نص</bdi></dd>
+    <dt>Engine</dt><dd>hf_ctc <code>hf_ctc</code></dd>
+    <dt>Languages</dt><dd>ar</dd>
+    <dt>Size · <bdi lang="ar">الحجم</bdi></dt><dd>3.9 GB</dd>
+    <dt>License · <bdi lang="ar">الترخيص</bdi></dt><dd>CC-BY-NC-4.0</dd>
+    <dt>Source</dt><dd><a href="https://huggingface.co/facebook/mms-1b-all">facebook/mms-1b-all</a> @ <code>3d33597</code></dd>
+    <dt>Speed</dt><dd>not measured yet</dd>
+  </dl>
+  <pre><code>uv tool install &quot;rawi[ctc] @ git+https://github.com/OmarSalah26/RAWI&quot;
+rawi pull mms-1b-all</code></pre>
+</article>
 <article class="card" data-task="stt" data-engine="qwen3_asr" id="qwen3-asr">
   <header>
     <h2><a href="#qwen3-asr">qwen3-asr</a></h2>
@@ -640,6 +744,107 @@ rawi pull cohere-ar</code></pre>
   <pre><code>uv tool install &quot;rawi[qwen] @ git+https://github.com/OmarSalah26/RAWI&quot;
 rawi pull qwen3-asr</code></pre>
 </article>
+<article class="card" data-task="stt" data-engine="qwen3_asr" id="qwen3-asr-0.6b">
+  <header>
+    <h2><a href="#qwen3-asr-0.6b">qwen3-asr-0.6b</a></h2>
+    <div class="badges"><span class="badge stt">Speech to text</span><span class="badge extra">rawi[qwen]</span></div>
+  </header>
+  <p class="desc">Qwen3-ASR 0.6B: smaller and faster than qwen3-asr. Needs rawi[qwen].</p>
+  <p class="desc" lang="ar" dir="rtl">نموذج Qwen3-ASR الصغير (0.6 مليار معامل)، أسرع وأخف من qwen3-asr</p>
+  
+  <dl>
+    <dt>Task · <bdi lang="ar">المهمة</bdi></dt><dd>Speech to text · <bdi lang="ar">تحويل الكلام إلى نص</bdi></dd>
+    <dt>Engine</dt><dd>Qwen3-ASR <code>qwen3_asr</code></dd>
+    <dt>Languages</dt><dd>ar, en, fr, de, es, it, pt, ru, tr, fa, hi, zh, yue, ja, ko, id, ms, nl, sv, da, fi, pl, cs, fil, el, hu, mk, ro, th, vi</dd>
+    <dt>Size · <bdi lang="ar">الحجم</bdi></dt><dd>1.6 GB</dd>
+    <dt>License · <bdi lang="ar">الترخيص</bdi></dt><dd>Apache-2.0</dd>
+    <dt>Source</dt><dd><a href="https://huggingface.co/Qwen/Qwen3-ASR-0.6B-hf">Qwen/Qwen3-ASR-0.6B-hf</a> @ <code>7f1569a</code></dd>
+    <dt>Speed</dt><dd>not measured yet</dd>
+  </dl>
+  <pre><code>uv tool install &quot;rawi[qwen] @ git+https://github.com/OmarSalah26/RAWI&quot;
+rawi pull qwen3-asr-0.6b</code></pre>
+</article>
+<article class="card" data-task="stt" data-engine="speechbrain" id="speechbrain-ar">
+  <header>
+    <h2><a href="#speechbrain-ar">speechbrain-ar</a></h2>
+    <div class="badges"><span class="badge stt">Speech to text</span><span class="badge extra">rawi[speechbrain]</span></div>
+  </header>
+  <p class="desc">SpeechBrain wav2vec2 CTC trained on Common Voice 14 Arabic. Needs rawi[speechbrain].</p>
+  <p class="desc" lang="ar" dir="rtl">wav2vec2 من SpeechBrain مدرب على Common Voice 14 العربي</p>
+  
+  <dl>
+    <dt>Task · <bdi lang="ar">المهمة</bdi></dt><dd>Speech to text · <bdi lang="ar">تحويل الكلام إلى نص</bdi></dd>
+    <dt>Engine</dt><dd>speechbrain <code>speechbrain</code></dd>
+    <dt>Languages</dt><dd>ar</dd>
+    <dt>Size · <bdi lang="ar">الحجم</bdi></dt><dd>1.3 GB</dd>
+    <dt>License · <bdi lang="ar">الترخيص</bdi></dt><dd>Apache-2.0</dd>
+    <dt>Source</dt><dd><a href="https://huggingface.co/speechbrain/asr-wav2vec2-commonvoice-14-ar">speechbrain/asr-wav2vec2-commonvoice-14-ar</a> @ <code>9598daf</code></dd>
+    <dt>Speed</dt><dd>not measured yet</dd>
+  </dl>
+  <pre><code>uv tool install &quot;rawi[speechbrain] @ git+https://github.com/OmarSalah26/RAWI&quot;
+rawi pull speechbrain-ar</code></pre>
+</article>
+<article class="card" data-task="stt" data-engine="cohere_asr" id="sygma-ar">
+  <header>
+    <h2><a href="#sygma-ar">sygma-ar</a></h2>
+    <div class="badges"><span class="badge stt">Speech to text</span><span class="badge gated" title="Requires accepting terms">Gated</span><span class="badge extra">rawi[cohere]</span></div>
+  </header>
+  <p class="desc">cohere-ar with Sygma decoding (8-best beam search, re-ranked): more accurate, slower. Gated, needs rawi[cohere].</p>
+  <p class="desc" lang="ar" dir="rtl">نموذج Cohere العربي مع فك ترميز Sygma (بحث شعاعي بثمانية مرشحين)، أدق لكنه أبطأ</p>
+  <div class="chips"><span class="chip">MSA · <bdi lang="ar">الفصحى</bdi></span><span class="chip">Gulf · <bdi lang="ar">الخليجية</bdi></span><span class="chip">Egyptian · <bdi lang="ar">المصرية</bdi></span><span class="chip">Levantine · <bdi lang="ar">الشامية</bdi></span><span class="chip">Maghrebi · <bdi lang="ar">المغاربية</bdi></span></div>
+  <dl>
+    <dt>Task · <bdi lang="ar">المهمة</bdi></dt><dd>Speech to text · <bdi lang="ar">تحويل الكلام إلى نص</bdi></dd>
+    <dt>Engine</dt><dd>Cohere ASR <code>cohere_asr</code></dd>
+    <dt>Languages</dt><dd>ar, en</dd>
+    <dt>Size · <bdi lang="ar">الحجم</bdi></dt><dd>4.1 GB</dd>
+    <dt>License · <bdi lang="ar">الترخيص</bdi></dt><dd>Apache-2.0</dd>
+    <dt>Source</dt><dd><a href="https://huggingface.co/CohereLabs/cohere-transcribe-arabic-07-2026">CohereLabs/cohere-transcribe-arabic-07-2026</a> @ <code>c3e911b</code></dd>
+    <dt>Speed</dt><dd>not measured yet</dd>
+  </dl>
+  <pre><code>uv tool install &quot;rawi[cohere] @ git+https://github.com/OmarSalah26/RAWI&quot;
+export HF_TOKEN=hf_...   # after accepting the model terms
+rawi pull sygma-ar</code></pre>
+</article>
+<article class="card" data-task="stt" data-engine="hf_ctc" id="w2v-bert-ar">
+  <header>
+    <h2><a href="#w2v-bert-ar">w2v-bert-ar</a></h2>
+    <div class="badges"><span class="badge stt">Speech to text</span><span class="badge extra">rawi[ctc]</span></div>
+  </header>
+  <p class="desc">w2v-BERT 2.0 fine-tuned for Arabic (CTC). Needs rawi[ctc].</p>
+  <p class="desc" lang="ar" dir="rtl">w2v-BERT 2.0 مدرب على العربية (CTC)</p>
+  
+  <dl>
+    <dt>Task · <bdi lang="ar">المهمة</bdi></dt><dd>Speech to text · <bdi lang="ar">تحويل الكلام إلى نص</bdi></dd>
+    <dt>Engine</dt><dd>hf_ctc <code>hf_ctc</code></dd>
+    <dt>Languages</dt><dd>ar</dd>
+    <dt>Size · <bdi lang="ar">الحجم</bdi></dt><dd>2.4 GB</dd>
+    <dt>License · <bdi lang="ar">الترخيص</bdi></dt><dd>MIT</dd>
+    <dt>Source</dt><dd><a href="https://huggingface.co/whitefox123/w2v-bert-2.0-arabic-4">whitefox123/w2v-bert-2.0-arabic-4</a> @ <code>6a0c9be</code></dd>
+    <dt>Speed</dt><dd>not measured yet</dd>
+  </dl>
+  <pre><code>uv tool install &quot;rawi[ctc] @ git+https://github.com/OmarSalah26/RAWI&quot;
+rawi pull w2v-bert-ar</code></pre>
+</article>
+<article class="card" data-task="stt" data-engine="hf_ctc" id="wav2vec2-xlsr-ar">
+  <header>
+    <h2><a href="#wav2vec2-xlsr-ar">wav2vec2-xlsr-ar</a></h2>
+    <div class="badges"><span class="badge stt">Speech to text</span><span class="badge extra">rawi[ctc]</span></div>
+  </header>
+  <p class="desc">wav2vec2 XLSR-53 fine-tuned for Arabic (CTC). Needs rawi[ctc].</p>
+  <p class="desc" lang="ar" dir="rtl">wav2vec2 XLSR-53 مدرب على العربية (CTC)</p>
+  
+  <dl>
+    <dt>Task · <bdi lang="ar">المهمة</bdi></dt><dd>Speech to text · <bdi lang="ar">تحويل الكلام إلى نص</bdi></dd>
+    <dt>Engine</dt><dd>hf_ctc <code>hf_ctc</code></dd>
+    <dt>Languages</dt><dd>ar</dd>
+    <dt>Size · <bdi lang="ar">الحجم</bdi></dt><dd>1.3 GB</dd>
+    <dt>License · <bdi lang="ar">الترخيص</bdi></dt><dd>Apache-2.0</dd>
+    <dt>Source</dt><dd><a href="https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-arabic">jonatasgrosman/wav2vec2-large-xlsr-53-arabic</a> @ <code>af46c2d</code></dd>
+    <dt>Speed</dt><dd>not measured yet</dd>
+  </dl>
+  <pre><code>uv tool install &quot;rawi[ctc] @ git+https://github.com/OmarSalah26/RAWI&quot;
+rawi pull wav2vec2-xlsr-ar</code></pre>
+</article>
 <article class="card" data-task="stt" data-engine="faster_whisper" id="whisper-dialectal">
   <header>
     <h2><a href="#whisper-dialectal">whisper-dialectal</a></h2>
@@ -658,6 +863,44 @@ rawi pull qwen3-asr</code></pre>
     <dt>Speed</dt><dd>not measured yet</dd>
   </dl>
   <pre><code>rawi pull whisper-dialectal</code></pre>
+</article>
+<article class="card" data-task="stt" data-engine="faster_whisper" id="whisper-large-v1">
+  <header>
+    <h2><a href="#whisper-large-v1">whisper-large-v1</a></h2>
+    <div class="badges"><span class="badge stt">Speech to text</span></div>
+  </header>
+  <p class="desc">Whisper large, the original v1 (faster-whisper).</p>
+  <p class="desc" lang="ar" dir="rtl">نموذج Whisper large الأصلي (الإصدار الأول)</p>
+  
+  <dl>
+    <dt>Task · <bdi lang="ar">المهمة</bdi></dt><dd>Speech to text · <bdi lang="ar">تحويل الكلام إلى نص</bdi></dd>
+    <dt>Engine</dt><dd>faster-whisper <code>faster_whisper</code></dd>
+    <dt>Languages</dt><dd>ar, en, multilingual</dd>
+    <dt>Size · <bdi lang="ar">الحجم</bdi></dt><dd>3.1 GB</dd>
+    <dt>License · <bdi lang="ar">الترخيص</bdi></dt><dd>MIT</dd>
+    <dt>Source</dt><dd><a href="https://huggingface.co/Systran/faster-whisper-large-v1">Systran/faster-whisper-large-v1</a> @ <code>b07c8d4</code></dd>
+    <dt>Speed</dt><dd>not measured yet</dd>
+  </dl>
+  <pre><code>rawi pull whisper-large-v1</code></pre>
+</article>
+<article class="card" data-task="stt" data-engine="faster_whisper" id="whisper-large-v2">
+  <header>
+    <h2><a href="#whisper-large-v2">whisper-large-v2</a></h2>
+    <div class="badges"><span class="badge stt">Speech to text</span></div>
+  </header>
+  <p class="desc">Whisper large-v2 (faster-whisper).</p>
+  <p class="desc" lang="ar" dir="rtl">نموذج Whisper large-v2 (الإصدار السابق لـ large-v3)</p>
+  
+  <dl>
+    <dt>Task · <bdi lang="ar">المهمة</bdi></dt><dd>Speech to text · <bdi lang="ar">تحويل الكلام إلى نص</bdi></dd>
+    <dt>Engine</dt><dd>faster-whisper <code>faster_whisper</code></dd>
+    <dt>Languages</dt><dd>ar, en, multilingual</dd>
+    <dt>Size · <bdi lang="ar">الحجم</bdi></dt><dd>3.1 GB</dd>
+    <dt>License · <bdi lang="ar">الترخيص</bdi></dt><dd>MIT</dd>
+    <dt>Source</dt><dd><a href="https://huggingface.co/Systran/faster-whisper-large-v2">Systran/faster-whisper-large-v2</a> @ <code>f0fe815</code></dd>
+    <dt>Speed</dt><dd>not measured yet</dd>
+  </dl>
+  <pre><code>rawi pull whisper-large-v2</code></pre>
 </article>
 <article class="card" data-task="stt" data-engine="faster_whisper" id="whisper-large-v3">
   <header>
@@ -736,7 +979,7 @@ rawi pull qwen3-asr</code></pre>
   <pre><code>rawi pull whisper-turbo</code></pre>
 </article>
 </div>
-<p class="hub-footer">35 models · generated from
+<p class="hub-footer">47 models · generated from
 <a href="https://github.com/OmarSalah26/RAWI/blob/main/src/rawi/registry/models.yaml">models.yaml</a> by Rawi 0.0.1 ·
 <a href="../../models.json">models.json</a> · <a href="../contributing/adding-a-model/">Add a model</a><br>
 Audio generated by text-to-speech models is synthetic; tell your listeners.</p>

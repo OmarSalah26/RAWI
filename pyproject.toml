@@ -95,6 +95,26 @@ omnivoice = [
 mlx = [
     "mlx-audio>=0.6.9; sys_platform == 'darwin' and platform_machine == 'arm64' and python_version >= '3.11'",
 ]
+# STT engines from the Open Universal Arabic ASR Leaderboard.
+# Audar ASR V1 Turbo/Flash (weights: AudarAI Open License v1.0); the repos ship their own
+# modeling code (trust_remote_code).
+audar = [
+    "torch>=2.4",
+    "transformers>=4.57",
+    "librosa>=0.10",
+]
+# CTC models through transformers: wav2vec2-xlsr-53-arabic, w2v-bert-2.0-arabic, MMS-1B-all.
+ctc = [
+    "torch>=2.6",
+    "transformers>=4.48",
+]
+# SpeechBrain CTC models: hubert-large-arabic-transcribe, asr-wav2vec2-commonvoice-14-ar.
+speechbrain = [
+    "speechbrain>=1.0",
+    "torch>=2.4",
+    "transformers>=4.40",
+    "sentencepiece>=0.2",
+]
 dev = [
     "pytest>=8.2",
     "pytest-asyncio>=0.23",
@@ -126,6 +146,8 @@ conflicts = [
     [{ extra = "chatterbox" }, { extra = "mlx" }],
     [{ extra = "f5" }, { extra = "mlx" }],
     [{ extra = "mlx" }, { extra = "voxcpm" }],
+    [{ extra = "chatterbox" }, { extra = "ctc" }],
+    [{ extra = "chatterbox" }, { extra = "speechbrain" }],
 ]
 
 [build-system]
@@ -171,7 +193,7 @@ ignore_errors = true
 follow_imports = "skip"
 
 [[tool.mypy.overrides]]
-module = ["onnxruntime", "onnxruntime.*", "faster_whisper", "faster_whisper.*", "soxr", "soundfile", "torch", "torch.*", "transformers", "transformers.*", "chatterbox.*", "voxcpm", "voxcpm.*", "f5_tts.*", "kokoro", "kokoro.*", "misaki.*", "safetensors.*", "TTS.*", "pyarrow", "pyarrow.*", "omnivoice", "omnivoice.*", "mlx", "mlx.*", "mlx_audio", "mlx_audio.*"]
+module = ["onnxruntime", "onnxruntime.*", "faster_whisper", "faster_whisper.*", "soxr", "soundfile", "torch", "torch.*", "transformers", "transformers.*", "chatterbox.*", "voxcpm", "voxcpm.*", "f5_tts.*", "kokoro", "kokoro.*", "misaki.*", "safetensors.*", "TTS.*", "pyarrow", "pyarrow.*", "omnivoice", "omnivoice.*", "mlx", "mlx.*", "mlx_audio", "mlx_audio.*", "qwen_asr", "qwen_asr.*", "speechbrain", "speechbrain.*", "omnilingual_asr", "omnilingual_asr.*", "nemo", "nemo.*"]
 ignore_missing_imports = true
 
 [[tool.mypy.overrides]]

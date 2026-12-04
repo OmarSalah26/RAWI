@@ -54,3 +54,12 @@ completed as each component lands (see CHANGELOG.md).
 - whisper-large-v3-arabic-dialectal-v2 (oddadmix), CT2 conversion by SohailElsek, Apache-2.0
 - faster-whisper (SYSTRAN/faster-whisper), MIT
 - faster-whisper-large-v3-turbo-ct2 (deepdml), MIT
+- Sygma ASR Arabic (abedbanna/Sygma-ASR-Arabic), Apache-2.0. Its N-best hypothesis selection
+  is vendored in src/rawi/vendor/sygma/ (see vendor/README.md); it re-ranks the output of
+  Cohere Transcribe Arabic.
+- Open Universal Arabic ASR Leaderboard models, loaded at runtime with their own licenses:
+  Audar ASR V1 Turbo/Flash (AudarAI Open License v1.0, with its own modeling code); Cohere
+  Transcribe 03-2026 (Apache-2.0); Qwen3-ASR-0.6B (Apache-2.0); Whisper large-v1/v2 (MIT);
+  hubert-large-arabic-transcribe (MIT) and asr-wav2vec2-commonvoice-14-ar (Apache-2.0) through
+  SpeechBrain (Apache-2.0); w2v-bert-2.0-arabic-4 (MIT); wav2vec2-large-xlsr-53-arabic
+  (Apache-2.0); MMS-1B-all (CC-BY-NC-4.0, non-commercial).

@@ -76,3 +76,16 @@ are downloaded by `rawi pull` (see `src/rawi/registry/models.yaml`).
 - Not vendored: the ONNX inference loop and text chunking (reimplemented in
   `rawi/engines/tts/supertonic.py`, using `rawi/text/arabic.py` for sentence splitting),
   timers and file helpers.
+
+## `sygma/` — Sygma N-best selection for Cohere Transcribe Arabic
+
+- Source: Hugging Face model repo [`abedbanna/Sygma-ASR-Arabic`](https://huggingface.co/abedbanna/Sygma-ASR-Arabic),
+  commit `d9c4166bd3de6ed8e3ce0e166dcecbf6010771dd`, file `sygma_asr.py`.
+- License: Apache-2.0 (`sygma/LICENSE`).
+- Kept: `is_degenerate`, `normalize_arabic_text` (the leaderboard's normalization) and
+  `select_hypothesis` in its "benchmark" mode, plus the constants (8 beams, beta 1.0, 35 s).
+  Type hints added; `zip(..., strict=True)`.
+- Not vendored: model loading (Rawi's `cohere_asr` engine loads the model with transformers
+  and runs the beam search itself), the "deployment" mode and the repair fallback, and the
+  vendored copy of Cohere's modeling code in `cohere_asr/`.
+

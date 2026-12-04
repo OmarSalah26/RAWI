@@ -2,6 +2,10 @@
 
 Device: ``auto`` tries CUDA, then Apple MPS (with ``PYTORCH_ENABLE_MPS_FALLBACK=1``), then CPU.
 If loading or a one-second smoke inference fails on a GPU device, it falls back to CPU.
+
+``options.decoding: sygma`` (the ``sygma-ar`` entry) switches clips up to 35 s to Sygma's
+decoding: 8-best beam search re-ranked with a word-count bonus and a filter for degenerate
+hypotheses (``rawi.vendor.sygma``). Longer clips use the model's own chunked decoding.
 """
 
 from __future__ import annotations
@@ -121,6 +125,36 @@ class CohereAsrEngine(STTEngine):
             text = text[0] if text else ""
         return str(text).strip()
 
+    def _generate_nbest(self, audio: npt.NDArray[np.float32], language: str) -> str:
+        """Sygma decoding: 8-best beam search, re-ranked (see ``rawi.vendor.sygma``)."""
+        import torch
+
+        from rawi.vendor import sygma
+
+        inputs = self._processor(
+            audio, sampling_rate=SAMPLE_RATE, return_tensors="pt", language=language
+        )
+        inputs.pop("audio_chunk_index", None)
+        inputs = inputs.to(self._model.device, dtype=self._model.dtype)
+        max_new = int(len(audio) / SAMPLE_RATE * 12) + 20
+        with torch.inference_mode():
+            out = self._model.generate(
+                **inputs,
+                max_new_tokens=max_new,
+                do_sample=False,
+                num_beams=sygma.BEAMS,
+                num_return_sequences=sygma.BEAMS,
+                length_penalty=0.0,
+                output_scores=True,
+                return_dict_in_generate=True,
+            )
+        texts = self._processor.batch_decode(out.sequences, skip_special_tokens=True)
+        scores = getattr(out, "sequences_scores", None)
+        values = scores.float().tolist() if scores is not None else [0.0] * len(texts)
+        hyps = [(str(t).strip(), float(v)) for t, v in zip(texts, values, strict=True)]
+        beta = float(self.spec.options.get("beta", sygma.BETA))
+        return str(sygma.select_hypothesis(hyps, beta=beta))
+
     def transcribe(
         self,
         audio: npt.NDArray[np.float32],
@@ -143,6 +177,9 @@ class CohereAsrEngine(STTEngine):
         audio = trim_silence(audio, SAMPLE_RATE)
         if is_silent(audio):  # the model hallucinates on silence
             return TranscriptResult("", lang, duration, None)
+        decoding = opts.get("decoding") or self.spec.options.get("decoding")
+        if decoding == "sygma" and len(audio) / SAMPLE_RATE <= 35.0:
+            return TranscriptResult(self._generate_nbest(audio, lang), lang, duration, None)
         max_tokens = int(opts.get("max_new_tokens", MAX_NEW_TOKENS))
         text = self._generate(audio, lang, max_tokens)
         return TranscriptResult(text, lang, duration, None)
