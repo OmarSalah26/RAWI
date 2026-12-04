@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Literal
+
 from pydantic import BaseModel, ConfigDict, Field
 
 
@@ -13,7 +15,10 @@ class SpeechRequest(BaseModel):
     voice: str | None = None
     response_format: str = "wav"
     speed: float = 1.0
+    # Streaming is opt-in: "stream": true sends raw audio chunks as they are generated,
+    # "stream_format": "sse" sends OpenAI's speech.audio.delta / speech.audio.done events.
     stream: bool = False
+    stream_format: Literal["audio", "sse"] | None = None
     keep_alive: str | float | None = None
     # Rawi extras
     pitch_shift: float = 0.0
