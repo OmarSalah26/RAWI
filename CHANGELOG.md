@@ -10,6 +10,9 @@ All notable changes to this project are documented here. The format follows
   header, tabs, search and light/dark toggle as every other page. `hub/build.py --docs-page`
   generates `website/docs/hub.md` from `models.yaml`, and `--redirect` turns the old address
   (`/RAWI/`) into a redirect to it. `models.json` stays at `/RAWI/models.json`.
+- The hub page now uses the same layout as the other docs pages: side navigation, table of
+  contents, native Material buttons for the filters, and one docs-style table per task (model,
+  engine, dialects, size, license, `rawi pull` command) instead of custom cards.
 - Hub filters now work (cards were never hidden because `display: flex` beat `[hidden]`), and a
   second row filters by engine. Each card shows its engine.
 - Docs cover the 12 non-commercial Arena models (`habibi`, `habibi-sau`, `habibi-uae`,
