@@ -28,13 +28,31 @@ These run with ONNX Runtime, need no PyTorch and no Hugging Face token, and are 
 | `lahgtna`, `lahgtna-v0` | Many dialects in one model | 1 | 24 kHz | `chatterbox` |
 | `voxcpm2` | Highest fidelity, voice from a description | 4 presets or any description | 48 kHz | `voxcpm` |
 
+### Non-commercial and Apple Silicon models
+
+These are for trying out and personal use only: their weights don't allow commercial use
+(`moss-tts-nano` is the exception, Apache-2.0).
+
+| Model | Best for | Voices | Sample rate | Extra |
+| --- | --- | --- | --- | --- |
+| `habibi` | MSA and six dialects in one model; the voice picks the dialect | 7 (`msa`, `najdi`, `uae`, `egy`, `irq`, `mar`, `alg`) | 24 kHz | `f5` |
+| `habibi-sau`, `habibi-uae` | Saudi (Najdi, Hijazi, Gulf voices) and Emirati | 3 and 1 | 24 kHz | `f5` |
+| `arabic-f5` | MSA trained on diacritized text | 1 | 24 kHz | `f5` |
+| `xtts-v2` | Multilingual with built-in speakers | 4 named, or any XTTS speaker | 24 kHz | `xtts` |
+| `fasih` | Professional male MSA voice | 1 | 24 kHz | `xtts` |
+| `speecht5-ar` | Small Classical Arabic model | 1 | 16 kHz | `speecht5` |
+| `omnivoice` | 600+ languages, voice from tags | 4 presets | 24 kHz | `omnivoice` |
+| `voxtral-tts`, `higgs-tts-3`, `fish-s2-pro`, `moss-tts-nano` | Large recent models on a Mac with Apple Silicon | 1 each | 24 to 48 kHz | `mlx` |
+
 Install the extras from [Optional extras](../getting-started/installation.md#optional-extras).
-F5 and Kokoro models accept speed 0.5 to 2.0; Chatterbox and VoxCPM ignore speed (with a warning).
+F5, Kokoro, XTTS and OmniVoice models accept speed 0.5 to 2.0; Chatterbox, VoxCPM, SpeechT5 and
+the MLX models ignore speed (with a warning).
 None of them use the pitch settings.
 
 **Which one for a dialect?** Egyptian: `habibi-egy` or `lahgtna`. Iraqi: `habibi-irq` or
 `lahgtna`. Moroccan / Algerian: `habibi-mar`, `habibi-alg` or `lahgtna`. Saudi: `tiny-voca-saudi`
-(fast) or `lahgtna`. Levantine and Sudanese: `lahgtna`.
+(fast) or `lahgtna`, or `habibi-sau` for personal use. Emirati: `habibi-uae` or `habibi`
+(voice `uae`), both non-commercial. Levantine and Sudanese: `lahgtna`.
 
 ## Voices
 

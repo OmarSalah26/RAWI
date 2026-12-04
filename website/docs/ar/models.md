@@ -31,6 +31,25 @@
 | `lahgtna-v0` | الإصدار الأول من لهجتنا | 3.2 GB | `rawi[chatterbox]` |
 | `voxcpm2` | VoxCPM 2: جودة 48 كيلوهرتز، صوت من وصف نصي | 5.0 GB | `rawi[voxcpm]` |
 
+### نماذج غير تجارية ونماذج Apple Silicon
+
+رخص هذه النماذج لا تسمح بالاستخدام التجاري (باستثناء `moss-tts-nano`)، فهي للتجربة والاستخدام الشخصي.
+
+| النموذج | الوصف | الحجم | يتطلب |
+| --- | --- | --- | --- |
+| `habibi` | حبيبي الموحد: الفصحى وست لهجات، والصوت يحدد اللهجة | 1.4 GB | `rawi[f5]` |
+| `habibi-sau` | حبيبي: السعودية (نجدي، حجازي، خليجي) | 1.4 GB | `rawi[f5]` |
+| `habibi-uae` | حبيبي: اللهجة الإماراتية | 1.4 GB | `rawi[f5]` |
+| `arabic-f5` | Arabic F5-TTS v2: فصحى مدرّبة على نص مشكول | 5.5 GB | `rawi[f5]` |
+| `xtts-v2` | Coqui XTTS v2: متعدد اللغات بمتحدثين جاهزين | 1.9 GB | `rawi[xtts]` |
+| `fasih` | فصيح: صوت ذكوري احترافي بالفصحى | 2.0 GB | `rawi[xtts]` |
+| `speecht5-ar` | SpeechT5: نموذج صغير للعربية الكلاسيكية، 16 كيلوهرتز | 610 MB | `rawi[speecht5]` |
+| `omnivoice` | OmniVoice: أكثر من 600 لغة، صوت من وسوم قصيرة | 3.3 GB | `rawi[omnivoice]` |
+| `voxtral-tts` | Voxtral TTS من Mistral بصوت عربي ذكوري (Apple Silicon فقط) | 8.0 GB | `rawi[mlx]` |
+| `higgs-tts-3` | Higgs Audio TTS 3 من Boson AI (Apple Silicon فقط) | 9.3 GB | `rawi[mlx]` |
+| `fish-s2-pro` | Fish Audio S2 Pro (Apple Silicon فقط) | 11.0 GB | `rawi[mlx]` |
+| `moss-tts-nano` | MOSS-TTS-Nano: صغير وسريع، Apache-2.0 (Apple Silicon فقط) | 290 MB | `rawi[mlx]` |
+
 الإضافة `chatterbox` لا تُثبَّت مع الإضافات الأخرى في البيئة نفسها؛ التفاصيل في [صفحة التثبيت](../getting-started/installation.md#chatterbox-in-its-own-environment).
 
 ## تحويل الكلام إلى نص

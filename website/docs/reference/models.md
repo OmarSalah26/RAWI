@@ -28,6 +28,18 @@ exact Hugging Face commit, so `rawi pull` always downloads the same weights.
 | [`lahgtna`](#lahgtna) | TTS | 3.2 GB | MIT | no | `chatterbox` | Egyptian, Gulf, Iraqi, Levantine, Maghrebi, Sudanese |
 | [`lahgtna-v0`](#lahgtna) | TTS | 3.2 GB | MIT | no | `chatterbox` | Egyptian, Gulf, Iraqi, Maghrebi |
 | [`voxcpm2`](#voxcpm2) | TTS | 5.0 GB | Apache-2.0 | no | `voxcpm` | MSA |
+| [`habibi`](#habibi-unified-saudi-and-emirati) | TTS | 1.4 GB | CC-BY-NC-SA-4.0 † | no | `f5` | MSA + 6 dialects |
+| [`habibi-sau`](#habibi-unified-saudi-and-emirati) | TTS | 1.4 GB | CC-BY-NC-SA-4.0 † | no | `f5` | Saudi (Najdi, Hijazi, Gulf) |
+| [`habibi-uae`](#habibi-unified-saudi-and-emirati) | TTS | 1.4 GB | CC-BY-NC-SA-4.0 † | no | `f5` | Emirati |
+| [`arabic-f5`](#arabic-f5) | TTS | 5.5 GB | Fair-NC-Research † | no | `f5` | MSA |
+| [`xtts-v2`](#xtts-v2-and-fasih) | TTS | 1.9 GB | CPML † | no | `xtts` | MSA + 16 languages |
+| [`fasih`](#xtts-v2-and-fasih) | TTS | 2.0 GB | CPML † | no | `xtts` | MSA |
+| [`speecht5-ar`](#speecht5-ar) | TTS | 610 MB | CC-BY-NC-4.0 † | no | `speecht5` | Classical / MSA |
+| [`omnivoice`](#omnivoice) | TTS | 3.3 GB | CC-BY-NC-4.0 † | no | `omnivoice` | MSA + 600 languages |
+| [`voxtral-tts`](#apple-silicon-models-mlx) | TTS | 8.0 GB | CC-BY-NC-4.0 † | no | `mlx` ‡ | MSA |
+| [`higgs-tts-3`](#apple-silicon-models-mlx) | TTS | 9.3 GB | Boson-NC † | no | `mlx` ‡ | MSA |
+| [`fish-s2-pro`](#apple-silicon-models-mlx) | TTS | 11.0 GB | Fish-Research † | no | `mlx` ‡ | MSA |
+| [`moss-tts-nano`](#apple-silicon-models-mlx) | TTS | 290 MB | Apache-2.0 | no | `mlx` ‡ | MSA |
 | [`whisper-turbo`](#whisper-turbo) ★ | STT | 1.6 GB | MIT | no | | multilingual |
 | [`whisper-small`](#whisper-small) | STT | 490 MB | MIT | no | | multilingual |
 | [`whisper-medium`](#whisper-medium) | STT | 1.5 GB | MIT | no | | multilingual |
@@ -36,6 +48,9 @@ exact Hugging Face commit, so `rawi pull` always downloads the same weights.
 | [`qwen3-asr`](#qwen3-asr) | STT | 4.1 GB | Apache-2.0 | no | `qwen` | multilingual |
 | [`sirocco-asr`](#sirocco-asr) | STT | 4.3 GB | **CC-BY-NC-4.0** | no | `sirocco` | MSA, Gulf, Egyptian, Levantine, Maghrebi, Yemeni, Iraqi |
 | [`cohere-ar`](#cohere-ar) | STT | 4.1 GB | Apache-2.0 | **yes** | `cohere` | MSA, Gulf, Egyptian, Levantine, Maghrebi |
+
+† non-commercial or research-only weights: fine for trying and personal use, not for a
+commercial product. ‡ Mac with Apple Silicon only.
 
 ★ default for its task (`RAWI_DEFAULT_TTS`, `RAWI_DEFAULT_STT`). Sizes are download sizes; the
 TTS sizes for tiny-voca models include the 86 MB CATT diacritizer, which is downloaded with each
@@ -155,14 +170,16 @@ and run on PyTorch, so each engine lives behind its own extra. They share the sa
   device). They are much slower than the ONNX models on a CPU; a GPU or Apple Silicon helps.
 - **Text**: normalized, numbers read out in Arabic words, split into sentences and generated one
   sentence at a time (that is what streaming sends).
-- **Speed**: honored by the F5 (SILMA, Habibi) and Kokoro (Nabra) engines, from 0.5 to 2.0.
-  Chatterbox and VoxCPM ignore it and add a warning.
+- **Speed**: honored by the F5 (SILMA, Habibi, Arabic F5), Kokoro (Nabra), XTTS and OmniVoice
+  engines, from 0.5 to 2.0. Chatterbox, VoxCPM, SpeechT5 and the MLX models ignore it and add a
+  warning.
 - **Repeatable output**: the engines accept a `seed` option, which is not exposed through the
   CLI or API yet.
 
 !!! warning "The `chatterbox` extra can't share an install with the others"
     Chatterbox pins its own versions of PyTorch and Transformers, so `rawi[chatterbox]` can't be
-    installed together with `cohere`, `qwen`, `voxcpm`, `f5` or `kokoro`. Install it in a
+    installed together with `cohere`, `qwen`, `voxcpm`, `f5`, `kokoro`, `xtts`, `speecht5`,
+    `omnivoice` or `mlx`. Install it in a
     separate tool environment if you need both (see
     [Installation](../getting-started/installation.md#optional-extras)).
 
@@ -265,6 +282,128 @@ own description (English works best) as the voice:
 
 ```bash
 rawi run voxcpm2 "كان يا ما كان في قديم الزمان" --voice "(An old man, slow and deep voice)" -o story.wav
+```
+
+---
+
+## Text to speech with non-commercial licenses
+
+More models from the Arabic TTS Arena, added so you can compare them locally. Their weights are
+**non-commercial or research-only** (each model's `license` is shown by `rawi show <model>` and in
+the table above), so use them for trying things out and personal projects, not in a product you
+sell. They follow the same PyTorch behavior as the section above.
+
+### habibi (Unified), Saudi and Emirati
+
+<span dir="rtl">Habibi: نموذج موحد للفصحى وست لهجات، ونموذجان متخصصان في السعودية والإماراتية</span>
+
+More Habibi-TTS checkpoints from the same repository as the [Apache-2.0 Habibi models](#habibi),
+under CC-BY-NC-SA-4.0. Each voice comes with its own reference clip, recorded in its dialect, so
+**the voice picks the dialect**.
+
+| Model | Voices |
+| --- | --- |
+| `habibi` (Unified, one model for all) | `msa` (default), `najdi`, `uae`, `egy`, `irq`, `mar`, `alg` |
+| `habibi-sau` | `najdi` (default), `hijazi`, `gulf` |
+| `habibi-uae` | `uae` |
+
+| | |
+| --- | --- |
+| Source | [SWivid/Habibi-TTS](https://huggingface.co/SWivid/Habibi-TTS) @ `3ad11a1` |
+| Engine | `f5_tts` (`rawi[f5]`) |
+| Sample rate | 24 kHz |
+
+```bash
+rawi run habibi "شلونك اليوم؟" --voice irq -o irq.wav -y
+rawi run habibi-sau "وش أخبارك؟" --voice hijazi -o hijazi.wav -y
+```
+
+### arabic-f5
+
+<span dir="rtl">Arabic F5-TTS v2: نموذج F5 للفصحى مدرّب على نص مشكول</span>
+
+Arabic F5-TTS v2, an MSA F5-TTS model trained on diacritized text. Rawi adds the tashkeel with
+the CATT diacritizer first. One male voice.
+
+| | |
+| --- | --- |
+| Source | [IbrahimSalah/Arabic-F5-TTS-v2](https://huggingface.co/IbrahimSalah/Arabic-F5-TTS-v2) @ `9fffcc6` |
+| Engine | `f5_tts`, arch `f5_base_arabic` (`rawi[f5]`) |
+| License | Fair Noncommercial Research |
+| Sample rate | 24 kHz |
+
+### xtts-v2 and fasih
+
+<span dir="rtl">XTTS v2 وفصيح: نماذج Coqui XTTS، وفصيح صوت ذكوري احترافي بالفصحى</span>
+
+| Model | What it is | Voices |
+| --- | --- | --- |
+| `xtts-v2` | Coqui XTTS v2, multilingual with built-in speakers | `female` (Ana Florence, default), `male` (Damien Black), `claribel`, `badr`; any built-in XTTS speaker name also works |
+| `fasih` | Fasih-TTS-V1, a professional male MSA voice fine-tuned from XTTS v2 (CATT adds tashkeel) | 1 |
+
+| | |
+| --- | --- |
+| Source | [coqui/XTTS-v2](https://huggingface.co/coqui/XTTS-v2) @ `6c2b0d7`, [NightPrince/Fasih-TTS-V1](https://huggingface.co/NightPrince/Fasih-TTS-V1) @ `348f715` |
+| Engine | `xtts` (`rawi[xtts]`) |
+| License | Coqui Public Model License (CPML), non-commercial |
+| Sample rate | 24 kHz; speed 0.5 to 2.0 |
+
+```bash
+rawi run fasih "السلام عليكم ورحمة الله" -o fasih.wav -y
+```
+
+### speecht5-ar
+
+<span dir="rtl">SpeechT5: نموذج صغير للعربية الفصحى الكلاسيكية بصوت ذكوري</span>
+
+Microsoft SpeechT5 fine-tuned by MBZUAI on ClArTTS (Classical Arabic). Small and quick, one male
+voice, 16 kHz. It reads undiacritized text (Rawi strips any tashkeel).
+
+| | |
+| --- | --- |
+| Source | [MBZUAI/speecht5_tts_clartts_ar](https://huggingface.co/MBZUAI/speecht5_tts_clartts_ar) @ `7343bf8` |
+| Engine | `speecht5` (`rawi[speecht5]`) |
+| License | CC-BY-NC-4.0 |
+| Sample rate | 16 kHz; ignores speed |
+
+### omnivoice
+
+<span dir="rtl">OmniVoice: نموذج يدعم أكثر من 600 لغة ويصمم الصوت من وصف قصير</span>
+
+k2-fsa OmniVoice speaks 600+ languages and designs the voice from short tags. The voices
+`male` (default), `female`, `deep` and `young` are tag presets.
+
+| | |
+| --- | --- |
+| Source | [k2-fsa/OmniVoice](https://huggingface.co/k2-fsa/OmniVoice) @ `3fc979d` |
+| Engine | `omnivoice` (`rawi[omnivoice]`) |
+| License | weights CC-BY-NC-4.0, code Apache-2.0 |
+| Sample rate | 24 kHz; speed 0.5 to 2.0 |
+
+### Apple Silicon models (MLX)
+
+<span dir="rtl">نماذج تعمل على أجهزة ماك بمعالجات Apple Silicon فقط</span>
+
+These run through [mlx-audio](https://github.com/Blaizzy/mlx-audio) on a **Mac with Apple
+Silicon only**: `rawi[mlx]` installs nothing on other machines. Except for `voxtral-tts`, which
+has its own Arabic male voice, each speaks in the voice of an MSA reference clip.
+
+| Model | What it is | License | Size | Sample rate |
+| --- | --- | --- | --- | --- |
+| `voxtral-tts` | Mistral Voxtral TTS 4B, voice `ar_male` | CC-BY-NC-4.0 | 8.0 GB | 24 kHz |
+| `higgs-tts-3` | Boson AI Higgs Audio TTS 3 (4B) | Boson research, non-commercial | 9.3 GB | 24 kHz |
+| `fish-s2-pro` | Fish Audio S2 Pro | Fish Audio research | 11.0 GB | 44.1 kHz |
+| `moss-tts-nano` | MOSS-TTS-Nano 100M, small and quick | Apache-2.0 | 290 MB | 48 kHz |
+
+Sources: [mlx-community/Voxtral-4B-TTS-2603-mlx-bf16](https://huggingface.co/mlx-community/Voxtral-4B-TTS-2603-mlx-bf16) @ `dd85c02`,
+[bosonai/higgs-tts-3-4b](https://huggingface.co/bosonai/higgs-tts-3-4b) @ `239f63f`,
+[mlx-community/fish-audio-s2-pro-bf16](https://huggingface.co/mlx-community/fish-audio-s2-pro-bf16) @ `eccd57b`,
+[mlx-community/MOSS-TTS-Nano-100M](https://huggingface.co/mlx-community/MOSS-TTS-Nano-100M) @ `229a9c5`.
+The MLX models ignore speed (with a warning).
+
+```bash
+uv tool install --force "rawi[mlx] @ git+https://github.com/OmarSalah26/RAWI"
+rawi run moss-tts-nano "مرحبا بكم في راوي" -o moss.wav -y
 ```
 
 ---

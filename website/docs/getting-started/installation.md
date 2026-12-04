@@ -98,16 +98,24 @@ need an extra set of dependencies that includes PyTorch (roughly 1 to 3 GB each)
 | `qwen` | `qwen3-asr` | `uv tool install --force "rawi[qwen] @ git+https://github.com/OmarSalah26/RAWI"` |
 | `sirocco` | `sirocco-asr` (non-commercial) | `uv tool install --force "rawi[sirocco] @ git+https://github.com/OmarSalah26/RAWI"` |
 | `cohere` | `cohere-ar` (gated, also needs `HF_TOKEN`) | `uv tool install --force "rawi[cohere] @ git+https://github.com/OmarSalah26/RAWI"` |
-| `f5` | `silma-tts`, `habibi-msa`, `habibi-egy`, `habibi-irq`, `habibi-mar`, `habibi-alg` | `uv tool install --force "rawi[f5] @ git+https://github.com/OmarSalah26/RAWI"` |
+| `f5` | `silma-tts`, `habibi-msa`, `habibi-egy`, `habibi-irq`, `habibi-mar`, `habibi-alg`, and the non-commercial `habibi`, `habibi-sau`, `habibi-uae`, `arabic-f5` | `uv tool install --force "rawi[f5] @ git+https://github.com/OmarSalah26/RAWI"` |
 | `kokoro` | `nabra` (bundles espeak-ng, GPL-3.0) | `uv tool install --force "rawi[kokoro] @ git+https://github.com/OmarSalah26/RAWI"` |
 | `voxcpm` | `voxcpm2` | `uv tool install --force "rawi[voxcpm] @ git+https://github.com/OmarSalah26/RAWI"` |
 | `chatterbox` | `chatterbox-ar`, `lahgtna`, `lahgtna-v0` | see below: install it on its own |
+| `xtts` | `xtts-v2`, `fasih` (non-commercial) | `uv tool install --force "rawi[xtts] @ git+https://github.com/OmarSalah26/RAWI"` |
+| `speecht5` | `speecht5-ar` (non-commercial) | `uv tool install --force "rawi[speecht5] @ git+https://github.com/OmarSalah26/RAWI"` |
+| `omnivoice` | `omnivoice` (non-commercial) | `uv tool install --force "rawi[omnivoice] @ git+https://github.com/OmarSalah26/RAWI"` |
+| `mlx` | `voxtral-tts`, `higgs-tts-3`, `fish-s2-pro`, `moss-tts-nano` (Mac with Apple Silicon only) | `uv tool install --force "rawi[mlx] @ git+https://github.com/OmarSalah26/RAWI"` |
 | `all` | `cohere` + `qwen` | `uv tool install --force "rawi[all] @ git+https://github.com/OmarSalah26/RAWI"` |
 
 Combine extras with commas, for example `"rawi[qwen,f5,kokoro] @ git+https://github.com/OmarSalah26/RAWI"`. With pip or pipx the
 same names work: `pipx install "rawi[f5] @ git+https://github.com/OmarSalah26/RAWI"`.
 
 If you try a model whose extra is missing, Rawi stops and prints the exact install command.
+
+!!! note "Extras that can't be combined"
+    `chatterbox` can't share an install with any other extra (see below), and `mlx` can't be
+    combined with `f5` or `voxcpm`. Everything else mixes freely.
 
 ### Chatterbox in its own environment
 
