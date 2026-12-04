@@ -3,7 +3,8 @@
 Sirocco is a fine-tune of Cohere Transcribe Arabic with an extra CTC head. Its decoder (beam
 search rescored with the CTC head) is the repository's own ``modeling_hybrid.py``, so the model
 loads with ``trust_remote_code=True``. Rawi pins the repository to one commit and loads it from
-the local model folder, so only that reviewed copy of the code runs.
+the local model folder, so only that reviewed copy of the code runs. transformers checks that
+every package the file imports (julius, librosa) is installed, so the extra includes them.
 
 Audio is resampled to 16 kHz here and passed as an array; recordings longer than 35 s are split
 at quiet points by the model's own processor. Arabic only (dialects are detected implicitly).
