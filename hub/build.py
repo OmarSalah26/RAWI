@@ -101,34 +101,63 @@ PAGE = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rawi models · نماذج راوي</title>
 <meta name="description" content="Arabic speech models you can run locally with Rawi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
 <style>
 :root {{
-  --bg: #fbfaf7; --fg: #1d1b16; --muted: #6b665c; --card: #ffffff; --line: #e6e1d6;
-  --accent: #0f6e56; --tts: #0f6e56; --stt: #3b5bab; --warn: #9a5b00;
+  /* Arabic identity palette: ink, graphite, stone, soft paper, warm paper, copper. */
+  --bg: #1c1c1e; --fg: #f6f4f2; --muted: #a29f9a; --card: #242426; --line: #3a3a3c;
+  --accent: #c09068; --copper: #a8784f; --tts: #c09068; --stt: #b9b3aa; --warn: #e0a96d;
 }}
-@media (prefers-color-scheme: dark) {{
-  :root {{ --bg: #15140f; --fg: #ece8de; --muted: #a29d91; --card: #1f1d17; --line: #34312a;
-          --accent: #5cc8a8; --tts: #5cc8a8; --stt: #8ea8ff; --warn: #e3a948; }}
+@media (prefers-color-scheme: light) {{
+  :root {{ --bg: #f6f4f2; --fg: #1c1c1e; --muted: #87847f; --card: #ffffff; --line: #d8d6d4;
+          --accent: #8c6240; --tts: #8c6240; --stt: #3a3a3c; --warn: #9a5b00; }}
 }}
 * {{ box-sizing: border-box; }}
 body {{ margin: 0; background: var(--bg); color: var(--fg);
-       font: 16px/1.55 system-ui, -apple-system, "Segoe UI", "Noto Sans Arabic", sans-serif; }}
-[lang="ar"] {{ font-family: "Noto Naskh Arabic", "Geeza Pro", "Noto Sans Arabic", serif; }}
+       font: 16px/1.7 "IBM Plex Sans Arabic", "Readex Pro", system-ui, -apple-system, sans-serif; }}
+[lang="ar"] {{ font-family: "IBM Plex Sans Arabic", "Readex Pro", "Geeza Pro", sans-serif; }}
+::selection {{ background: var(--copper); color: #fff; }}
+/* Top bar and tabs, matching the documentation site. */
+.topbar {{ position: sticky; top: 0; z-index: 10; background: #1c1c1e; color: #f6f4f2;
+  border-bottom: 1px solid #3a3a3c; }}
+.topbar .inner {{ max-width: 1240px; margin: 0 auto; padding: 0 20px; }}
+.topbar .row {{ display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  height: 48px; }}
+.topbar .brand {{ display: flex; align-items: center; gap: 10px; color: #f6f4f2;
+  text-decoration: none; font-weight: 700; font-size: 1.05rem; }}
+.topbar .brand svg {{ width: 22px; height: 22px; fill: currentColor; }}
+.topbar .gh {{ color: #f6f4f2; text-decoration: none; font-size: .85rem; display: flex;
+  align-items: center; gap: 8px; opacity: .9; }}
+.topbar .gh svg {{ width: 20px; height: 20px; fill: currentColor; }}
+.topbar .gh:hover {{ opacity: 1; }}
+.topbar nav.tabs {{ display: flex; gap: 22px; overflow-x: auto; white-space: nowrap;
+  border-top: 1px solid #3a3a3c; height: 48px; align-items: center; scrollbar-width: none; }}
+.topbar nav.tabs a {{ color: #f6f4f2; opacity: .75; text-decoration: none; font-size: .9rem;
+  font-weight: 500; }}
+.topbar nav.tabs a:hover, .topbar nav.tabs a[aria-current="page"] {{ color: #c09068; opacity: 1; }}
+@media (max-width: 600px) {{ .topbar .gh span {{ display: none; }} }}
 main, header.site, footer {{ max-width: 1100px; margin: 0 auto; padding: 0 20px; }}
-header.site {{ padding-top: 48px; padding-bottom: 8px; }}
-header.site h1 {{ margin: 0; font-size: 2rem; }}
-header.site h1 bdi {{ color: var(--muted); font-weight: 400; }}
-header.site p {{ color: var(--muted); max-width: 70ch; }}
-nav.filters {{ display: flex; gap: 8px; margin: 16px 0 24px; flex-wrap: wrap; }}
+header.site {{ padding-top: 64px; padding-bottom: 8px; text-align: center; }}
+header.site h1 {{ margin: 0; font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 700; line-height: 1.3; }}
+header.site h1 bdi {{ color: var(--copper); font-weight: 700; }}
+header.site p {{ color: var(--muted); max-width: 70ch; margin-left: auto; margin-right: auto; }}
+header.site p.links a {{ display: inline-block; margin: 4px; padding: 8px 18px; border-radius: 8px;
+  border: 1px solid var(--line); color: var(--fg); text-decoration: none; font-weight: 600; }}
+header.site p.links a:first-child {{ background: var(--copper); border-color: var(--copper); color: #fff; }}
+header.site p.links a:hover {{ border-color: var(--copper); }}
+nav.filters {{ display: flex; gap: 8px; margin: 24px 0 28px; flex-wrap: wrap; justify-content: center; }}
 nav.filters button {{ border: 1px solid var(--line); background: var(--card); color: var(--fg);
   padding: 6px 14px; border-radius: 999px; cursor: pointer; font: inherit; }}
-nav.filters button[aria-pressed="true"] {{ border-color: var(--accent); color: var(--accent); }}
+nav.filters button[aria-pressed="true"] {{ border-color: var(--copper); background: var(--copper); color: #fff; }}
 .grid {{ display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }}
-.card {{ background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px;
-        display: flex; flex-direction: column; gap: 6px; }}
+.card {{ background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 18px;
+        display: flex; flex-direction: column; gap: 6px; transition: border-color .15s, transform .15s; }}
+.card:hover {{ border-color: var(--copper); transform: translateY(-2px); }}
 .card header {{ display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
                flex-wrap: wrap; }}
-.card h2 {{ margin: 0; font-size: 1.15rem; font-family: ui-monospace, Menlo, monospace; }}
+.card h2 {{ margin: 0; font-size: 1.15rem; font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace; }}
 .card h2 a {{ color: inherit; text-decoration: none; }}
 .desc {{ margin: 0; }}
 .desc[lang="ar"] {{ color: var(--muted); }}
@@ -148,14 +177,34 @@ footer {{ color: var(--muted); font-size: .85rem; padding-top: 32px; padding-bot
 </style>
 </head>
 <body>
+<div class="topbar"><div class="inner">
+  <div class="row">
+    <a class="brand" href="docs/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h2v4H3zm4-3h2v10H7zm4-4h2v18h-2zm4 4h2v10h-2zm4 3h2v4h-2z"/></svg><span>Rawi (<bdi lang="ar">راوي</bdi>)</span></a>
+    <a class="gh" href="{repo}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>OmarSalah26/RAWI</span></a>
+  </div>
+  <nav class="tabs" aria-label="Site">
+    <a href="docs/">Home</a>
+    <a href="./" aria-current="page">Model hub</a>
+    <a href="docs/getting-started/installation/">Getting started</a>
+    <a href="docs/guides/text-to-speech/">Guides</a>
+    <a href="docs/reference/cli/">Reference</a>
+    <a href="docs/concepts/architecture/">Concepts</a>
+    <a href="docs/contributing/development/">Contributing</a>
+    <a href="docs/help/troubleshooting/">Help</a>
+    <a href="docs/about/synthetic-voice/">About</a>
+    <a href="docs/ar/" lang="ar">العربية</a>
+  </nav>
+</div></div>
 <header class="site">
   <h1>Rawi models · <bdi lang="ar">نماذج راوي</bdi></h1>
   <p>Arabic speech models you can run on your own machine with
   <a href="{repo}">Rawi</a>: <code>rawi pull</code> a model, then use it from the terminal or any
   OpenAI-compatible app. No audio leaves your computer.</p>
   <p lang="ar" dir="rtl">نماذج كلام عربية تعمل على جهازك مباشرة عبر راوي، دون أن يغادر أي صوت حاسوبك.</p>
-  <p><a href="docs/">Documentation</a> · <a href="docs/getting-started/quickstart/">Quick start</a> ·
-  <a href="docs/ar/" lang="ar">التوثيق بالعربية</a> · <a href="{repo}">GitHub</a></p>
+  <p class="links"><a href="docs/">Documentation</a>
+  <a href="docs/getting-started/quickstart/">Quick start</a>
+  <a href="docs/ar/" lang="ar">التوثيق بالعربية</a>
+  <a href="{repo}">GitHub</a></p>
   <nav class="filters" aria-label="Filter by task">
     <button type="button" data-filter="all" aria-pressed="true">All · الكل</button>
     <button type="button" data-filter="tts" aria-pressed="false">Text to speech · نص إلى كلام</button>

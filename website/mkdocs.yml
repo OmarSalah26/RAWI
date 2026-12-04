@@ -23,23 +23,20 @@ theme:
     repo: fontawesome/brands/github
     logo: material/waveform
   font:
-    text: Noto Sans
-    code: JetBrains Mono
+    text: IBM Plex Sans Arabic
+    code: IBM Plex Mono
+  # Arabic identity palette: ink, graphite, copper and warm paper. Dark (ink) is the default.
   palette:
-    - media: "(prefers-color-scheme: light)"
-      scheme: default
-      primary: teal
-      accent: amber
-      toggle:
-        icon: material/weather-night
-        name: Switch to dark mode
     - media: "(prefers-color-scheme: dark)"
-      scheme: slate
-      primary: teal
-      accent: amber
+      scheme: rawi-ink
       toggle:
         icon: material/weather-sunny
         name: Switch to light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: rawi-paper
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
   features:
     - navigation.tabs
     - navigation.sections
