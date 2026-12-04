@@ -10,6 +10,13 @@ All notable changes to this project are documented here. The format follows
   header, tabs, search and light/dark toggle as every other page. `hub/build.py --docs-page`
   generates `website/docs/hub.md` from `models.yaml`, and `--redirect` turns the old address
   (`/RAWI/`) into a redirect to it. `models.json` stays at `/RAWI/models.json`.
+- Hub filters now work (cards were never hidden because `display: flex` beat `[hidden]`), and a
+  second row filters by engine. Each card shows its engine.
+- Docs cover the 12 non-commercial Arena models (`habibi`, `habibi-sau`, `habibi-uae`,
+  `arabic-f5`, `xtts-v2`, `fasih`, `speecht5-ar`, `omnivoice`, `voxtral-tts`, `higgs-tts-3`,
+  `fish-s2-pro`, `moss-tts-nano`), the `xtts`, `speecht5`, `omnivoice` and `mlx_audio` engines
+  and their extras: model catalog, TTS guide, installation, architecture, adding a model, FAQ,
+  licenses, home page and the Arabic models page.
 
 ### Docs: new models and engines
 - Documentation site and README updated for the 12 TTS models added since the docs were

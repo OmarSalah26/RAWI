@@ -87,12 +87,13 @@ rawi serve                                               # API on http://127.0.0
 | `habibi-egy`, `-irq`, `-mar`, `-alg` | Text to speech | 1.4 GB | One Arabic dialect each (`rawi[f5]`) |
 | `lahgtna` | Text to speech | 3.2 GB | Many dialects in one model (`rawi[chatterbox]`) |
 | `voxcpm2` | Text to speech | 5.0 GB | 48 kHz, voice designed from a description (`rawi[voxcpm]`) |
+| `habibi`, `fasih`, `omnivoice` … | Text to speech | 0.3 to 11 GB | 12 more Arena models with non-commercial licenses, 4 of them Apple Silicon only |
 | `whisper-turbo` ★ | Speech to text | 1.6 GB | Fast and accurate, no sign-in needed (default STT) |
 | `whisper-dialectal` | Speech to text | 3.1 GB | Fine-tuned on 13 Arabic dialects |
 | `qwen3-asr` | Speech to text | 4.1 GB | More accurate than Whisper on Arabic (`rawi[qwen]`) |
 | `cohere-ar` | Speech to text | 4.1 GB | Best Arabic accuracy, gated (`rawi[cohere]`) |
 
-★ default for its task. Rawi knows 23 models: 16 for text to speech and 7 for speech to text. The full list, with licenses and when to use each model, is in the
+★ default for its task. Rawi knows 35 models: 28 for text to speech and 7 for speech to text. The full list, with licenses and when to use each model, is in the
 [model catalog](reference/models.md).
 
 ## How it fits together

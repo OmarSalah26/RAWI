@@ -10,8 +10,9 @@ and Rawi itself collects no telemetry.
 
 No. The base TTS models (tiny-voca, Supertonic) and every Whisper model run on the CPU, and they
 are fast on modern laptops and Apple Silicon. The PyTorch models (`qwen3-asr`, `cohere-ar`, and
-the F5, Chatterbox, VoxCPM and Kokoro voices) use a GPU (CUDA or Apple MPS) if one is available,
-and also work on the CPU, more slowly. `voxcpm2` really wants a GPU.
+the F5, Chatterbox, VoxCPM, Kokoro, XTTS, SpeechT5 and OmniVoice voices) use a GPU (CUDA or Apple MPS) if one is available,
+and also work on the CPU, more slowly. `voxcpm2` really wants a GPU. The `mlx` models (`voxtral-tts`,
+`higgs-tts-3`, `fish-s2-pro`, `moss-tts-nano`) run only on a Mac with Apple Silicon.
 
 ### Do I need an OpenAI or Hugging Face account?
 
@@ -30,6 +31,8 @@ the two pair well: Ollama for the LLM, Rawi for the voice, Open WebUI on top.
   `nabra`, `silma-tts`, `chatterbox-ar`, `voxcpm2`, `habibi-msa`), Arabic mixed with English
   (`tiny-voca-ar-en`), Saudi (`tiny-voca-saudi`), Egyptian (`habibi-egy`), Iraqi (`habibi-irq`),
   Moroccan (`habibi-mar`), Algerian (`habibi-alg`), and many dialects in one model (`lahgtna`).
+  For personal, non-commercial use there are also `habibi` (MSA and six dialects), `habibi-sau`
+  (Najdi, Hijazi, Gulf) and `habibi-uae` (Emirati).
 - **Speech to text**: all models handle MSA. For dialects, use `whisper-dialectal` (13 dialects),
   `cohere-ar` (Gulf, Egyptian, Levantine, Maghrebi) or `qwen3-asr`.
 
