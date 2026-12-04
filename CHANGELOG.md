@@ -5,6 +5,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Model hub navigation bar
+- The hub page now has the same top bar and tabs as the documentation site (Home, Model hub,
+  Getting started, Guides, Reference, Concepts, Contributing, Help, About, العربية, GitHub).
+
 ### Website design: Arabic identity
 - Docs site and model hub restyled with an Arabic-identity palette (ink `#1c1c1e`, graphite
   `#3a3a3c`, copper `#a8784f`, warm paper `#f6f4f2`) and IBM Plex Sans Arabic. Dark (ink) is the
