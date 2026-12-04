@@ -48,6 +48,26 @@ uv tool install --force "rawi[chatterbox] @ git+https://github.com/OmarSalah26/R
 They use the Apple GPU (MPS) or CUDA when available and fall back to the CPU. `voxcpm2` (2B) is
 slow on a CPU. `nabra` uses espeak-ng, which is GPL-3.0 and installed with the `kokoro` extra.
 
+**Non-commercial Arena models.** These weights may not be used commercially; `rawi show <model>`
+gives each license. The `f5` extra also runs `habibi`, `habibi-sau`, `habibi-uae` (CC-BY-NC-SA)
+and `arabic-f5` (fair non-commercial research license). The others need their own extra:
+
+```bash
+uv tool install --force "rawi[xtts] @ git+https://github.com/OmarSalah26/RAWI"       # fasih, xtts-v2 (CPML)
+uv tool install --force "rawi[speecht5] @ git+https://github.com/OmarSalah26/RAWI"   # speecht5-ar (CC-BY-NC)
+uv tool install --force "rawi[omnivoice] @ git+https://github.com/OmarSalah26/RAWI"  # omnivoice (CC-BY-NC)
+```
+
+**Apple Silicon only.** `voxtral-tts` (CC-BY-NC), `higgs-tts-3` (Boson research license),
+`fish-s2-pro` (Fish Audio research license) and `moss-tts-nano` (Apache-2.0) run through
+mlx-audio on a Mac with an M-series chip; they have no CPU path Rawi can use:
+
+```bash
+uv tool install --force "rawi[mlx] @ git+https://github.com/OmarSalah26/RAWI"
+```
+
+`moss-tts-nano` downloads its small audio tokenizer from the Hugging Face Hub on first use.
+
 ## Linux
 
 Same as macOS, with `sudo apt-get install ffmpeg` (Debian/Ubuntu) or your distribution's package.

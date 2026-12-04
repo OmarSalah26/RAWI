@@ -22,6 +22,10 @@ EXTRA_MODULES: dict[str, tuple[str, ...]] = {
     "voxcpm": ("torch", "voxcpm"),
     "f5": ("torch", "f5_tts", "vocos"),
     "kokoro": ("torch", "kokoro", "misaki", "phonemizer", "espeakng_loader"),
+    "xtts": ("torch", "TTS"),
+    "speecht5": ("torch", "transformers", "sentencepiece", "pyarrow"),
+    "omnivoice": ("torch", "omnivoice"),
+    "mlx": ("mlx", "mlx_audio"),
 }
 
 
