@@ -93,7 +93,7 @@ omnivoice = [
 ]
 # Apple Silicon only: Voxtral TTS, Higgs TTS 3, Fish S2 Pro through mlx-audio.
 mlx = [
-    "mlx-audio>=0.6.9; sys_platform == 'darwin' and platform_machine == 'arm64' and python_version >= '3.11'",
+    "mlx-audio[tts]>=0.6.9; sys_platform == 'darwin' and platform_machine == 'arm64' and python_version >= '3.11'",
 ]
 dev = [
     "pytest>=8.2",
