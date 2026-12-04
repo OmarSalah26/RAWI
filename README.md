@@ -74,6 +74,7 @@ Other commands: `rawi models available` (every model), `rawi list` (downloaded),
 | `tiny-voca-ar` ★ | TTS | 115 MB | Small, fast MSA voice on the CPU (24 kHz) |
 | `tiny-voca-ar-v2` | TTS | 110 MB | Eight MSA voices in four styles: assistant, news, story, promo |
 | `tiny-voca-saudi` | TTS | 110 MB | Saudi (Gulf) male voice, reads without MSA case endings |
+| `tiny-voca-ar-en` | TTS | 115 MB | MSA with English words mixed in (`اجتماع الـ team على Zoom`), male + female voices |
 | `supertonic-3` | TTS | 400 MB | Ten preset voices (`M1`-`M5`, `F1`-`F5`), 44.1 kHz; OpenRAIL-M |
 | `whisper-turbo` ★ | STT | 1.6 GB | Fast and accurate, ungated |
 | `whisper-small` | STT | 490 MB | For low-memory machines |
@@ -200,6 +201,7 @@ rawi serve
 | `tiny-voca-ar` ★ | نص إلى كلام | 115 MB | فصحى، صغير وسريع |
 | `tiny-voca-ar-v2` | نص إلى كلام | 110 MB | ثمانية أصوات فصحى: مساعد، أخبار، قصص، إعلانات |
 | `tiny-voca-saudi` | نص إلى كلام | 110 MB | صوت سعودي |
+| `tiny-voca-ar-en` | نص إلى كلام | 115 MB | فصحى مع كلمات إنجليزية، صوتا رجل وامرأة |
 | `supertonic-3` | نص إلى كلام | 400 MB | عشرة أصوات جاهزة بجودة 44.1 kHz |
 | `whisper-turbo` ★ | كلام إلى نص | 1.6 GB | سريع ودقيق، لا يحتاج إلى حساب |
 | `whisper-small` | كلام إلى نص | 490 MB | للأجهزة محدودة الذاكرة |
