@@ -244,3 +244,13 @@ body, input, .md-typeset { font-feature-settings: "kern", "liga"; }
   border-radius: 8px; padding: .6rem .75rem; font-size: .68rem;
 }
 .rawi-hub .hub-footer { color: var(--md-default-fg-color--light); font-size: .7rem; margin-top: 2rem; }
+.rawi-hub nav.filters { align-items: center; margin: .75rem 0; }
+.rawi-hub nav.filters[data-group="task"] { margin-top: 1.5rem; }
+.rawi-hub nav.filters[data-group="engine"] { margin-bottom: 1.75rem; }
+.rawi-hub nav.filters .label {
+  color: var(--md-default-fg-color--light); font-size: .68rem; min-width: 5.5rem;
+}
+.rawi-hub nav.filters button[hidden] { display: none; }
+.rawi-hub .hub-empty[hidden] { display: none; }
+.rawi-hub .hub-empty { color: var(--md-default-fg-color--light); }
+.md-typeset .rawi-hub dd code { font-size: .62rem; }

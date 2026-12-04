@@ -32,13 +32,32 @@ TASKS = {
     "tts": ("Text to speech", "تحويل النص إلى كلام"),
     "stt": ("Speech to text", "تحويل الكلام إلى نص"),
 }
+ENGINES = {
+    "tiny_voca_onnx": "Tiny-Voca (ONNX)",
+    "tiny_voca_cs_onnx": "Tiny-Voca code-switch (ONNX)",
+    "supertonic_onnx": "Supertonic (ONNX)",
+    "f5_tts": "F5-TTS",
+    "chatterbox": "Chatterbox",
+    "voxcpm": "VoxCPM",
+    "kokoro": "Kokoro",
+    "mlx_audio": "MLX Audio",
+    "omnivoice": "OmniVoice",
+    "speecht5": "SpeechT5",
+    "xtts": "XTTS",
+    "faster_whisper": "faster-whisper",
+    "cohere_asr": "Cohere ASR",
+    "qwen3_asr": "Qwen3-ASR",
+}
 DIALECTS = {
     "msa": ("MSA", "الفصحى"),
     "gulf": ("Gulf", "الخليجية"),
     "egyptian": ("Egyptian", "المصرية"),
     "levantine": ("Levantine", "الشامية"),
     "maghrebi": ("Maghrebi", "المغاربية"),
+    "iraqi": ("Iraqi", "العراقية"),
+    "sudanese": ("Sudanese", "السودانية"),
 }
+NON_COMMERCIAL = ("NC", "CPML", "Research")
 
 
 def _size(mb: int | None) -> str:
@@ -57,6 +76,23 @@ def _install(spec: ModelSpec) -> str:
     return "\n".join(lines)
 
 
+def _engine(engine: str) -> str:
+    return ENGINES.get(engine, engine)
+
+
+def _engine_buttons(specs: list[ModelSpec]) -> str:
+    counts: dict[str, int] = {}
+    for spec in specs:
+        counts[spec.engine] = counts.get(spec.engine, 0) + 1
+    tasks = {spec.engine: spec.task for spec in specs}
+    order = sorted(counts, key=lambda e: (tasks[e] != "tts", _engine(e).lower()))
+    return "\n".join(
+        f'  <button type="button" data-engine="{escape(e)}" data-task="{tasks[e]}" '
+        f'aria-pressed="false">{escape(_engine(e))} ({counts[e]})</button>'
+        for e in order
+    )
+
+
 def _languages(spec: ModelSpec) -> str:
     langs = ["multilingual" if lang == "*" else lang for lang in spec.languages]
     return ", ".join(langs) or "?"
@@ -73,6 +109,10 @@ def card(spec: ModelSpec, bench: dict[str, Any] | None) -> str:
     badges = [f'<span class="badge {spec.task}">{escape(task_en)}</span>']
     if spec.gated:
         badges.append('<span class="badge gated" title="Requires accepting terms">Gated</span>')
+    if spec.license and any(tag in spec.license for tag in NON_COMMERCIAL):
+        badges.append(
+            '<span class="badge gated" title="Weights are not for commercial use">Non-commercial</span>'
+        )
     if spec.requires_extra:
         badges.append(f'<span class="badge extra">rawi[{escape(spec.requires_extra)}]</span>')
     rtf = f"{bench['rtf']:.2f}× real time" if bench and "rtf" in bench else "not measured yet"
@@ -80,7 +120,7 @@ def card(spec: ModelSpec, bench: dict[str, Any] | None) -> str:
         rtf += f" ({escape(str(bench['machine']))})"
     revision = spec.revision if len(spec.revision) < 40 else spec.revision[:7]
     return f"""
-<article class="card" data-task="{spec.task}" id="{escape(spec.name)}">
+<article class="card" data-task="{spec.task}" data-engine="{escape(spec.engine)}" id="{escape(spec.name)}">
   <header>
     <h2><a href="#{escape(spec.name)}">{escape(spec.name)}</a></h2>
     <div class="badges">{"".join(badges)}</div>
@@ -90,6 +130,7 @@ def card(spec: ModelSpec, bench: dict[str, Any] | None) -> str:
   {f'<div class="chips">{dialect_chips}</div>' if dialect_chips else ""}
   <dl>
     <dt>Task · <bdi lang="ar">المهمة</bdi></dt><dd>{escape(task_en)} · <bdi lang="ar">{escape(task_ar)}</bdi></dd>
+    <dt>Engine</dt><dd>{escape(_engine(spec.engine))} <code>{escape(spec.engine)}</code></dd>
     <dt>Languages</dt><dd>{escape(_languages(spec))}</dd>
     <dt>Size · <bdi lang="ar">الحجم</bdi></dt><dd>{escape(_size(spec.size_mb))}</dd>
     <dt>License · <bdi lang="ar">الترخيص</bdi></dt><dd>{escape(spec.license or "see model card")}</dd>
@@ -160,6 +201,7 @@ nav.filters button[aria-pressed="true"] {{ border-color: var(--copper); backgrou
 .grid {{ display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }}
 .card {{ background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 18px;
         display: flex; flex-direction: column; gap: 6px; transition: border-color .15s, transform .15s; }}
+.card[hidden] {{ display: none; }}
 .card:hover {{ border-color: var(--copper); transform: translateY(-2px); }}
 .card header {{ display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
                flex-wrap: wrap; }}
@@ -263,11 +305,18 @@ from the terminal or any OpenAI-compatible app. No audio leaves your computer.
 <p lang="ar" dir="rtl">نماذج كلام عربية تعمل على جهازك مباشرة عبر راوي، دون أن يغادر أي صوت حاسوبك.</p>
 
 <div class="rawi-hub">
-<nav class="filters" aria-label="Filter by task">
-  <button type="button" data-filter="all" aria-pressed="true">All · الكل ({count})</button>
-  <button type="button" data-filter="tts" aria-pressed="false">Text to speech · نص إلى كلام ({tts})</button>
-  <button type="button" data-filter="stt" aria-pressed="false">Speech to text · كلام إلى نص ({stt})</button>
+<nav class="filters" data-group="task" aria-label="Filter by task">
+  <span class="label">Task · <bdi lang="ar">المهمة</bdi></span>
+  <button type="button" data-task="all" aria-pressed="true">All · الكل ({count})</button>
+  <button type="button" data-task="tts" aria-pressed="false">Text to speech · نص إلى كلام ({tts})</button>
+  <button type="button" data-task="stt" aria-pressed="false">Speech to text · كلام إلى نص ({stt})</button>
 </nav>
+<nav class="filters" data-group="engine" aria-label="Filter by engine">
+  <span class="label">Engine · <bdi lang="ar">المحرك</bdi></span>
+  <button type="button" data-engine="all" aria-pressed="true">All engines</button>
+{engines}
+</nav>
+<p class="hub-empty" hidden>No model matches these filters.</p>
 <div class="grid">{cards}
 </div>
 <p class="hub-footer">{count} models · generated from
@@ -277,16 +326,41 @@ Audio generated by text-to-speech models is synthetic; tell your listeners.</p>
 </div>
 
 <script>
-document.querySelectorAll(".rawi-hub nav.filters button").forEach((btn) => {{
-  btn.addEventListener("click", () => {{
-    const f = btn.dataset.filter;
-    document.querySelectorAll(".rawi-hub nav.filters button").forEach((b) =>
-      b.setAttribute("aria-pressed", String(b === btn)));
-    document.querySelectorAll(".rawi-hub .card").forEach((c) => {{
-      c.hidden = f !== "all" && c.dataset.task !== f;
+(() => {{
+  const hub = document.querySelector(".rawi-hub");
+  if (!hub) return;
+  const state = {{ task: "all", engine: "all" }};
+  const apply = () => {{
+    let shown = 0;
+    hub.querySelectorAll(".card").forEach((c) => {{
+      const ok = (state.task === "all" || c.dataset.task === state.task) &&
+                 (state.engine === "all" || c.dataset.engine === state.engine);
+      c.hidden = !ok;
+      if (ok) shown += 1;
+    }});
+    // Hide engine chips that don't belong to the chosen task.
+    hub.querySelectorAll('nav[data-group="engine"] button[data-task]').forEach((b) => {{
+      b.hidden = state.task !== "all" && b.dataset.task !== state.task;
+    }});
+    hub.querySelectorAll("nav.filters button").forEach((b) => {{
+      const group = b.closest("nav").dataset.group;
+      b.setAttribute("aria-pressed", String(b.dataset[group] === state[group]));
+    }});
+    hub.querySelector(".hub-empty").hidden = shown > 0;
+  }};
+  hub.querySelectorAll("nav.filters button").forEach((btn) => {{
+    btn.addEventListener("click", () => {{
+      const group = btn.closest("nav").dataset.group;
+      state[group] = btn.dataset[group];
+      if (group === "task" && state.engine !== "all") {{
+        const eng = hub.querySelector(`nav[data-group="engine"] button[data-engine="${{state.engine}}"]`);
+        if (eng && state.task !== "all" && eng.dataset.task !== state.task) state.engine = "all";
+      }}
+      apply();
     }});
   }});
-}});
+  apply();
+}})();
 </script>
 """
 
@@ -315,6 +389,7 @@ def write_docs_page(path: Path, benchmarks: dict[str, Any] | None = None) -> lis
     bench = benchmarks or {}
     page = DOCS_PAGE.format(
         cards="".join(card(s, bench.get(s.name)) for s in specs),
+        engines=_engine_buttons(specs),
         count=len(specs),
         tts=sum(s.task == "tts" for s in specs),
         stt=sum(s.task == "stt" for s in specs),

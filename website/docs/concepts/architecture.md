@@ -14,7 +14,7 @@ flowchart TB
     CLI --> F
     SRV --> MGR["manager.py<br>load · keep_alive · LRU · per-model locks"]
     MGR --> F["engines/factory.py<br>engine name → class, imported lazily"]
-    F --> TTS["engines/tts/<br>tiny_voca · tiny_voca_cs · supertonic<br>f5 · chatterbox · voxcpm · kokoro"]
+    F --> TTS["engines/tts/<br>tiny_voca · tiny_voca_cs · supertonic<br>f5 · chatterbox · voxcpm · kokoro<br>xtts · speecht5 · omnivoice · mlx_audio"]
     F --> STT["engines/stt/<br>faster_whisper · qwen3 · cohere"]
     TTS --> V["vendor/<br>tiny-voca front ends · CATT · Supertonic text · dizione"]
     REG["registry/<br>models.yaml + models.local.yaml"] --> F
@@ -95,6 +95,10 @@ flowchart TB
     | `chatterbox` | Speech-token language model + token-to-wave decoder, built-in voice conditionals |
     | `voxcpm` | Voice designed from a text description in parentheses |
     | `kokoro` | StyleTTS 2 from espeak-ng phonemes (after CATT diacritization) and a voice-style tensor |
+    | `xtts` | Coqui XTTS v2 GPT + HiFi-GAN decoder from built-in speaker latents |
+    | `speecht5` | SpeechT5 encoder-decoder with an x-vector speaker embedding and HiFi-GAN vocoder |
+    | `omnivoice` | Voice designed from short tags (`male`, `female`, `deep`, `young`) |
+    | `mlx_audio` | mlx-audio models on Apple Silicon, with an optional MSA reference clip |
 
 ## Speech to text engines
 

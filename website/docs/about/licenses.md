@@ -21,7 +21,17 @@ especially commercially.
 | `tiny-voca-ar-en` | [oddadmix/tiny-voca-arabic-code-switching](https://huggingface.co/oddadmix/tiny-voca-arabic-code-switching) | Apache-2.0 |
 | `nabra` | [oddadmix/Nabra-82M-v0.1](https://huggingface.co/oddadmix/Nabra-82M-v0.1) | Apache-2.0 |
 | `silma-tts` | [silma-ai/silma-tts](https://huggingface.co/silma-ai/silma-tts), SILMA AI | Apache-2.0 |
-| `habibi-*` | [SWivid/Habibi-TTS](https://huggingface.co/SWivid/Habibi-TTS) | Apache-2.0 |
+| `habibi-msa`, `-egy`, `-irq`, `-mar`, `-alg` | [SWivid/Habibi-TTS](https://huggingface.co/SWivid/Habibi-TTS) | Apache-2.0 |
+| `habibi`, `habibi-sau`, `habibi-uae` | [SWivid/Habibi-TTS](https://huggingface.co/SWivid/Habibi-TTS) (Unified and Specialized) | CC-BY-NC-SA-4.0, non-commercial |
+| `arabic-f5` | [IbrahimSalah/Arabic-F5-TTS-v2](https://huggingface.co/IbrahimSalah/Arabic-F5-TTS-v2) | Fair Noncommercial Research |
+| `xtts-v2` | [coqui/XTTS-v2](https://huggingface.co/coqui/XTTS-v2), Coqui | CPML, non-commercial |
+| `fasih` | [NightPrince/Fasih-TTS-V1](https://huggingface.co/NightPrince/Fasih-TTS-V1) | CPML, non-commercial |
+| `speecht5-ar` | [MBZUAI/speecht5_tts_clartts_ar](https://huggingface.co/MBZUAI/speecht5_tts_clartts_ar) | CC-BY-NC-4.0 |
+| `omnivoice` | [k2-fsa/OmniVoice](https://huggingface.co/k2-fsa/OmniVoice) | CC-BY-NC-4.0 (code Apache-2.0) |
+| `voxtral-tts` | [mlx-community/Voxtral-4B-TTS-2603-mlx-bf16](https://huggingface.co/mlx-community/Voxtral-4B-TTS-2603-mlx-bf16), from Mistral AI | CC-BY-NC-4.0 |
+| `higgs-tts-3` | [bosonai/higgs-tts-3-4b](https://huggingface.co/bosonai/higgs-tts-3-4b), Boson AI | Boson research, non-commercial |
+| `fish-s2-pro` | [mlx-community/fish-audio-s2-pro-bf16](https://huggingface.co/mlx-community/fish-audio-s2-pro-bf16), from Fish Audio | Fish Audio research |
+| `moss-tts-nano` | [mlx-community/MOSS-TTS-Nano-100M](https://huggingface.co/mlx-community/MOSS-TTS-Nano-100M) | Apache-2.0 |
 | `chatterbox-ar` | [ResembleAI/chatterbox](https://huggingface.co/ResembleAI/chatterbox), Resemble AI | MIT |
 | `lahgtna`, `lahgtna-v0` | [oddadmix/lahgtna-chatterbox-v1](https://huggingface.co/oddadmix/lahgtna-chatterbox-v1), [v0](https://huggingface.co/oddadmix/lahgtna-chatterbox-v0) | MIT |
 | `voxcpm2` | [openbmb/VoxCPM2](https://huggingface.co/openbmb/VoxCPM2), OpenBMB | Apache-2.0 |
