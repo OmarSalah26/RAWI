@@ -25,6 +25,7 @@ without touching Rawi's code.
 | `kokoro` | TTS | Kokoro / StyleTTS 2 fine-tunes (CATT + espeak-ng front end; `weights` option, one `.pt` file per voice) | `kokoro` |
 | `faster_whisper` | STT | Any CTranslate2 Whisper conversion (`*-ct2`, `Systran/faster-whisper-*`) | |
 | `qwen3_asr` | STT | Transformers-native Qwen3-ASR checkpoints (`Qwen/Qwen3-ASR-*-hf`) | `qwen` |
+| `sirocco_asr` | STT | Sirocco-ASR checkpoints (Cohere ASR + CTC head, the repo's `modeling_hybrid.py` via `trust_remote_code`); options `digits`, `latin`, `dtype` | `sirocco` |
 | `cohere_asr` | STT | Cohere Transcribe checkpoints | `cohere` |
 
 So a new Whisper fine-tune in CTranslate2 format, a new tiny-voca fine-tune, a new F5-TTS dialect

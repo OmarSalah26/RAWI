@@ -44,6 +44,7 @@ Optional extras for the heavier models (each pulls in PyTorch; install only the 
 | Extra | Unlocks | Install |
 | --- | --- | --- |
 | `qwen` | `qwen3-asr` | `uv tool install --force "rawi[qwen] @ git+https://github.com/OmarSalah26/RAWI"` |
+| `sirocco` | `sirocco-asr` (non-commercial) | `uv tool install --force "rawi[sirocco] @ git+https://github.com/OmarSalah26/RAWI"` |
 | `cohere` | `cohere-ar` (gated: accept the terms and set `HF_TOKEN`) | `uv tool install --force "rawi[cohere] @ git+https://github.com/OmarSalah26/RAWI"` |
 | `chatterbox` | `chatterbox-ar`, `lahgtna`, `lahgtna-v0` (can't share an install with the others) | `uv tool install --force "rawi[chatterbox] @ git+https://github.com/OmarSalah26/RAWI"` |
 | `voxcpm` | `voxcpm2` | `uv tool install --force "rawi[voxcpm] @ git+https://github.com/OmarSalah26/RAWI"` |
@@ -53,7 +54,7 @@ Optional extras for the heavier models (each pulls in PyTorch; install only the 
 | `speecht5` | `speecht5-ar` (non-commercial) | `uv tool install --force "rawi[speecht5] @ git+https://github.com/OmarSalah26/RAWI"` |
 | `omnivoice` | `omnivoice` (non-commercial) | `uv tool install --force "rawi[omnivoice] @ git+https://github.com/OmarSalah26/RAWI"` |
 | `mlx` | `voxtral-tts`, `higgs-tts-3`, `fish-s2-pro`, `moss-tts-nano` (Mac with Apple Silicon only) | `uv tool install --force "rawi[mlx] @ git+https://github.com/OmarSalah26/RAWI"` |
-| `all` | `qwen` + `cohere` | `uv tool install --force "rawi[all] @ git+https://github.com/OmarSalah26/RAWI"` |
+| `all` | `qwen` + `cohere` + `sirocco` | `uv tool install --force "rawi[all] @ git+https://github.com/OmarSalah26/RAWI"` |
 
 More in [docs/INSTALL.md](docs/INSTALL.md).
 
@@ -112,6 +113,7 @@ Other commands: `rawi models available` (every model), `rawi list` (downloaded),
 | `whisper-large-v3` | STT | 3.1 GB | A bit more accurate than turbo on Arabic, slower |
 | `whisper-dialectal` | STT | 3.1 GB | Fine-tuned on 13 Arabic dialects |
 | `qwen3-asr` | STT | 4.1 GB | More accurate than Whisper on Arabic; needs `rawi[qwen]` |
+| `sirocco-asr` | STT | 4.3 GB | Most accurate open Arabic ASR (MSA + dialects, punctuated); `rawi[sirocco]`, non-commercial |
 | `cohere-ar` | STT | 4.1 GB | Best Arabic and dialect accuracy; gated, needs `rawi[cohere]` |
 
 ★ default for its task. Licenses and sources are in [NOTICE](NOTICE); browse the models on the
@@ -252,6 +254,7 @@ rawi serve
 | `whisper-large-v3` | كلام إلى نص | 3.1 GB | أدق قليلًا من Turbo لكنه أبطأ |
 | `whisper-dialectal` | كلام إلى نص | 3.1 GB | مدرَّب على 13 لهجة عربية |
 | `qwen3-asr` | كلام إلى نص | 4.1 GB | أدق من Whisper في العربية، يتطلب `rawi[qwen]` |
+| `sirocco-asr` | كلام إلى نص | 4.3 GB | أدق نموذج مفتوح للعربية ولهجاتها، يتطلب `rawi[sirocco]`، للاستخدام غير التجاري |
 | `cohere-ar` | كلام إلى نص | 4.1 GB | الأدق في العربية ولهجاتها، يتطلب `rawi[cohere]` وقبول الشروط |
 
 ★ النموذج الافتراضي لمهمته. الدليل الكامل في

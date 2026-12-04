@@ -27,6 +27,7 @@ rawi version
 | الإضافة | ما تتيحه | أمر التثبيت |
 | --- | --- | --- |
 | `qwen` | النموذج `qwen3-asr` | `uv tool install --force "rawi[qwen] @ git+https://github.com/OmarSalah26/RAWI"` |
+| `sirocco` | النموذج `sirocco-asr` (غير تجاري) | `uv tool install --force "rawi[sirocco] @ git+https://github.com/OmarSalah26/RAWI"` |
 | `cohere` | النموذج `cohere-ar` | `uv tool install --force "rawi[cohere] @ git+https://github.com/OmarSalah26/RAWI"` |
 
 النموذج `cohere-ar` محمي: اقبل شروطه على

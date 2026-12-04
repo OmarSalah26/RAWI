@@ -46,6 +46,7 @@ exact Hugging Face commit, so `rawi pull` always downloads the same weights.
 | [`whisper-large-v3`](#whisper-large-v3) | STT | 3.1 GB | MIT | no | | multilingual |
 | [`whisper-dialectal`](#whisper-dialectal) | STT | 3.1 GB | Apache-2.0 | no | | 13 Arabic dialects |
 | [`qwen3-asr`](#qwen3-asr) | STT | 4.1 GB | Apache-2.0 | no | `qwen` | multilingual |
+| [`sirocco-asr`](#sirocco-asr) | STT | 4.3 GB | **CC-BY-NC-4.0** | no | `sirocco` | MSA, Gulf, Egyptian, Levantine, Maghrebi, Yemeni, Iraqi |
 | [`cohere-ar`](#cohere-ar) | STT | 4.1 GB | Apache-2.0 | **yes** | `cohere` | MSA, Gulf, Egyptian, Levantine, Maghrebi |
 
 † non-commercial or research-only weights: fine for trying and personal use, not for a
@@ -476,6 +477,35 @@ Arabic ASR Leaderboard), open and ungated. Needs the `qwen` extra.
 uv tool install --force "rawi[qwen] @ git+https://github.com/OmarSalah26/RAWI"
 rawi pull qwen3-asr
 rawi run qwen3-asr interview.wav
+```
+
+### sirocco-asr
+
+<span dir="rtl">أدق نموذج مفتوح للتعرف على الكلام العربي ولهجاته، بعلامات الترقيم (للاستخدام غير التجاري فقط)</span>
+
+Sirocco-ASR-v1 by AI71: a 2.1B-parameter fine-tune of Cohere Transcribe Arabic with an added CTC
+head. First on the Open Universal Arabic ASR Leaderboard (average WER 19.35, CER 6.91, as
+reported by its authors). It transcribes MSA and Gulf, Egyptian, Levantine, Maghrebi, Yemeni and
+Iraqi speech without being told the dialect, and writes punctuated text without diacritics.
+
+!!! warning "Non-commercial license"
+    The weights are CC-BY-NC-4.0: personal, research and other non-commercial use only. For
+    commercial use, contact AI71.
+
+| | |
+| --- | --- |
+| Source | [AI71ai/Sirocco-ASR-v1](https://huggingface.co/AI71ai/Sirocco-ASR-v1) @ `9a34ecf` |
+| Engine | `sirocco_asr` (PyTorch + Transformers ≥ 5.14.1) |
+| Remote code | The repo's `modeling_hybrid.py` (its beam search + CTC rescoring decoder) runs with `trust_remote_code`, from the pinned commit only |
+| Device | CUDA → Apple MPS → CPU, with automatic fallback. CPU loads float32 (~9 GB of memory) and is slow |
+| Languages | Arabic (`auto` means `ar`) |
+| Long audio | Split at quiet points into pieces of at most 35 s by the model's processor |
+| Options | `digits: true` writes numbers as digits; `latin: true` keeps more foreign words in Latin letters. Set them under `options:` in a `models.local.yaml` entry |
+
+```bash
+uv tool install --force "rawi[sirocco] @ git+https://github.com/OmarSalah26/RAWI"
+rawi pull sirocco-asr
+rawi run sirocco-asr interview.wav
 ```
 
 ### cohere-ar

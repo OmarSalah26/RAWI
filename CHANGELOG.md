@@ -5,6 +5,15 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Sirocco-ASR-v1
+- New STT model `sirocco-asr` (AI71ai/Sirocco-ASR-v1 @ `9a34ecf`), first on the Open Universal
+  Arabic ASR Leaderboard (average WER 19.35). **CC-BY-NC-4.0: non-commercial use only.**
+- New engine `sirocco_asr` and extra `rawi[sirocco]` (torch, transformers ≥ 5.14.1). The model's
+  decoder is the repo's own `modeling_hybrid.py`, loaded with `trust_remote_code` from the pinned
+  commit in the local model folder. CUDA → MPS → CPU fallback; `digits`/`latin` options.
+- CI job `integration / sirocco-asr (CPU torch)`: tiny-voca → Sirocco round trip.
+- Docs: model catalog, STT guide, installation extras, licenses, hub page, Arabic pages, README.
+
 ### Model hub inside the docs site
 - The model hub is now a page of the documentation site (`/RAWI/docs/hub/`), so it has the same
   header, tabs, search and light/dark toggle as every other page. `hub/build.py --docs-page`
