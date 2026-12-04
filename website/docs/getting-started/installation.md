@@ -15,7 +15,7 @@ Models are not bundled: `rawi pull` downloads them on demand into `~/.rawi` (cha
 | --- | --- | --- |
 | Python | 3.10 (3.11 recommended) | `uv` downloads a suitable Python for you |
 | Disk | ~150 MB for the base install | plus the models you pull, 110 MB to 4 GB each |
-| Memory | 2 GB free | 8 GB or more for `whisper-large-v3`, `whisper-dialectal`, `qwen3-asr`, `cohere-ar` |
+| Memory | 2 GB free | 8 GB or more for `whisper-large-v3`, `whisper-dialectal`, `qwen3-asr`, `sirocco-asr`, `cohere-ar` |
 | ffmpeg | optional, recommended | needed for mp3/opus/aac output and to decode mp3, m4a, webm uploads |
 
 ## macOS
@@ -96,6 +96,7 @@ need an extra set of dependencies that includes PyTorch (roughly 1 to 3 GB each)
 | Extra | Unlocks | Install |
 | --- | --- | --- |
 | `qwen` | `qwen3-asr` | `uv tool install --force "rawi[qwen] @ git+https://github.com/OmarSalah26/RAWI"` |
+| `sirocco` | `sirocco-asr` (non-commercial) | `uv tool install --force "rawi[sirocco] @ git+https://github.com/OmarSalah26/RAWI"` |
 | `cohere` | `cohere-ar` (gated, also needs `HF_TOKEN`) | `uv tool install --force "rawi[cohere] @ git+https://github.com/OmarSalah26/RAWI"` |
 | `f5` | `silma-tts`, `habibi-msa`, `habibi-egy`, `habibi-irq`, `habibi-mar`, `habibi-alg` | `uv tool install --force "rawi[f5] @ git+https://github.com/OmarSalah26/RAWI"` |
 | `kokoro` | `nabra` (bundles espeak-ng, GPL-3.0) | `uv tool install --force "rawi[kokoro] @ git+https://github.com/OmarSalah26/RAWI"` |

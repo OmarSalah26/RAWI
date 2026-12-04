@@ -12,6 +12,7 @@ Rawi transcribes Arabic audio, from formal MSA to everyday dialects, with seven 
 | `whisper-large-v3` | A bit more accurate than turbo, slower | 3.1 GB | | CPU |
 | `whisper-dialectal` | Gulf, Egyptian, Levantine, Iraqi, Maghrebi, Sudanese, Yemeni speech | 3.1 GB | | CPU |
 | `qwen3-asr` | Higher accuracy on Arabic, ungated | 4.1 GB | `rawi[qwen]` | CUDA, MPS or CPU |
+| `sirocco-asr` | Highest open accuracy on Arabic and dialects, punctuated; **non-commercial** | 4.3 GB | `rawi[sirocco]` | CUDA, MPS or CPU (slow) |
 | `cohere-ar` | Best Arabic accuracy, MSA and dialects | 4.1 GB | `rawi[cohere]` + `HF_TOKEN` | CUDA, MPS or CPU |
 
 How to pick:
@@ -22,6 +23,9 @@ How to pick:
 - **Accuracy matters most** and you have 8 GB+ of memory? `qwen3-asr` (open) or `cohere-ar`
   (gated). On the Open Universal Arabic ASR Leaderboard, Qwen3-ASR scores an average WER of
   33.4 against 36.9 for whisper-large-v3 and 40.1 for whisper-turbo (lower is better).
+- **Best accuracy for non-commercial use?** `sirocco-asr` is first on the same leaderboard
+  (average WER 19.4) and writes punctuation. Its license (CC-BY-NC-4.0) forbids commercial use,
+  and on a CPU it transcribes only a few seconds of audio per second, so a GPU or Apple MPS helps.
 - **Old laptop?** `whisper-small`.
 
 ## Transcribing from the command line
@@ -56,6 +60,7 @@ goes to standard error.
 | Whisper models | Arabic, English and ~100 others | yes |
 | `whisper-dialectal` | Arabic | yes, but use `ar` |
 | `qwen3-asr` | 30 languages including Arabic and English | yes |
+| `sirocco-asr` | Arabic (MSA and dialects, with English and French words) | `auto` means `ar` |
 | `cohere-ar` | Arabic, English | no |
 
 Rawi transcribes in the spoken language. It does not translate (`/v1/audio/translations`

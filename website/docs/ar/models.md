@@ -43,6 +43,7 @@
 | `whisper-large-v3` | أدق قليلًا من Turbo في العربية لكنه أبطأ | 3.1 GB | |
 | `whisper-dialectal` | مدرَّب على 13 لهجة عربية، الأدق في اللهجات | 3.1 GB | |
 | `qwen3-asr` | أدق من Whisper في العربية، مفتوح | 4.1 GB | `rawi[qwen]` |
+| `sirocco-asr` | أدق نموذج مفتوح للعربية ولهجاتها، بعلامات الترقيم (غير تجاري) | 4.3 GB | `rawi[sirocco]` |
 | `cohere-ar` | الأدق في العربية ولهجاتها | 4.1 GB | `rawi[cohere]` و`HF_TOKEN` |
 
 ★ النموذج الافتراضي لمهمته.
@@ -55,7 +56,7 @@
 - **لهجة مصرية أو عراقية أو مغربية أو جزائرية:** `habibi-egy` أو `habibi-irq` أو `habibi-mar` أو `habibi-alg`، أو `lahgtna` للهجات كثيرة.
 - **عربية مع كلمات إنجليزية:** `tiny-voca-ar-en`.
 - **تسجيلات باللهجات العامية:** `whisper-dialectal`.
-- **أعلى دقة** مع ذاكرة 8 GB أو أكثر: `qwen3-asr` أو `cohere-ar`.
+- **أعلى دقة** مع ذاكرة 8 GB أو أكثر: `qwen3-asr` أو `cohere-ar`، أو `sirocco-asr` للاستخدام غير التجاري.
 - **جهاز قديم:** `whisper-small`.
 
 التفاصيل الكاملة بالإنجليزية في [دليل النماذج](../reference/models.md).

@@ -18,6 +18,7 @@ Task = Literal["tts", "stt"]
 EXTRA_MODULES: dict[str, tuple[str, ...]] = {
     "cohere": ("torch", "transformers", "librosa", "sentencepiece"),
     "qwen": ("torch", "transformers"),
+    "sirocco": ("torch", "transformers"),
     "chatterbox": ("torch", "chatterbox", "safetensors"),
     "voxcpm": ("torch", "voxcpm"),
     "f5": ("torch", "f5_tts", "vocos"),
