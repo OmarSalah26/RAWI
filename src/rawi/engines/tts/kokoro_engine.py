@@ -54,6 +54,33 @@ def is_diacritized(text: str, min_ratio: float = 0.2) -> bool:
     return letters > 0 and len(_TASHKEEL.findall(text)) / letters >= min_ratio
 
 
+_PARAM_G = ".parametrizations.weight.original0"
+_PARAM_V = ".parametrizations.weight.original1"
+
+
+def legacy_weight_norm(state: dict[str, Any]) -> tuple[dict[str, Any], bool]:
+    """Rename ``torch.nn.utils.parametrizations.weight_norm`` keys to the legacy names.
+
+    Nabra was saved by a Kokoro fork that uses the new parametrized weight norm
+    (``...parametrizations.weight.original0/1``); the ``kokoro`` package on PyPI builds the
+    model with the legacy ``weight_norm`` (``...weight_g/weight_v``) and loads with
+    ``strict=False`` on a mismatch, which would silently leave the decoder untrained.
+    Returns the renamed dict and whether anything changed.
+    """
+    changed = False
+    out: dict[str, Any] = {}
+    for key, value in state.items():
+        if isinstance(value, dict):
+            value, sub = legacy_weight_norm(value)
+            changed |= sub
+        elif key.endswith(_PARAM_G):
+            key, changed = key[: -len(_PARAM_G)] + ".weight_g", True
+        elif key.endswith(_PARAM_V):
+            key, changed = key[: -len(_PARAM_V)] + ".weight_v", True
+        out[key] = value
+    return out, changed
+
+
 def clean_phonemes(ph: str) -> str:
     ph = _SYLLABLE_DOT.sub("", ph)
     for old, new in PHONEME_FIXUPS.items():
@@ -100,7 +127,7 @@ class KokoroEngine(TorchTTSEngine):
         model = KModel(
             repo_id=self.spec.repo,
             config=str(d / "config.json"),
-            model=str(self._weights()),
+            model=str(self._legacy_weights()),
             disable_complex=True,
         )
         model.vocab.update(EXTRA_SYMBOLS)
@@ -109,6 +136,21 @@ class KokoroEngine(TorchTTSEngine):
             v.id: torch.load(d / f"{v.id}.pt", map_location="cpu", weights_only=True)
             for v in self.spec.voices
         }
+
+    def _legacy_weights(self) -> Path:
+        """The weights with legacy weight-norm names (converted once, next to the original)."""
+        import torch
+
+        src = self._weights()
+        converted = src.with_name(src.stem + ".rawi" + src.suffix)
+        if converted.is_file() and converted.stat().st_mtime >= src.stat().st_mtime:
+            return converted
+        state, changed = legacy_weight_norm(torch.load(src, map_location="cpu", weights_only=True))
+        if not changed:
+            return src
+        log.info("converting %s to legacy weight-norm names", src.name)
+        torch.save(state, converted)
+        return converted
 
     def _unload_model(self) -> None:
         self._model = None

@@ -83,17 +83,29 @@ jobs:
             torch: ">=2.4"
             packages: '"kokoro>=0.9.4" "misaki>=0.9.4" "phonemizer-fork>=3.3.2" "espeakng-loader>=0.2.4"'
           - extra: f5
-            models: silma-tts,habibi-msa
+            models: silma-tts,habibi-msa,habibi,arabic-f5
             torch: ">=2.4"
             packages: '"f5-tts>=1.2.0" "vocos>=0.1.0"'
           - extra: chatterbox
             models: chatterbox-ar,lahgtna
             torch: "==2.6.0"
-            packages: '"chatterbox-tts>=0.1.7"'
+            packages: '"chatterbox-tts>=0.1.7" "setuptools<81"'
           - extra: voxcpm
             models: voxcpm2
             torch: ">=2.5"
             packages: '"voxcpm>=2.0.3"'
+          - extra: xtts
+            models: fasih,xtts-v2
+            torch: ">=2.4"
+            packages: '"coqui-tts>=0.27.5"'
+          - extra: speecht5
+            models: speecht5-ar
+            torch: ">=2.4"
+            packages: '"transformers>=4.40" "sentencepiece>=0.2" "pyarrow>=15"'
+          - extra: omnivoice
+            models: omnivoice
+            torch: ">=2.4"
+            packages: '"omnivoice>=0.2.1"'
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
@@ -110,4 +122,22 @@ jobs:
       - name: Round trip through whisper-turbo
         env:
           RAWI_ARENA_MODELS: ${{ matrix.models }}
+        run: uv run --no-sync pytest -m slow tests/integration/test_arena_tts_real.py -rs -s
+
+  arena-tts-mlx:
+    # Apple Silicon only models through mlx-audio; the small MOSS-TTS-Nano stands in for the
+    # multi-GB ones (Voxtral, Higgs, Fish S2), which share the same engine code.
+    name: integration / arena TTS / mlx (macOS arm64)
+    runs-on: macos-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - name: Install
+        run: uv sync --extra dev --extra mlx --python 3.11
+      - name: Round trip through whisper-turbo
+        env:
+          RAWI_ARENA_MODELS: moss-tts-nano
         run: uv run --no-sync pytest -m slow tests/integration/test_arena_tts_real.py -rs -s

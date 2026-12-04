@@ -119,6 +119,25 @@ body {{ margin: 0; background: var(--bg); color: var(--fg);
        font: 16px/1.7 "IBM Plex Sans Arabic", "Readex Pro", system-ui, -apple-system, sans-serif; }}
 [lang="ar"] {{ font-family: "IBM Plex Sans Arabic", "Readex Pro", "Geeza Pro", sans-serif; }}
 ::selection {{ background: var(--copper); color: #fff; }}
+/* Top bar and tabs, matching the documentation site. */
+.topbar {{ position: sticky; top: 0; z-index: 10; background: #1c1c1e; color: #f6f4f2;
+  border-bottom: 1px solid #3a3a3c; }}
+.topbar .inner {{ max-width: 1240px; margin: 0 auto; padding: 0 20px; }}
+.topbar .row {{ display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  height: 48px; }}
+.topbar .brand {{ display: flex; align-items: center; gap: 10px; color: #f6f4f2;
+  text-decoration: none; font-weight: 700; font-size: 1.05rem; }}
+.topbar .brand svg {{ width: 22px; height: 22px; fill: currentColor; }}
+.topbar .gh {{ color: #f6f4f2; text-decoration: none; font-size: .85rem; display: flex;
+  align-items: center; gap: 8px; opacity: .9; }}
+.topbar .gh svg {{ width: 20px; height: 20px; fill: currentColor; }}
+.topbar .gh:hover {{ opacity: 1; }}
+.topbar nav.tabs {{ display: flex; gap: 22px; overflow-x: auto; white-space: nowrap;
+  border-top: 1px solid #3a3a3c; height: 48px; align-items: center; scrollbar-width: none; }}
+.topbar nav.tabs a {{ color: #f6f4f2; opacity: .75; text-decoration: none; font-size: .9rem;
+  font-weight: 500; }}
+.topbar nav.tabs a:hover, .topbar nav.tabs a[aria-current="page"] {{ color: #c09068; opacity: 1; }}
+@media (max-width: 600px) {{ .topbar .gh span {{ display: none; }} }}
 main, header.site, footer {{ max-width: 1100px; margin: 0 auto; padding: 0 20px; }}
 header.site {{ padding-top: 64px; padding-bottom: 8px; text-align: center; }}
 header.site h1 {{ margin: 0; font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 700; line-height: 1.3; }}
@@ -158,6 +177,24 @@ footer {{ color: var(--muted); font-size: .85rem; padding-top: 32px; padding-bot
 </style>
 </head>
 <body>
+<div class="topbar"><div class="inner">
+  <div class="row">
+    <a class="brand" href="docs/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h2v4H3zm4-3h2v10H7zm4-4h2v18h-2zm4 4h2v10h-2zm4 3h2v4h-2z"/></svg><span>Rawi (<bdi lang="ar">راوي</bdi>)</span></a>
+    <a class="gh" href="{repo}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>OmarSalah26/RAWI</span></a>
+  </div>
+  <nav class="tabs" aria-label="Site">
+    <a href="docs/">Home</a>
+    <a href="./" aria-current="page">Model hub</a>
+    <a href="docs/getting-started/installation/">Getting started</a>
+    <a href="docs/guides/text-to-speech/">Guides</a>
+    <a href="docs/reference/cli/">Reference</a>
+    <a href="docs/concepts/architecture/">Concepts</a>
+    <a href="docs/contributing/development/">Contributing</a>
+    <a href="docs/help/troubleshooting/">Help</a>
+    <a href="docs/about/synthetic-voice/">About</a>
+    <a href="docs/ar/" lang="ar">العربية</a>
+  </nav>
+</div></div>
 <header class="site">
   <h1>Rawi models · <bdi lang="ar">نماذج راوي</bdi></h1>
   <p>Arabic speech models you can run on your own machine with

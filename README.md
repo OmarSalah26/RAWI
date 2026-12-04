@@ -47,8 +47,12 @@ Optional extras for the heavier models (each pulls in PyTorch; install only the 
 | `cohere` | `cohere-ar` (gated: accept the terms and set `HF_TOKEN`) | `uv tool install --force "rawi[cohere] @ git+https://github.com/OmarSalah26/RAWI"` |
 | `chatterbox` | `chatterbox-ar`, `lahgtna`, `lahgtna-v0` (can't share an install with the others) | `uv tool install --force "rawi[chatterbox] @ git+https://github.com/OmarSalah26/RAWI"` |
 | `voxcpm` | `voxcpm2` | `uv tool install --force "rawi[voxcpm] @ git+https://github.com/OmarSalah26/RAWI"` |
-| `f5` | `silma-tts`, `habibi-msa`, `habibi-egy`, `habibi-irq`, `habibi-mar`, `habibi-alg` | `uv tool install --force "rawi[f5] @ git+https://github.com/OmarSalah26/RAWI"` |
+| `f5` | `silma-tts`, `habibi-msa`, `habibi-egy`, `habibi-irq`, `habibi-mar`, `habibi-alg`; non-commercial: `habibi`, `habibi-sau`, `habibi-uae`, `arabic-f5` | `uv tool install --force "rawi[f5] @ git+https://github.com/OmarSalah26/RAWI"` |
 | `kokoro` | `nabra` (uses espeak-ng, GPL-3.0) | `uv tool install --force "rawi[kokoro] @ git+https://github.com/OmarSalah26/RAWI"` |
+| `xtts` | `xtts-v2`, `fasih` (non-commercial) | `uv tool install --force "rawi[xtts] @ git+https://github.com/OmarSalah26/RAWI"` |
+| `speecht5` | `speecht5-ar` (non-commercial) | `uv tool install --force "rawi[speecht5] @ git+https://github.com/OmarSalah26/RAWI"` |
+| `omnivoice` | `omnivoice` (non-commercial) | `uv tool install --force "rawi[omnivoice] @ git+https://github.com/OmarSalah26/RAWI"` |
+| `mlx` | `voxtral-tts`, `higgs-tts-3`, `fish-s2-pro`, `moss-tts-nano` (Mac with Apple Silicon only) | `uv tool install --force "rawi[mlx] @ git+https://github.com/OmarSalah26/RAWI"` |
 | `all` | `qwen` + `cohere` | `uv tool install --force "rawi[all] @ git+https://github.com/OmarSalah26/RAWI"` |
 
 More in [docs/INSTALL.md](docs/INSTALL.md).
@@ -94,6 +98,14 @@ Other commands: `rawi models available` (every model), `rawi list` (downloaded),
 | `silma-tts` | TTS | 2.8 GB | SILMA TTS v1 Small, Arabic + English, auto tashkeel; `rawi[f5]` |
 | `habibi-msa`, `-egy`, `-irq`, `-mar`, `-alg` | TTS | 1.4 GB each | Habibi dialect models (MSA, Egyptian, Iraqi, Moroccan, Algerian); `rawi[f5]` |
 | `nabra` | TTS | 415 MB | Nabra-82M, female MSA voice, fast on CPU; `rawi[kokoro]` |
+| `habibi` | TTS | 1.4 GB | Habibi Unified: MSA and six dialects, the voice picks the dialect; `rawi[f5]`, non-commercial |
+| `habibi-sau`, `habibi-uae` | TTS | 1.4 GB each | Habibi Saudi (Najdi, Hijazi, Gulf voices) and Emirati; `rawi[f5]`, non-commercial |
+| `arabic-f5` | TTS | 5.5 GB | Arabic F5-TTS v2, MSA with auto tashkeel; `rawi[f5]`, non-commercial research |
+| `fasih` | TTS | 2 GB | Fasih: professional male MSA voice (XTTS v2 fine-tune); `rawi[xtts]`, non-commercial |
+| `xtts-v2` | TTS | 1.9 GB | Coqui XTTS v2, multilingual with built-in speakers; `rawi[xtts]`, non-commercial |
+| `speecht5-ar` | TTS | 610 MB | SpeechT5 ClArTTS, Classical Arabic male voice, 16 kHz; `rawi[speecht5]`, non-commercial |
+| `omnivoice` | TTS | 3.3 GB | OmniVoice, 600+ languages, voice from a description; `rawi[omnivoice]`, non-commercial |
+| `voxtral-tts`, `higgs-tts-3`, `fish-s2-pro`, `moss-tts-nano` | TTS | 0.3-11 GB | Mac with Apple Silicon only, through mlx-audio; `rawi[mlx]`, mostly non-commercial |
 | `whisper-turbo` ★ | STT | 1.6 GB | Fast and accurate, ungated |
 | `whisper-small` | STT | 490 MB | For low-memory machines |
 | `whisper-medium` | STT | 1.5 GB | Between small and turbo |
@@ -169,7 +181,7 @@ Images `ghcr.io/omarsalah26/rawi:latest` and `:cohere` are published for `linux/
 ## Development
 
 ```bash
-uv sync --extra dev               # add --extra cohere / qwen / voxcpm / f5 / kokoro / chatterbox
+uv sync --extra dev               # add --extra cohere / qwen / voxcpm / f5 / kokoro / chatterbox / xtts / speecht5 / omnivoice / mlx
 uv run rawi --help
 uv run pytest -m "not slow"       # fast tests; -m slow downloads real models
 uv run ruff check . && uv run ruff format --check .
@@ -228,6 +240,12 @@ rawi serve
 | `silma-tts` | نص إلى كلام | 2.8 GB | سلمى: عربي وإنجليزي مع تشكيل تلقائي، يتطلب `rawi[f5]` |
 | `habibi-msa`، `-egy`، `-irq`، `-mar`، `-alg` | نص إلى كلام | 1.4 GB | حبيبي: فصحى، مصرية، عراقية، مغربية، جزائرية، يتطلب `rawi[f5]` |
 | `nabra` | نص إلى كلام | 415 MB | نبرة: صوت نسائي فصيح وسريع، يتطلب `rawi[kokoro]` |
+| `habibi`، `habibi-sau`، `habibi-uae` | نص إلى كلام | 1.4 GB | حبيبي: الموحد (كل اللهجات) والسعودي والإماراتي، يتطلب `rawi[f5]`، غير تجاري |
+| `arabic-f5` | نص إلى كلام | 5.5 GB | Arabic F5-TTS v2 فصحى مع تشكيل تلقائي، يتطلب `rawi[f5]`، غير تجاري |
+| `fasih`، `xtts-v2` | نص إلى كلام | 2 GB | فصيح (صوت رجالي فصيح) و XTTS v2، يتطلب `rawi[xtts]`، غير تجاري |
+| `speecht5-ar` | نص إلى كلام | 610 MB | SpeechT5 للعربية الكلاسيكية، يتطلب `rawi[speecht5]`، غير تجاري |
+| `omnivoice` | نص إلى كلام | 3.3 GB | OmniVoice يصمم الصوت من وصف، يتطلب `rawi[omnivoice]`، غير تجاري |
+| `voxtral-tts`، `higgs-tts-3`، `fish-s2-pro`، `moss-tts-nano` | نص إلى كلام | 0.3-11 GB | لأجهزة Mac بشريحة Apple فقط، يتطلب `rawi[mlx]` |
 | `whisper-turbo` ★ | كلام إلى نص | 1.6 GB | سريع ودقيق، لا يحتاج إلى حساب |
 | `whisper-small` | كلام إلى نص | 490 MB | للأجهزة محدودة الذاكرة |
 | `whisper-medium` | كلام إلى نص | 1.5 GB | حل وسط بين الدقة والسرعة |

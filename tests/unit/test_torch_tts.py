@@ -220,3 +220,19 @@ def test_kokoro_measures_phonemes(tmp_path: Path) -> None:
     e._g2p = lambda text: ("m.ar.ħaba", None)
     assert e.measure("مرحبا") == len("marħaba")
     assert e.measure("   ") is None
+
+
+def test_kokoro_renames_parametrized_weight_norm() -> None:
+    state = {
+        "decoder": {
+            "module.a.parametrizations.weight.original0": 1,
+            "module.a.parametrizations.weight.original1": 2,
+            "module.a.bias": 3,
+        },
+        "bert": {"x": 4},
+    }
+    out, changed = kokoro_engine.legacy_weight_norm(state)
+    assert changed
+    assert out["decoder"] == {"module.a.weight_g": 1, "module.a.weight_v": 2, "module.a.bias": 3}
+    assert out["bert"] == {"x": 4}
+    assert kokoro_engine.legacy_weight_norm({"bert": {"x": 1}})[1] is False

@@ -12,6 +12,9 @@ All notable changes to this project are documented here. The format follows
   engines, and the `f5`, `chatterbox`, `voxcpm` and `kokoro` extras (including how to run
   Chatterbox in its own environment). Model catalog, TTS guide, installation, home page, API
   speed ranges, architecture, adding a model, FAQ, licenses and the Arabic pages.
+### Model hub navigation bar
+- The hub page now has the same top bar and tabs as the documentation site (Home, Model hub,
+  Getting started, Guides, Reference, Concepts, Contributing, Help, About, العربية, GitHub).
 
 ### Website design: Arabic identity
 - Docs site and model hub restyled with an Arabic-identity palette (ink `#1c1c1e`, graphite
@@ -37,6 +40,28 @@ All notable changes to this project are documented here. The format follows
   each behind an optional extra.
 - Fix: the `cohere` Docker image read the first torch version in `uv.lock` (now Chatterbox's
   2.6.0); it now takes torch's pin from the cohere export.
+- Fix: `nabra` produced noise. The checkpoint uses the parametrized weight norm of the Kokoro
+  fork it was trained with, which PyPI `kokoro` silently skipped (`strict=False`); the engine now
+  converts it once to the legacy names (`kokoro_arabic.rawi.pth`).
+- Fix: Chatterbox failed to load because its watermarker (resemble-perth) imports
+  `pkg_resources`, removed in setuptools 81; the extra now pins `setuptools<81`.
+### Arabic TTS Arena models, non-commercial licenses
+- Twelve more Arena models whose weights are non-commercial (or Apple Silicon only), each
+  marked by its `license`:
+  - `f5_tts`: `habibi` (Unified; the voice picks the dialect: `msa`, `najdi`, `uae`, `egy`,
+    `irq`, `mar`, `alg`), `habibi-sau` (`najdi`, `hijazi`, `gulf`), `habibi-uae`, and
+    `arabic-f5` (Arabic F5-TTS v2, new `f5_base_arabic` arch). F5 models can now have several
+    voices, each with its own reference clip (`ref_audio:<voice>`).
+  - New `xtts` engine (`rawi[xtts]`): `xtts-v2` (any built-in speaker name works as the voice)
+    and `fasih`.
+  - New `speecht5` engine (`rawi[speecht5]`): `speecht5-ar`.
+  - New `omnivoice` engine (`rawi[omnivoice]`): `omnivoice`, voices from tag lists.
+  - New `mlx_audio` engine (`rawi[mlx]`, Mac with Apple Silicon only): `voxtral-tts`,
+    `higgs-tts-3`, `fish-s2-pro`, `moss-tts-nano`.
+- The torch engine base now leaves the framework to a `_devices()` / `_seed()` hook, so the MLX
+  engine shares the sentence splitting and streaming.
+- CI: new arena jobs for `xtts`, `speecht5`, `omnivoice`, `habibi` + `arabic-f5`, and an
+  Apple Silicon job for `moss-tts-nano`.
 ### Documentation on GitHub Pages
 - The model hub deploy (`hub.yml`) now also builds the MkDocs site from `website/` and publishes
   it at https://omarsalah26.github.io/RAWI/docs/. The hub page links to it, and the README's
