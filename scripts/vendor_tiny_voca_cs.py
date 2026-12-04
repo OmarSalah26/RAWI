@@ -26,7 +26,7 @@ SOURCE = f"https://huggingface.co/{REPO}"
 PATCHES = [
     (
         "from . import arabic_frontend as af\nfrom .numbers import expand_numbers\n",
-        "from ..tiny_voca_ar import arabic_frontend as af  # rawi patch: reuse the vendored MSA rules\n"
+        "from ..tiny_voca_ar import arabic_frontend as af  # rawi patch: reuse vendored MSA rules\n"
         "from ..tiny_voca_ar.numbers import expand_numbers  # rawi patch: identical file\n",
     ),
     (

@@ -29,7 +29,7 @@ import os
 import re
 import unicodedata
 
-from ..tiny_voca_ar import arabic_frontend as af  # rawi patch: reuse the vendored MSA rules
+from ..tiny_voca_ar import arabic_frontend as af  # rawi patch: reuse vendored MSA rules
 from ..tiny_voca_ar.numbers import expand_numbers  # rawi patch: identical file
 
 FRONTEND_VERSION = "arcs-1"

@@ -109,7 +109,7 @@ models:
     description_ar: "صوت سعودي (رجل) مبني على tiny-voca-arabic، يقرأ بلا إعراب كما يتكلم السعوديون"
     description_en: "Saudi male voice fine-tuned from tiny-voca-arabic; reads without MSA case endings."
 
-  # Arabic + English code-switching (2026-12): same ONNX contract, front end adds English (dizione).
+  # Arabic + English code-switching. Same ONNX contract; the front end adds English (dizione).
   - name: tiny-voca-ar-en
     task: tts
     engine: tiny_voca_cs_onnx

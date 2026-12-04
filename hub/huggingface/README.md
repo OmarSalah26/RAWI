@@ -34,6 +34,7 @@ repository at a pinned commit.
 | Rawi name | Task | Source | License | Notes |
 | --- | --- | --- | --- | --- |
 | `tiny-voca-ar` | Text to speech | [oddadmix/tiny-voca-arabic](https://huggingface.co/oddadmix/tiny-voca-arabic) | Apache-2.0 | 115 MB, MSA, fast on CPU, with the CATT diacritizer |
+| `tiny-voca-ar-en` | Text to speech | [oddadmix/tiny-voca-arabic-code-switching](https://huggingface.co/oddadmix/tiny-voca-arabic-code-switching) | Apache-2.0 | MSA with English words mixed in, two voices |
 | `whisper-turbo` | Speech to text | [deepdml/faster-whisper-large-v3-turbo-ct2](https://huggingface.co/deepdml/faster-whisper-large-v3-turbo-ct2) | MIT | default STT, ungated |
 | `whisper-small` | Speech to text | [Systran/faster-whisper-small](https://huggingface.co/Systran/faster-whisper-small) | MIT | for low-RAM machines |
 | `cohere-ar` | Speech to text | [CohereLabs/cohere-transcribe-arabic-07-2026](https://huggingface.co/CohereLabs/cohere-transcribe-arabic-07-2026) | Apache-2.0 | best Arabic and dialect accuracy; gated, needs `rawi[cohere]` |

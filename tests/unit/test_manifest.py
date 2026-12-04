@@ -16,6 +16,7 @@ def test_builtin_manifest_is_valid() -> None:
         "supertonic-3",
         "tiny-voca-ar-v2",
         "tiny-voca-saudi",
+        "tiny-voca-ar-en",
         "whisper-turbo",
         "whisper-small",
         "whisper-large-v3",
