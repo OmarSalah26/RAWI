@@ -12,7 +12,7 @@ No. The base TTS models (tiny-voca, Supertonic) and every Whisper model run on t
 are fast on modern laptops and Apple Silicon. The PyTorch models (`qwen3-asr`, `cohere-ar`, and
 the F5, Chatterbox, VoxCPM, Kokoro, XTTS, SpeechT5 and OmniVoice voices) use a GPU (CUDA or Apple MPS) if one is available,
 and also work on the CPU, more slowly. `voxcpm2` really wants a GPU. The `mlx` models (`voxtral-tts`,
-`higgs-tts-3`, `fish-s2-pro`, `moss-tts-nano`) run only on a Mac with Apple Silicon.
+`higgs-tts-3`, `fish-s2-pro`) run only on a Mac with Apple Silicon.
 
 ### Do I need an OpenAI or Hugging Face account?
 

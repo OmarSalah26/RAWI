@@ -10,13 +10,11 @@ Voices (manifest ``options``):
 * ``voice``: a preset name passed to the model (Voxtral: ``ar_male``). Rawi voice ids are
   passed as is, so any preset the model knows works.
 * ``ref_audio`` / ``ref_text``: a reference clip (manifest asset) and its transcript, for the
-  cloning models (Higgs, Fish S2, MOSS-TTS-Nano). Per voice: ``ref_audio:<voice>``.
+  cloning models (Higgs, Fish S2). Per voice: ``ref_audio:<voice>``.
 * ``seed``: models that pick a random voice without a reference use a fixed seed by default,
   so every sentence keeps the same voice.
 
-Some models fetch a small companion codec from the Hugging Face Hub on first use
-(MOSS-TTS-Nano: its MOSS audio tokenizer). Licenses vary per model and most are
-non-commercial; see ``rawi show <model>``.
+Licenses vary per model and most are non-commercial; see ``rawi show <model>``.
 
 Per call: ``temperature``, ``max_tokens``, ``seed``.
 """

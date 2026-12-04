@@ -47,7 +47,6 @@ completed as each component lands (see CHANGELOG.md).
   Voxtral TTS (Mistral AI, mlx-community conversion), CC-BY-NC-4.0;
   Higgs TTS 3 (bosonai), Boson research and non-commercial license;
   Fish Audio S2 Pro (mlx-community conversion), Fish Audio research license.
-- MOSS-TTS-Nano (OpenMOSS, mlx-community conversion), Apache-2.0.
 - coqui-tts (idiap), MPL-2.0; omnivoice (k2-fsa), Apache-2.0; mlx-audio (Blaizzy), MIT.
 - Cohere Transcribe Arabic (CohereLabs/cohere-transcribe-arabic-07-2026), Apache-2.0
 - Qwen3-ASR (Qwen/Qwen3-ASR-1.7B-hf), Apache-2.0

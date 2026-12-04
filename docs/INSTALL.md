@@ -59,14 +59,12 @@ uv tool install --force "rawi[omnivoice] @ git+https://github.com/OmarSalah26/RA
 ```
 
 **Apple Silicon only.** `voxtral-tts` (CC-BY-NC), `higgs-tts-3` (Boson research license),
-`fish-s2-pro` (Fish Audio research license) and `moss-tts-nano` (Apache-2.0) run through
+and `fish-s2-pro` (Fish Audio research license) run through
 mlx-audio on a Mac with an M-series chip; they have no CPU path Rawi can use:
 
 ```bash
 uv tool install --force "rawi[mlx] @ git+https://github.com/OmarSalah26/RAWI"
 ```
-
-`moss-tts-nano` downloads its small audio tokenizer from the Hugging Face Hub on first use.
 
 ## Linux
 

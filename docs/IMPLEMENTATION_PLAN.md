@@ -69,8 +69,8 @@
   - New `xtts` engine (`rawi[xtts]`, coqui-tts MPL-2.0): `coqui/XTTS-v2` (`xtts-v2`, built-in speakers) and `NightPrince/Fasih-TTS-V1` (`fasih`, `speaker_latents.pt`, CATT tashkeel), CPML.
   - New `speecht5` engine (`rawi[speecht5]`): `MBZUAI/speecht5_tts_clartts_ar` (`speecht5-ar`, CC-BY-NC-4.0) + `microsoft/speecht5_hifigan` and the `herwoww/arabic_xvector_embeddings` parquet (row 105) as assets.
   - New `omnivoice` engine (`rawi[omnivoice]`): `k2-fsa/OmniVoice` (CC-BY-NC weights), voice-design tag lists as voices.
-  - New `mlx_audio` engine (`rawi[mlx]`, Apple Silicon only; Voxtral and Higgs have no CPU/torch path): `voxtral-tts` (voice `ar_male`), `higgs-tts-3`, `fish-s2-pro`, `moss-tts-nano` (the mlx-community conversion, Apache-2.0; the last three speak in the voice of the Habibi MSA reference clip).
-- Still skipped: Fish Speech S1-mini (gated, older dual-AR arch), KaniTTS (needs NeMo, LFM license), Arabic Spark (custom code; mlx-audio's Spark support for it is unverified), OuteTTS (mlx-audio picks it by repo name and fetches the DAC codec at runtime), MOSS-TTS 8B (too large for the value).
+  - New `mlx_audio` engine (`rawi[mlx]`, Apple Silicon only; Voxtral and Higgs have no CPU/torch path): `voxtral-tts` (4-bit conversion, voice `ar_male`), `higgs-tts-3`, `fish-s2-pro` (the last two speak in the voice of the Habibi MSA reference clip).
+- Still skipped: Fish Speech S1-mini (gated, older dual-AR arch), KaniTTS (needs NeMo, LFM license), Arabic Spark (custom code; mlx-audio's Spark support for it is unverified), OuteTTS (mlx-audio picks it by repo name and fetches the DAC codec at runtime), MOSS-TTS 8B (too large for the value), MOSS-TTS-Nano (added, then removed: its first real CI run on an M-series Mac produced no recognizable Arabic, CER 0.8).
 
 ### 1.2 STT (primary) — `CohereLabs/cohere-transcribe-arabic-07-2026`
 - 2B params, BF16, Conformer encoder-decoder. Apache‑2.0. **Gated** on Hugging Face → user must accept terms and provide `HF_TOKEN`.
