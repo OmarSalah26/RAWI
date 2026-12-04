@@ -19,11 +19,30 @@ from the terminal or any OpenAI-compatible app. No audio leaves your computer.
 
 <div class="rawi-hub">
 <nav class="filters" aria-label="Filter by task">
-  <button type="button" data-filter="all" aria-pressed="true">All · الكل (23)</button>
-  <button type="button" data-filter="tts" aria-pressed="false">Text to speech · نص إلى كلام (16)</button>
+  <button type="button" data-filter="all" aria-pressed="true">All · الكل (35)</button>
+  <button type="button" data-filter="tts" aria-pressed="false">Text to speech · نص إلى كلام (28)</button>
   <button type="button" data-filter="stt" aria-pressed="false">Speech to text · كلام إلى نص (7)</button>
 </nav>
 <div class="grid">
+<article class="card" data-task="tts" id="arabic-f5">
+  <header>
+    <h2><a href="#arabic-f5">arabic-f5</a></h2>
+    <div class="badges"><span class="badge tts">Text to speech</span><span class="badge extra">rawi[f5]</span></div>
+  </header>
+  <p class="desc">Arabic F5-TTS v2: MSA F5-TTS trained on diacritized text (CATT adds tashkeel). Non-commercial research license. Needs rawi[f5].</p>
+  <p class="desc" lang="ar" dir="rtl">Arabic F5-TTS v2: نموذج F5 فصيح مدرب على نصوص مشكولة (يضيف التشكيل تلقائيا)، للاستخدام غير التجاري</p>
+  <div class="chips"><span class="chip">MSA · <bdi lang="ar">الفصحى</bdi></span></div>
+  <dl>
+    <dt>Task · <bdi lang="ar">المهمة</bdi></dt><dd>Text to speech · <bdi lang="ar">تحويل النص إلى كلام</bdi></dd>
+    <dt>Languages</dt><dd>ar</dd>
+    <dt>Size · <bdi lang="ar">الحجم</bdi></dt><dd>5.5 GB</dd>
+    <dt>License · <bdi lang="ar">الترخيص</bdi></dt><dd>Fair-NC-Research</dd>
+    <dt>Source</dt><dd><a href="https://huggingface.co/IbrahimSalah/Arabic-F5-TTS-v2">IbrahimSalah/Arabic-F5-TTS-v2</a> @ <code>9fffcc6</code></dd>
+    <dt>Speed</dt><dd>not measured yet</dd>
+  </dl>
+  <pre><code>uv tool install &quot;rawi[f5] @ git+https://github.com/OmarSalah26/RAWI&quot;
+rawi pull arabic-f5</code></pre>
+</article>
 <article class="card" data-task="tts" id="chatterbox-ar">
   <header>
     <h2><a href="#chatterbox-ar">chatterbox-ar</a></h2>
@@ -42,6 +61,63 @@ from the terminal or any OpenAI-compatible app. No audio leaves your computer.
   </dl>
   <pre><code>uv tool install &quot;rawi[chatterbox] @ git+https://github.com/OmarSalah26/RAWI&quot;
 rawi pull chatterbox-ar</code></pre>
+</article>
+<article class="card" data-task="tts" id="fasih">
+  <header>
+    <h2><a href="#fasih">fasih</a></h2>
+    <div class="badges"><span class="badge tts">Text to speech</span><span class="badge extra">rawi[xtts]</span></div>
+  </header>
+  <p class="desc">Fasih-TTS-V1: professional male MSA voice (fine-tuned XTTS v2), CATT tashkeel. Non-commercial (CPML). Needs rawi[xtts].</p>
+  <p class="desc" lang="ar" dir="rtl">فصيح: صوت رجالي فصيح احترافي (XTTS v2 مضبوط)، يضيف التشكيل تلقائيا، للاستخدام غير التجاري</p>
+  <div class="chips"><span class="chip">MSA · <bdi lang="ar">الفصحى</bdi></span></div>
+  <dl>
+    <dt>Task · <bdi lang="ar">المهمة</bdi></dt><dd>Text to speech · <bdi lang="ar">تحويل النص إلى كلام</bdi></dd>
+    <dt>Languages</dt><dd>ar</dd>
+    <dt>Size · <bdi lang="ar">الحجم</bdi></dt><dd>2.0 GB</dd>
+    <dt>License · <bdi lang="ar">الترخيص</bdi></dt><dd>CPML</dd>
+    <dt>Source</dt><dd><a href="https://huggingface.co/NightPrince/Fasih-TTS-V1">NightPrince/Fasih-TTS-V1</a> @ <code>348f715</code></dd>
+    <dt>Speed</dt><dd>not measured yet</dd>
+  </dl>
+  <pre><code>uv tool install &quot;rawi[xtts] @ git+https://github.com/OmarSalah26/RAWI&quot;
+rawi pull fasih</code></pre>
+</article>
+<article class="card" data-task="tts" id="fish-s2-pro">
+  <header>
+    <h2><a href="#fish-s2-pro">fish-s2-pro</a></h2>
+    <div class="badges"><span class="badge tts">Text to speech</span><span class="badge extra">rawi[mlx]</span></div>
+  </header>
+  <p class="desc">Fish Audio S2 Pro, voice from an MSA reference clip. Apple Silicon only. Fish Audio research license. Needs rawi[mlx].</p>
+  <p class="desc" lang="ar" dir="rtl">Fish Audio S2 Pro، على أجهزة Mac بشريحة Apple فقط، للأبحاث والاستخدام غير التجاري</p>
+  <div class="chips"><span class="chip">MSA · <bdi lang="ar">الفصحى</bdi></span></div>
+  <dl>
+    <dt>Task · <bdi lang="ar">المهمة</bdi></dt><dd>Text to speech · <bdi lang="ar">تحويل النص إلى كلام</bdi></dd>
+    <dt>Languages</dt><dd>ar, en, multilingual</dd>
+    <dt>Size · <bdi lang="ar">الحجم</bdi></dt><dd>11.0 GB</dd>
+    <dt>License · <bdi lang="ar">الترخيص</bdi></dt><dd>Fish-Research</dd>
+    <dt>Source</dt><dd><a href="https://huggingface.co/mlx-community/fish-audio-s2-pro-bf16">mlx-community/fish-audio-s2-pro-bf16</a> @ <code>eccd57b</code></dd>
+    <dt>Speed</dt><dd>not measured yet</dd>
+  </dl>
+  <pre><code>uv tool install &quot;rawi[mlx] @ git+https://github.com/OmarSalah26/RAWI&quot;
+rawi pull fish-s2-pro</code></pre>
+</article>
+<article class="card" data-task="tts" id="habibi">
+  <header>
+    <h2><a href="#habibi">habibi</a></h2>
+    <div class="badges"><span class="badge tts">Text to speech</span><span class="badge extra">rawi[f5]</span></div>
+  </header>
+  <p class="desc">Habibi Unified: one F5-TTS model for MSA and six dialects; the voice picks the dialect. Non-commercial (CC-BY-NC-SA). Needs rawi[f5].</p>
+  <p class="desc" lang="ar" dir="rtl">Habibi الموحد: نموذج واحد لكل اللهجات، اختر اللهجة بالصوت (msa, najdi, uae, egy, irq, mar, alg)</p>
+  <div class="chips"><span class="chip">MSA · <bdi lang="ar">الفصحى</bdi></span><span class="chip">Gulf · <bdi lang="ar">الخليجية</bdi></span><span class="chip">Egyptian · <bdi lang="ar">المصرية</bdi></span><span class="chip">iraqi · <bdi lang="ar">iraqi</bdi></span><span class="chip">Maghrebi · <bdi lang="ar">المغاربية</bdi></span></div>
+  <dl>
+    <dt>Task · <bdi lang="ar">المهمة</bdi></dt><dd>Text to speech · <bdi lang="ar">تحويل النص إلى كلام</bdi></dd>
+    <dt>Languages</dt><dd>ar</dd>
+    <dt>Size · <bdi lang="ar">الحجم</bdi></dt><dd>1.4 GB</dd>
+    <dt>License · <bdi lang="ar">الترخيص</bdi></dt><dd>CC-BY-NC-SA-4.0</dd>
+    <dt>Source</dt><dd><a href="https://huggingface.co/SWivid/Habibi-TTS">SWivid/Habibi-TTS</a> @ <code>3ad11a1</code></dd>
+    <dt>Speed</dt><dd>not measured yet</dd>
+  </dl>
+  <pre><code>uv tool install &quot;rawi[f5] @ git+https://github.com/OmarSalah26/RAWI&quot;
+rawi pull habibi</code></pre>
 </article>
 <article class="card" data-task="tts" id="habibi-alg">
   <header>
@@ -138,6 +214,63 @@ rawi pull habibi-mar</code></pre>
   <pre><code>uv tool install &quot;rawi[f5] @ git+https://github.com/OmarSalah26/RAWI&quot;
 rawi pull habibi-msa</code></pre>
 </article>
+<article class="card" data-task="tts" id="habibi-sau">
+  <header>
+    <h2><a href="#habibi-sau">habibi-sau</a></h2>
+    <div class="badges"><span class="badge tts">Text to speech</span><span class="badge extra">rawi[f5]</span></div>
+  </header>
+  <p class="desc">Habibi: F5-TTS model specialized in Saudi Arabic (Najdi, Hijazi, Gulf voices). Non-commercial (CC-BY-NC-SA). Needs rawi[f5].</p>
+  <p class="desc" lang="ar" dir="rtl">Habibi: نموذج متخصص في اللهجات السعودية (نجدي، حجازي، خليجي)</p>
+  <div class="chips"><span class="chip">Gulf · <bdi lang="ar">الخليجية</bdi></span></div>
+  <dl>
+    <dt>Task · <bdi lang="ar">المهمة</bdi></dt><dd>Text to speech · <bdi lang="ar">تحويل النص إلى كلام</bdi></dd>
+    <dt>Languages</dt><dd>ar</dd>
+    <dt>Size · <bdi lang="ar">الحجم</bdi></dt><dd>1.4 GB</dd>
+    <dt>License · <bdi lang="ar">الترخيص</bdi></dt><dd>CC-BY-NC-SA-4.0</dd>
+    <dt>Source</dt><dd><a href="https://huggingface.co/SWivid/Habibi-TTS">SWivid/Habibi-TTS</a> @ <code>3ad11a1</code></dd>
+    <dt>Speed</dt><dd>not measured yet</dd>
+  </dl>
+  <pre><code>uv tool install &quot;rawi[f5] @ git+https://github.com/OmarSalah26/RAWI&quot;
+rawi pull habibi-sau</code></pre>
+</article>
+<article class="card" data-task="tts" id="habibi-uae">
+  <header>
+    <h2><a href="#habibi-uae">habibi-uae</a></h2>
+    <div class="badges"><span class="badge tts">Text to speech</span><span class="badge extra">rawi[f5]</span></div>
+  </header>
+  <p class="desc">Habibi: F5-TTS model specialized in Emirati Arabic. Non-commercial (CC-BY-NC-SA). Needs rawi[f5].</p>
+  <p class="desc" lang="ar" dir="rtl">Habibi: نموذج متخصص في اللهجة الإماراتية</p>
+  <div class="chips"><span class="chip">Gulf · <bdi lang="ar">الخليجية</bdi></span></div>
+  <dl>
+    <dt>Task · <bdi lang="ar">المهمة</bdi></dt><dd>Text to speech · <bdi lang="ar">تحويل النص إلى كلام</bdi></dd>
+    <dt>Languages</dt><dd>ar</dd>
+    <dt>Size · <bdi lang="ar">الحجم</bdi></dt><dd>1.4 GB</dd>
+    <dt>License · <bdi lang="ar">الترخيص</bdi></dt><dd>CC-BY-NC-SA-4.0</dd>
+    <dt>Source</dt><dd><a href="https://huggingface.co/SWivid/Habibi-TTS">SWivid/Habibi-TTS</a> @ <code>3ad11a1</code></dd>
+    <dt>Speed</dt><dd>not measured yet</dd>
+  </dl>
+  <pre><code>uv tool install &quot;rawi[f5] @ git+https://github.com/OmarSalah26/RAWI&quot;
+rawi pull habibi-uae</code></pre>
+</article>
+<article class="card" data-task="tts" id="higgs-tts-3">
+  <header>
+    <h2><a href="#higgs-tts-3">higgs-tts-3</a></h2>
+    <div class="badges"><span class="badge tts">Text to speech</span><span class="badge extra">rawi[mlx]</span></div>
+  </header>
+  <p class="desc">Boson AI Higgs Audio TTS 3 (4B), voice from an MSA reference clip. Apple Silicon only. Research/non-commercial license. Needs rawi[mlx].</p>
+  <p class="desc" lang="ar" dir="rtl">Higgs Audio TTS 3 من Boson AI، على أجهزة Mac بشريحة Apple فقط، للأبحاث والاستخدام غير التجاري</p>
+  <div class="chips"><span class="chip">MSA · <bdi lang="ar">الفصحى</bdi></span></div>
+  <dl>
+    <dt>Task · <bdi lang="ar">المهمة</bdi></dt><dd>Text to speech · <bdi lang="ar">تحويل النص إلى كلام</bdi></dd>
+    <dt>Languages</dt><dd>ar, en, multilingual</dd>
+    <dt>Size · <bdi lang="ar">الحجم</bdi></dt><dd>9.3 GB</dd>
+    <dt>License · <bdi lang="ar">الترخيص</bdi></dt><dd>Boson-NC</dd>
+    <dt>Source</dt><dd><a href="https://huggingface.co/bosonai/higgs-tts-3-4b">bosonai/higgs-tts-3-4b</a> @ <code>239f63f</code></dd>
+    <dt>Speed</dt><dd>not measured yet</dd>
+  </dl>
+  <pre><code>uv tool install &quot;rawi[mlx] @ git+https://github.com/OmarSalah26/RAWI&quot;
+rawi pull higgs-tts-3</code></pre>
+</article>
 <article class="card" data-task="tts" id="lahgtna">
   <header>
     <h2><a href="#lahgtna">lahgtna</a></h2>
@@ -176,6 +309,25 @@ rawi pull lahgtna</code></pre>
   <pre><code>uv tool install &quot;rawi[chatterbox] @ git+https://github.com/OmarSalah26/RAWI&quot;
 rawi pull lahgtna-v0</code></pre>
 </article>
+<article class="card" data-task="tts" id="moss-tts-nano">
+  <header>
+    <h2><a href="#moss-tts-nano">moss-tts-nano</a></h2>
+    <div class="badges"><span class="badge tts">Text to speech</span><span class="badge extra">rawi[mlx]</span></div>
+  </header>
+  <p class="desc">MOSS-TTS-Nano 100M, voice from an MSA reference clip. Apple Silicon only. Needs rawi[mlx].</p>
+  <p class="desc" lang="ar" dir="rtl">MOSS-TTS-Nano: نموذج صغير (100 مليون معامل)، على أجهزة Mac بشريحة Apple فقط</p>
+  <div class="chips"><span class="chip">MSA · <bdi lang="ar">الفصحى</bdi></span></div>
+  <dl>
+    <dt>Task · <bdi lang="ar">المهمة</bdi></dt><dd>Text to speech · <bdi lang="ar">تحويل النص إلى كلام</bdi></dd>
+    <dt>Languages</dt><dd>ar, en, multilingual</dd>
+    <dt>Size · <bdi lang="ar">الحجم</bdi></dt><dd>290 MB</dd>
+    <dt>License · <bdi lang="ar">الترخيص</bdi></dt><dd>Apache-2.0</dd>
+    <dt>Source</dt><dd><a href="https://huggingface.co/mlx-community/MOSS-TTS-Nano-100M">mlx-community/MOSS-TTS-Nano-100M</a> @ <code>229a9c5</code></dd>
+    <dt>Speed</dt><dd>not measured yet</dd>
+  </dl>
+  <pre><code>uv tool install &quot;rawi[mlx] @ git+https://github.com/OmarSalah26/RAWI&quot;
+rawi pull moss-tts-nano</code></pre>
+</article>
 <article class="card" data-task="tts" id="nabra">
   <header>
     <h2><a href="#nabra">nabra</a></h2>
@@ -195,6 +347,25 @@ rawi pull lahgtna-v0</code></pre>
   <pre><code>uv tool install &quot;rawi[kokoro] @ git+https://github.com/OmarSalah26/RAWI&quot;
 rawi pull nabra</code></pre>
 </article>
+<article class="card" data-task="tts" id="omnivoice">
+  <header>
+    <h2><a href="#omnivoice">omnivoice</a></h2>
+    <div class="badges"><span class="badge tts">Text to speech</span><span class="badge extra">rawi[omnivoice]</span></div>
+  </header>
+  <p class="desc">OmniVoice: 600+ language TTS that designs the voice from a short description. Non-commercial weights. Needs rawi[omnivoice].</p>
+  <p class="desc" lang="ar" dir="rtl">OmniVoice: نموذج لأكثر من 600 لغة يصمم الصوت من وصف قصير، للاستخدام غير التجاري</p>
+  <div class="chips"><span class="chip">MSA · <bdi lang="ar">الفصحى</bdi></span></div>
+  <dl>
+    <dt>Task · <bdi lang="ar">المهمة</bdi></dt><dd>Text to speech · <bdi lang="ar">تحويل النص إلى كلام</bdi></dd>
+    <dt>Languages</dt><dd>ar, en, multilingual</dd>
+    <dt>Size · <bdi lang="ar">الحجم</bdi></dt><dd>3.3 GB</dd>
+    <dt>License · <bdi lang="ar">الترخيص</bdi></dt><dd>CC-BY-NC-4.0</dd>
+    <dt>Source</dt><dd><a href="https://huggingface.co/k2-fsa/OmniVoice">k2-fsa/OmniVoice</a> @ <code>3fc979d</code></dd>
+    <dt>Speed</dt><dd>not measured yet</dd>
+  </dl>
+  <pre><code>uv tool install &quot;rawi[omnivoice] @ git+https://github.com/OmarSalah26/RAWI&quot;
+rawi pull omnivoice</code></pre>
+</article>
 <article class="card" data-task="tts" id="silma-tts">
   <header>
     <h2><a href="#silma-tts">silma-tts</a></h2>
@@ -213,6 +384,25 @@ rawi pull nabra</code></pre>
   </dl>
   <pre><code>uv tool install &quot;rawi[f5] @ git+https://github.com/OmarSalah26/RAWI&quot;
 rawi pull silma-tts</code></pre>
+</article>
+<article class="card" data-task="tts" id="speecht5-ar">
+  <header>
+    <h2><a href="#speecht5-ar">speecht5-ar</a></h2>
+    <div class="badges"><span class="badge tts">Text to speech</span><span class="badge extra">rawi[speecht5]</span></div>
+  </header>
+  <p class="desc">SpeechT5 fine-tuned on ClArTTS: small Classical Arabic TTS, one male voice, 16 kHz. Non-commercial (CC-BY-NC). Needs rawi[speecht5].</p>
+  <p class="desc" lang="ar" dir="rtl">SpeechT5 ClArTTS: نموذج صغير للعربية الفصحى الكلاسيكية بصوت رجالي، للاستخدام غير التجاري</p>
+  <div class="chips"><span class="chip">MSA · <bdi lang="ar">الفصحى</bdi></span></div>
+  <dl>
+    <dt>Task · <bdi lang="ar">المهمة</bdi></dt><dd>Text to speech · <bdi lang="ar">تحويل النص إلى كلام</bdi></dd>
+    <dt>Languages</dt><dd>ar</dd>
+    <dt>Size · <bdi lang="ar">الحجم</bdi></dt><dd>610 MB</dd>
+    <dt>License · <bdi lang="ar">الترخيص</bdi></dt><dd>CC-BY-NC-4.0</dd>
+    <dt>Source</dt><dd><a href="https://huggingface.co/MBZUAI/speecht5_tts_clartts_ar">MBZUAI/speecht5_tts_clartts_ar</a> @ <code>7343bf8</code></dd>
+    <dt>Speed</dt><dd>not measured yet</dd>
+  </dl>
+  <pre><code>uv tool install &quot;rawi[speecht5] @ git+https://github.com/OmarSalah26/RAWI&quot;
+rawi pull speecht5-ar</code></pre>
 </article>
 <article class="card" data-task="tts" id="supertonic-3">
   <header>
@@ -322,6 +512,44 @@ rawi pull silma-tts</code></pre>
   </dl>
   <pre><code>uv tool install &quot;rawi[voxcpm] @ git+https://github.com/OmarSalah26/RAWI&quot;
 rawi pull voxcpm2</code></pre>
+</article>
+<article class="card" data-task="tts" id="voxtral-tts">
+  <header>
+    <h2><a href="#voxtral-tts">voxtral-tts</a></h2>
+    <div class="badges"><span class="badge tts">Text to speech</span><span class="badge extra">rawi[mlx]</span></div>
+  </header>
+  <p class="desc">Mistral Voxtral TTS 4B with its Arabic male voice. Apple Silicon only. Non-commercial (CC-BY-NC). Needs rawi[mlx].</p>
+  <p class="desc" lang="ar" dir="rtl">Voxtral TTS من Mistral بصوت عربي رجالي، على أجهزة Mac بشريحة Apple فقط، للاستخدام غير التجاري</p>
+  <div class="chips"><span class="chip">MSA · <bdi lang="ar">الفصحى</bdi></span></div>
+  <dl>
+    <dt>Task · <bdi lang="ar">المهمة</bdi></dt><dd>Text to speech · <bdi lang="ar">تحويل النص إلى كلام</bdi></dd>
+    <dt>Languages</dt><dd>ar, en, fr, es, de, it, pt, nl, hi</dd>
+    <dt>Size · <bdi lang="ar">الحجم</bdi></dt><dd>8.0 GB</dd>
+    <dt>License · <bdi lang="ar">الترخيص</bdi></dt><dd>CC-BY-NC-4.0</dd>
+    <dt>Source</dt><dd><a href="https://huggingface.co/mlx-community/Voxtral-4B-TTS-2603-mlx-bf16">mlx-community/Voxtral-4B-TTS-2603-mlx-bf16</a> @ <code>dd85c02</code></dd>
+    <dt>Speed</dt><dd>not measured yet</dd>
+  </dl>
+  <pre><code>uv tool install &quot;rawi[mlx] @ git+https://github.com/OmarSalah26/RAWI&quot;
+rawi pull voxtral-tts</code></pre>
+</article>
+<article class="card" data-task="tts" id="xtts-v2">
+  <header>
+    <h2><a href="#xtts-v2">xtts-v2</a></h2>
+    <div class="badges"><span class="badge tts">Text to speech</span><span class="badge extra">rawi[xtts]</span></div>
+  </header>
+  <p class="desc">Coqui XTTS v2: multilingual TTS with built-in speakers. Non-commercial (CPML). Needs rawi[xtts].</p>
+  <p class="desc" lang="ar" dir="rtl">XTTS v2: نموذج متعدد اللغات من Coqui مع أصوات جاهزة، للاستخدام غير التجاري</p>
+  <div class="chips"><span class="chip">MSA · <bdi lang="ar">الفصحى</bdi></span></div>
+  <dl>
+    <dt>Task · <bdi lang="ar">المهمة</bdi></dt><dd>Text to speech · <bdi lang="ar">تحويل النص إلى كلام</bdi></dd>
+    <dt>Languages</dt><dd>ar, en, fr, es, de, it, pt, pl, tr, ru, nl, cs, zh, ja, hu, ko, hi</dd>
+    <dt>Size · <bdi lang="ar">الحجم</bdi></dt><dd>1.9 GB</dd>
+    <dt>License · <bdi lang="ar">الترخيص</bdi></dt><dd>CPML</dd>
+    <dt>Source</dt><dd><a href="https://huggingface.co/coqui/XTTS-v2">coqui/XTTS-v2</a> @ <code>6c2b0d7</code></dd>
+    <dt>Speed</dt><dd>not measured yet</dd>
+  </dl>
+  <pre><code>uv tool install &quot;rawi[xtts] @ git+https://github.com/OmarSalah26/RAWI&quot;
+rawi pull xtts-v2</code></pre>
 </article>
 <article class="card" data-task="stt" id="cohere-ar">
   <header>
@@ -453,7 +681,7 @@ rawi pull qwen3-asr</code></pre>
   <pre><code>rawi pull whisper-turbo</code></pre>
 </article>
 </div>
-<p class="hub-footer">23 models · generated from
+<p class="hub-footer">35 models · generated from
 <a href="https://github.com/OmarSalah26/RAWI/blob/main/src/rawi/registry/models.yaml">models.yaml</a> by Rawi 0.0.1 ·
 <a href="../../models.json">models.json</a> · <a href="../contributing/adding-a-model/">Add a model</a><br>
 Audio generated by text-to-speech models is synthetic; tell your listeners.</p>
