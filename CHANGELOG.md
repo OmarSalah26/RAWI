@@ -5,6 +5,14 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### README
+- New poster banner (`docs/assets/rawi-poster.svg`) in the docs-site palette, with badges and
+  quick links.
+- Step-by-step installation (requirements, macOS/Linux, verify, first model, extras, update and
+  uninstall), a "How it works" diagram, and the Arabic section now has install steps too.
+- Model table split into base-install TTS, optional-extra TTS and STT; removed rows that were
+  listed twice.
+
 ### Streaming TTS for every model
 - `/v1/audio/speech` streams on request for every TTS model; non-streaming stays the default.
   `"stream": true` sends raw audio by chunked transfer (`wav`, `pcm`, and now `mp3` and `aac`).
