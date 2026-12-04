@@ -940,6 +940,26 @@ models:
     description_ar: "نموذج Qwen3-ASR للتعرف على الكلام، أدق من Whisper في العربية ولا يحتاج إلى رمز دخول"
     description_en: "Qwen3-ASR 1.7B: more accurate than Whisper on Arabic, ungated. Needs rawi[qwen]."
 
+  # #1 on the Open Universal Arabic ASR Leaderboard (avg WER 19.35). Non-commercial license.
+  # A Cohere Transcribe Arabic fine-tune with a CTC head; its decoder is the repo's own
+  # modeling_hybrid.py (trust_remote_code), pinned to this commit and loaded from disk.
+  - name: sirocco-asr
+    task: stt
+    engine: sirocco_asr
+    repo: AI71ai/Sirocco-ASR-v1
+    revision: 9a34ecf21fbd3ca9bf699a338d03189c7eb1f5c2   # verified 2026-12-04
+    files: ["config.json", "generation_config.json", "processor_config.json", "tokenizer.json",
+            "tokenizer_config.json", "modeling_hybrid.py", "model.safetensors", "LICENSE"]
+    dialects: [msa, gulf, egyptian, levantine, maghrebi, yemeni, iraqi]
+    languages: [ar]
+    sample_rate: 16000
+    size_mb: 4070
+    license: CC-BY-NC-4.0
+    gated: false
+    requires_extra: sirocco
+    description_ar: "أدق نموذج مفتوح للتعرف على الكلام العربي ولهجاته، بعلامات الترقيم (للاستخدام غير التجاري فقط)"
+    description_en: "Sirocco-ASR-v1 (AI71): most accurate open Arabic ASR, MSA + six dialect groups, punctuated. Non-commercial (CC-BY-NC). Needs rawi[sirocco]."
+
   # Found on Hugging Face (2026-12-03): oddadmix/whisper-large-v3-arabic-dialectal-v2 in CT2 format.
   - name: whisper-dialectal
     task: stt

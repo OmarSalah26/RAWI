@@ -34,6 +34,7 @@ especially commercially.
 | `chatterbox-ar` | [ResembleAI/chatterbox](https://huggingface.co/ResembleAI/chatterbox), Resemble AI | MIT |
 | `lahgtna`, `lahgtna-v0` | [oddadmix/lahgtna-chatterbox-v1](https://huggingface.co/oddadmix/lahgtna-chatterbox-v1), [v0](https://huggingface.co/oddadmix/lahgtna-chatterbox-v0) | MIT |
 | `voxcpm2` | [openbmb/VoxCPM2](https://huggingface.co/openbmb/VoxCPM2), OpenBMB | Apache-2.0 |
+| `sirocco-asr` | [AI71ai/Sirocco-ASR-v1](https://huggingface.co/AI71ai/Sirocco-ASR-v1), AI71, fine-tuned from Cohere Transcribe Arabic | **CC-BY-NC-4.0** (non-commercial) |
 | `cohere-ar` | [CohereLabs/cohere-transcribe-arabic-07-2026](https://huggingface.co/CohereLabs/cohere-transcribe-arabic-07-2026) | Apache-2.0 (gated) |
 
 ## Bundled third-party code

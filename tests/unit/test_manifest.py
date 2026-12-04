@@ -45,6 +45,7 @@ def test_builtin_manifest_is_valid() -> None:
         "whisper-medium",
         "cohere-ar",
         "qwen3-asr",
+        "sirocco-asr",
         "whisper-dialectal",
     ]
     assert m.default_tts == "tiny-voca-ar"

@@ -25,6 +25,7 @@ ENGINES: dict[str, str] = {
     "faster_whisper": "rawi.engines.stt.faster_whisper:FasterWhisperEngine",
     "cohere_asr": "rawi.engines.stt.cohere:CohereAsrEngine",
     "qwen3_asr": "rawi.engines.stt.qwen3:Qwen3AsrEngine",
+    "sirocco_asr": "rawi.engines.stt.sirocco:SiroccoAsrEngine",
 }
 
 

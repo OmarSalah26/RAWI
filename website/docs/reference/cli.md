@@ -77,7 +77,7 @@ rawi pull tiny-voca-ar:main          # latest commit instead of the pinned one
 HF_TOKEN=hf_... rawi pull cohere-ar  # gated model
 ```
 
-Pulling a model that needs an optional extra (`cohere-ar`, `qwen3-asr`) fails with the install
+Pulling a model that needs an optional extra (`cohere-ar`, `qwen3-asr`, `sirocco-asr`) fails with the install
 command if the extra is missing. Pulling again re-checks the files and is quick when nothing
 changed.
 
