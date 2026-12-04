@@ -21,6 +21,21 @@ All notable changes to this project are documented here. The format follows
 - Closed/API-only Arena models are listed as not addable in the plan (§1.1d).
 - Plan change: Kokoro/espeak-ng (GPL) and cloning-based F5 models, skipped in §1.1c, are now in,
   each behind an optional extra.
+### Documentation on GitHub Pages
+- The model hub deploy (`hub.yml`) now also builds the MkDocs site from `website/` and publishes
+  it at https://omarsalah26.github.io/RAWI/docs/. The hub page links to it, and the README's
+  documentation links point there.
+### Models
+- New TTS model `tiny-voca-ar-en` (`oddadmix/tiny-voca-arabic-code-switching`, Apache-2.0,
+  ~115 MB): Modern Standard Arabic with English words mixed in (`اجتماع الـ team على Zoom`),
+  voices `arcs_male` (default) and `arcs_female`.
+- New engine `tiny_voca_cs_onnx` (`TinyVocaCodeSwitchEngine`): same ONNX contract as tiny-voca,
+  with the model's code-switching front end. English is read by dizione, the article written
+  `الـ` before an English word is kept, and digits inside English names (`iPhone 15`) stay English.
+- `TinyVocaEngine` gets a `front_end` module attribute and a `_configure_front_end()` hook.
+- Vendored `dizione` (English phonemizer, NumPy only) and the model's `text.py` in
+  `src/rawi/vendor/`; `scripts/vendor_tiny_voca_cs.py` re-vendors them at a pinned commit and
+  checks the front-end fingerprint against `onnx/model.json`.
 
 ### README
 - Rewritten for the current release: features, install with the `qwen`/`cohere`/`all` extras,
@@ -46,6 +61,17 @@ All notable changes to this project are documented here. The format follows
 - The hub uses plain Python string templates (no Jinja dependency).
 - The Hugging Face organization is not created by this PR: creating it and enabling GitHub Pages
   are repository-owner steps (see the PR).
+
+### Documentation website
+- New MkDocs (Material) site in `website/`: home page, installation (macOS with uv/Homebrew,
+  pipx, Linux, Docker, the `cohere`/`qwen` extras and `HF_TOKEN`), quick start, guides (text to
+  speech, speech to text, server, Docker, Open WebUI, OpenAI SDKs and other clients), reference
+  (CLI, HTTP API, model catalog, configuration, errors), architecture, contributing (development
+  setup, adding a model), troubleshooting, FAQ, synthetic-voice disclosure, licenses, and Arabic
+  pages (overview, install and quick start, models). Commands and fields checked against
+  `src/rawi/cli.py`, `config.py`, `server/` and `models.yaml`.
+- `.github/workflows/docs-site.yml` builds the site with `mkdocs build --strict` on PRs.
+
 ### Leaderboard models
 - New STT models on the existing faster-whisper engine, picked from the Open Universal Arabic ASR
   Leaderboard: `whisper-large-v3` (`Systran/faster-whisper-large-v3`, avg WER 36.86 vs 40.05 for

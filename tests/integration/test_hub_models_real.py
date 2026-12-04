@@ -1,5 +1,5 @@
 """Real downloads of the second batch of Hugging Face models (tiny-voca v2.1, Saudi tiny-voca,
-dialectal Whisper), each checked with a TTS → STT round trip.
+dialectal Whisper, code-switching tiny-voca), each checked with a TTS → STT round trip.
 
 Run with: uv run pytest -m slow tests/integration/test_hub_models_real.py
 """
@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import pytest
 
-from rawi.engines.base import STTEngine
+from rawi.engines.base import STTEngine, TTSEngine
 from rawi.engines.factory import create_engine
 from rawi.engines.tts.tiny_voca import TinyVocaEngine
 from rawi.registry.manifest import Registry
@@ -72,3 +72,19 @@ def test_whisper_dialectal_round_trip(store: Store) -> None:
     score = cer(SENTENCE, text)
     print(f"tiny-voca-ar → whisper-dialectal: {text!r} CER={score:.3f}")
     assert score < 0.3, (text, score)
+
+
+CS_SENTENCE = "اجتماع الـ team سيكون غدا على Zoom."
+
+
+def test_code_switching_round_trip(store: Store, whisper: STTEngine) -> None:
+    local = store.pull(Registry.load().get("tiny-voca-ar-en"))
+    tts = create_engine(local.spec, local.path, "auto")
+    assert isinstance(tts, TTSEngine)
+    tts.load()
+    for voice in ("arcs_male", "arcs_female"):
+        result = tts.synthesize(CS_SENTENCE, voice=voice)
+        assert result.warnings == [] and result.duration_s > 1.0
+        text = whisper.transcribe(result.audio, result.sample_rate).text  # mixed: no language
+        print(f"tiny-voca-ar-en/{voice} → whisper-turbo: {text!r}")
+        assert "zoom" in text.lower() or "زوم" in text, (voice, text)

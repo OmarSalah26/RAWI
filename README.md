@@ -7,7 +7,7 @@ OpenAI client can call by changing one URL.
 
 Everything runs locally. No text or audio leaves your computer, and there is no account to create.
 
-[English](#quick-start) · [العربية](#راوي-بالعربية) · [Documentation](https://github.com/OmarSalah26/RAWI/tree/rawi-documentation/website/docs) · [Model hub](https://omarsalah26.github.io/RAWI/)
+[English](#quick-start) · [العربية](#راوي-بالعربية) · [Documentation](https://omarsalah26.github.io/RAWI/docs/) · [Model hub](https://omarsalah26.github.io/RAWI/)
 
 > **Status:** v0.0.1, pre-release. Not on PyPI yet, so you install it from GitHub. The CLI and
 > the OpenAI-compatible API are working; options may still grow.
@@ -78,6 +78,7 @@ Other commands: `rawi models available` (every model), `rawi list` (downloaded),
 | `tiny-voca-ar` ★ | TTS | 115 MB | Small, fast MSA voice on the CPU (24 kHz) |
 | `tiny-voca-ar-v2` | TTS | 110 MB | Eight MSA voices in four styles: assistant, news, story, promo |
 | `tiny-voca-saudi` | TTS | 110 MB | Saudi (Gulf) male voice, reads without MSA case endings |
+| `tiny-voca-ar-en` | TTS | 115 MB | MSA with English words mixed in (`اجتماع الـ team على Zoom`), male + female voices |
 | `supertonic-3` | TTS | 400 MB | Ten preset voices (`M1`-`M5`, `F1`-`F5`), 44.1 kHz; OpenRAIL-M |
 | `chatterbox-ar` | TTS | 3.2 GB | Chatterbox Multilingual V3, 23 languages; needs `rawi[chatterbox]` |
 | `lahgtna` | TTS | 3.2 GB | Arabic dialects (Egypt, Gulf, Maghreb, Iraq, Levant, Sudan); `rawi[chatterbox]` |
@@ -151,7 +152,7 @@ Images `ghcr.io/omarsalah26/rawi:latest` and `:cohere` are published for `linux/
 
 | | |
 | --- | --- |
-| [Documentation website](https://github.com/OmarSalah26/RAWI/tree/rawi-documentation/website/docs) | Full guides and reference (MkDocs source on the `rawi-documentation` branch) |
+| [Documentation website](https://omarsalah26.github.io/RAWI/docs/) | Full guides and reference (source in `website/`) |
 | [docs/INSTALL.md](docs/INSTALL.md) | macOS, Linux, Docker, extras |
 | [docs/API.md](docs/API.md) | HTTP API: every route, field and error code |
 | [docs/MODELS.md](docs/MODELS.md) | Adding a model |
@@ -211,6 +212,7 @@ rawi serve
 | `tiny-voca-ar` ★ | نص إلى كلام | 115 MB | فصحى، صغير وسريع |
 | `tiny-voca-ar-v2` | نص إلى كلام | 110 MB | ثمانية أصوات فصحى: مساعد، أخبار، قصص، إعلانات |
 | `tiny-voca-saudi` | نص إلى كلام | 110 MB | صوت سعودي |
+| `tiny-voca-ar-en` | نص إلى كلام | 115 MB | فصحى مع كلمات إنجليزية، صوتا رجل وامرأة |
 | `supertonic-3` | نص إلى كلام | 400 MB | عشرة أصوات جاهزة بجودة 44.1 kHz |
 | `chatterbox-ar` | نص إلى كلام | 3.2 GB | Chatterbox متعدد اللغات (V3)، يتطلب `rawi[chatterbox]` |
 | `lahgtna` | نص إلى كلام | 3.2 GB | لهجتنا: لهجات عربية (مصرية، خليجية، مغاربية، عراقية، شامية، سودانية) |
@@ -228,7 +230,7 @@ rawi serve
 | `cohere-ar` | كلام إلى نص | 4.1 GB | الأدق في العربية ولهجاتها، يتطلب `rawi[cohere]` وقبول الشروط |
 
 ★ النموذج الافتراضي لمهمته. الدليل الكامل في
-[موقع التوثيق](https://github.com/OmarSalah26/RAWI/tree/rawi-documentation/website/docs/ar).
+[موقع التوثيق](https://omarsalah26.github.io/RAWI/docs/ar/).
 
 ### تنبيه الصوت الاصطناعي
 

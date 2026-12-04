@@ -9,6 +9,7 @@ Engines today:
 | Engine | Task | Runs | Extra |
 | --- | --- | --- | --- |
 | `tiny_voca_onnx` | TTS | tiny-voca-arabic ONNX exports (CATT diacritizer + phonemizer) | |
+| `tiny_voca_cs_onnx` | TTS | tiny-voca code-switching ONNX exports (CATT + MSA rules for Arabic, dizione for English; needs the repo's `phonemizer/` files) | |
 | `faster_whisper` | STT | any CTranslate2 Whisper conversion (`*-ct2`, `Systran/faster-whisper-*`) | |
 | `cohere_asr` | STT | Cohere Transcribe checkpoints (transformers) | `cohere` |
 | `supertonic_onnx` | TTS | Supertonic 3 ONNX graphs | |

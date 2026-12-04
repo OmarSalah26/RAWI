@@ -14,6 +14,11 @@ completed as each component lands (see CHANGELOG.md).
   Front-end code vendored in src/rawi/vendor/tiny_voca_ar/ (see vendor/README.md).
 - tiny-voca-arabic v2.1 (oddadmix/tiny-voca-arabic-v2.1), Apache-2.0
 - tiny-voca-arabic Saudi (Messam174/tiny-voca-arabic-TTS-saudi), Apache-2.0
+- tiny-voca-arabic code-switching (oddadmix/tiny-voca-arabic-code-switching), Apache-2.0
+  Front-end code vendored in src/rawi/vendor/tiny_voca_cs/ (see vendor/README.md).
+- dizione English phonemizer (n4ze3m/dizione), Apache-2.0, by Muhammed Nazeem.
+  Code vendored in src/rawi/vendor/dizione/; its data (CMUdict-derived, license in the model
+  repo's phonemizer/LICENSE.cmudict, pulled with the model) is downloaded by `rawi pull`.
 - CATT Arabic diacritizer (abjadai/catt, catt-tashkeel 1.0.2), Apache-2.0
   Copyright Faris Alasmary / Abjad AI.
   Code vendored in src/rawi/vendor/catt_tashkeel/; weights downloaded by `rawi pull`.
