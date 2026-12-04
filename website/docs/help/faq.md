@@ -8,9 +8,10 @@ and Rawi itself collects no telemetry.
 
 ### Do I need a GPU?
 
-No. Every TTS model and every Whisper model runs on the CPU, and they are fast on modern laptops
-and Apple Silicon. `qwen3-asr` and `cohere-ar` use a GPU (CUDA or Apple MPS) if one is available,
-and also work on the CPU, more slowly.
+No. The base TTS models (tiny-voca, Supertonic) and every Whisper model run on the CPU, and they
+are fast on modern laptops and Apple Silicon. The PyTorch models (`qwen3-asr`, `cohere-ar`, and
+the F5, Chatterbox, VoxCPM and Kokoro voices) use a GPU (CUDA or Apple MPS) if one is available,
+and also work on the CPU, more slowly. `voxcpm2` really wants a GPU.
 
 ### Do I need an OpenAI or Hugging Face account?
 
@@ -25,19 +26,26 @@ the two pair well: Ollama for the LLM, Rawi for the voice, Open WebUI on top.
 
 ### Which dialects are supported?
 
-- **Text to speech**: Modern Standard Arabic (`tiny-voca-ar`, `tiny-voca-ar-v2`,
-  `supertonic-3`) and Saudi Gulf Arabic (`tiny-voca-saudi`).
+- **Text to speech**: Modern Standard Arabic (`tiny-voca-ar`, `tiny-voca-ar-v2`, `supertonic-3`,
+  `nabra`, `silma-tts`, `chatterbox-ar`, `voxcpm2`, `habibi-msa`), Arabic mixed with English
+  (`tiny-voca-ar-en`), Saudi (`tiny-voca-saudi`), Egyptian (`habibi-egy`), Iraqi (`habibi-irq`),
+  Moroccan (`habibi-mar`), Algerian (`habibi-alg`), and many dialects in one model (`lahgtna`).
 - **Speech to text**: all models handle MSA. For dialects, use `whisper-dialectal` (13 dialects),
   `cohere-ar` (Gulf, Egyptian, Levantine, Maghrebi) or `qwen3-asr`.
 
 ### Can I clone a voice?
 
-No. Rawi offers each model's preset voices only, and voice cloning is not planned for v1.
+No. Rawi offers each model's built-in voices only. Some engines (F5, Chatterbox) can clone a
+voice from a reference recording, but Rawi uses only the reference clip each model ships with and
+doesn't accept your own recordings. VoxCPM 2 *designs* a new voice from a text description, which
+is not a copy of a real person.
 
 ### Can I use the audio commercially?
 
 That depends on the model's license, not on Rawi (which is Apache-2.0). tiny-voca models are
-Apache-2.0; `supertonic-3` is OpenRAIL-M, which permits commercial use with use restrictions.
+Apache-2.0, Chatterbox and Lahgtna are MIT, and SILMA, Habibi, VoxCPM 2 and Nabra are Apache-2.0;
+`supertonic-3` is OpenRAIL-M, which permits commercial use with use restrictions. The `kokoro`
+extra installs espeak-ng (GPL-3.0).
 Check the model page linked in the [catalog](../reference/models.md). In all cases, disclose that
 the voice is synthetic.
 
@@ -47,9 +55,10 @@ No. Transcription stays in the spoken language. `/v1/audio/translations` returns
 
 ### Can I use English or other languages?
 
-Whisper and Qwen3 transcribe many languages; set `--language` or use `auto`. For speech, the
-tiny-voca models read Arabic only. `supertonic-3` supports 31 languages, but Rawi v1 always reads
-Arabic with it.
+Whisper and Qwen3 transcribe many languages; set `--language` or use `auto`. For speech,
+`tiny-voca-ar-en` reads English words inside Arabic sentences; the other tiny-voca models read
+Arabic only. `supertonic-3` supports 31 languages, but Rawi v1 always reads Arabic with it.
+`chatterbox-ar` and `silma-tts` also speak English and other languages in their own right.
 
 ### How much memory do I need?
 

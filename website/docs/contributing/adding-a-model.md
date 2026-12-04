@@ -13,13 +13,23 @@ without touching Rawi's code.
 | Engine | Task | Runs | Extra |
 | --- | --- | --- | --- |
 | `tiny_voca_onnx` | TTS | tiny-voca-arabic ONNX exports and fine-tunes (CATT diacritizer + MSA phonemizer) | |
+| `tiny_voca_cs_onnx` | TTS | tiny-voca code-switching models (Arabic with English words, dizione English phonemizer) | |
 | `supertonic_onnx` | TTS | Supertonic ONNX models with preset voice styles | |
+| `f5_tts` | TTS | F5-TTS checkpoints with a reference clip and transcript (SILMA, Habibi); options `arch`, `ckpt`, `vocab`, `ref_audio`, `ref_text`, `nfe_step` | `f5` |
+| `chatterbox` | TTS | Chatterbox Multilingual checkpoints and fine-tunes (`t3_file`, `repetition_penalty` options) | `chatterbox` |
+| `voxcpm` | TTS | VoxCPM 2 with voice-design descriptions | `voxcpm` |
+| `kokoro` | TTS | Kokoro / StyleTTS 2 fine-tunes (CATT + espeak-ng front end; `weights` option, one `.pt` file per voice) | `kokoro` |
 | `faster_whisper` | STT | Any CTranslate2 Whisper conversion (`*-ct2`, `Systran/faster-whisper-*`) | |
 | `qwen3_asr` | STT | Transformers-native Qwen3-ASR checkpoints (`Qwen/Qwen3-ASR-*-hf`) | `qwen` |
 | `cohere_asr` | STT | Cohere Transcribe checkpoints | `cohere` |
 
-So a new Whisper fine-tune in CTranslate2 format, or a new tiny-voca fine-tune, needs no code at
-all.
+So a new Whisper fine-tune in CTranslate2 format, a new tiny-voca fine-tune, a new F5-TTS dialect
+checkpoint or a new Chatterbox fine-tune needs no code at all, only a manifest entry.
+
+The four PyTorch TTS engines share `engines/tts/torch_base.py` (`TorchTTSEngine`): it checks the
+extra, picks CUDA → MPS → CPU, normalizes text, reads numbers in Arabic, splits sentences and
+streams them. A new PyTorch engine subclasses it and implements `_load_model(device)`,
+`_unload_model()` and `_generate(piece, voice, speed, opts)`.
 
 ## 1. Check the model
 

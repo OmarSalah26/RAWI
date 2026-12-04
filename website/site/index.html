@@ -1936,7 +1936,8 @@ create.</p>
 <ul>
 <li>
 <p><strong>Arabic first</strong></p>
-<p>Models are picked and tuned for Arabic: Modern Standard Arabic, Gulf (Saudi) speech, and
+<p>Models are picked and tuned for Arabic: Modern Standard Arabic, voices for Egyptian, Iraqi,
+Moroccan, Algerian and Saudi speech, Arabic mixed with English, and
 dialect-aware transcription for Egyptian, Levantine, Maghrebi, Iraqi and more. Text is
 normalized, numbers are spelled out and missing diacritics (tashkeel) are added
 automatically.</p>
@@ -1953,8 +1954,8 @@ unload after an idle timeout (<code>keep_alive</code>), so memory is only used w
 </li>
 <li>
 <p><strong>Light by default</strong></p>
-<p>The base install runs on the CPU with ONNX Runtime and CTranslate2, with no PyTorch. Heavier,
-more accurate models (Cohere, Qwen3-ASR) are optional extras.</p>
+<p>The base install runs on the CPU with ONNX Runtime and CTranslate2, with no PyTorch. Larger
+models (Qwen3-ASR, Cohere, Chatterbox, VoxCPM, F5, Kokoro) are optional extras.</p>
 </li>
 <li>
 <p><strong>Mac and Docker ready</strong></p>
@@ -2004,6 +2005,30 @@ model gets the same weights.</p>
 <td>Ten preset voices, 44.1 kHz, 31 languages</td>
 </tr>
 <tr>
+<td><code>tiny-voca-ar-en</code></td>
+<td>Text to speech</td>
+<td>115 MB</td>
+<td>Arabic with English words mixed in</td>
+</tr>
+<tr>
+<td><code>habibi-egy</code>, <code>-irq</code>, <code>-mar</code>, <code>-alg</code></td>
+<td>Text to speech</td>
+<td>1.4 GB</td>
+<td>One Arabic dialect each (<code>rawi[f5]</code>)</td>
+</tr>
+<tr>
+<td><code>lahgtna</code></td>
+<td>Text to speech</td>
+<td>3.2 GB</td>
+<td>Many dialects in one model (<code>rawi[chatterbox]</code>)</td>
+</tr>
+<tr>
+<td><code>voxcpm2</code></td>
+<td>Text to speech</td>
+<td>5.0 GB</td>
+<td>48 kHz, voice designed from a description (<code>rawi[voxcpm]</code>)</td>
+</tr>
+<tr>
 <td><code>whisper-turbo</code> ★</td>
 <td>Speech to text</td>
 <td>1.6 GB</td>
@@ -2029,7 +2054,7 @@ model gets the same weights.</p>
 </tr>
 </tbody>
 </table>
-<p>★ default for its task. The full list, with licenses and when to use each model, is in the
+<p>★ default for its task. Rawi knows 23 models: 16 for text to speech and 7 for speech to text. The full list, with licenses and when to use each model, is in the
 <a href="reference/models/">model catalog</a>.</p>
 <h2 id="how-it-fits-together">How it fits together<a class="headerlink" href="#how-it-fits-together" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>flowchart LR
@@ -2037,7 +2062,7 @@ model gets the same weights.</p>
     C[rawi run] --&gt; S
     C -.-&gt;|--local| E
     S --&gt; M[Model manager&lt;br&gt;load, keep_alive, unload]
-    M --&gt; E[Engines&lt;br&gt;tiny-voca, Supertonic,&lt;br&gt;Whisper, Qwen3, Cohere]
+    M --&gt; E[Engines&lt;br&gt;tiny-voca, Supertonic, F5, Chatterbox,&lt;br&gt;VoxCPM, Kokoro, Whisper, Qwen3, Cohere]
     E --&gt; D[(~/.rawi/models)]</code></pre>
 <p>Read more in <a href="concepts/architecture/">Architecture</a>.</p>
 <h2 id="status">Status<a class="headerlink" href="#status" title="Permanent link">&para;</a></h2>

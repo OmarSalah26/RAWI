@@ -16,6 +16,18 @@ exact Hugging Face commit, so `rawi pull` always downloads the same weights.
 | [`tiny-voca-ar-v2`](#tiny-voca-ar-v2) | TTS | 110 MB | Apache-2.0 | no | | MSA |
 | [`tiny-voca-saudi`](#tiny-voca-saudi) | TTS | 110 MB | Apache-2.0 | no | | Gulf (Saudi) |
 | [`supertonic-3`](#supertonic-3) | TTS | 400 MB | OpenRAIL-M | no | | MSA |
+| [`tiny-voca-ar-en`](#tiny-voca-ar-en) | TTS | 115 MB | Apache-2.0 | no | | MSA + English |
+| [`nabra`](#nabra) | TTS | 415 MB | Apache-2.0 | no | `kokoro` | MSA |
+| [`silma-tts`](#silma-tts) | TTS | 2.8 GB | Apache-2.0 | no | `f5` | MSA |
+| [`habibi-msa`](#habibi) | TTS | 1.4 GB | Apache-2.0 | no | `f5` | MSA |
+| [`habibi-egy`](#habibi) | TTS | 1.4 GB | Apache-2.0 | no | `f5` | Egyptian |
+| [`habibi-irq`](#habibi) | TTS | 1.4 GB | Apache-2.0 | no | `f5` | Iraqi |
+| [`habibi-mar`](#habibi) | TTS | 1.4 GB | Apache-2.0 | no | `f5` | Moroccan |
+| [`habibi-alg`](#habibi) | TTS | 1.4 GB | Apache-2.0 | no | `f5` | Algerian |
+| [`chatterbox-ar`](#chatterbox-ar) | TTS | 3.2 GB | MIT | no | `chatterbox` | MSA |
+| [`lahgtna`](#lahgtna) | TTS | 3.2 GB | MIT | no | `chatterbox` | Egyptian, Gulf, Iraqi, Levantine, Maghrebi, Sudanese |
+| [`lahgtna-v0`](#lahgtna) | TTS | 3.2 GB | MIT | no | `chatterbox` | Egyptian, Gulf, Iraqi, Maghrebi |
+| [`voxcpm2`](#voxcpm2) | TTS | 5.0 GB | Apache-2.0 | no | `voxcpm` | MSA |
 | [`whisper-turbo`](#whisper-turbo) ★ | STT | 1.6 GB | MIT | no | | multilingual |
 | [`whisper-small`](#whisper-small) | STT | 490 MB | MIT | no | | multilingual |
 | [`whisper-medium`](#whisper-medium) | STT | 1.5 GB | MIT | no | | multilingual |
@@ -27,6 +39,9 @@ exact Hugging Face commit, so `rawi pull` always downloads the same weights.
 ★ default for its task (`RAWI_DEFAULT_TTS`, `RAWI_DEFAULT_STT`). Sizes are download sizes; the
 TTS sizes for tiny-voca models include the 86 MB CATT diacritizer, which is downloaded with each
 model.
+
+The base install runs every model without an **Extra**. The others need an optional set of
+dependencies that includes PyTorch; see [Optional extras](../getting-started/installation.md#optional-extras).
 
 ---
 
@@ -106,6 +121,149 @@ ignored. Custom voice styles (voice cloning) are not supported.
 
 ```bash
 rawi run supertonic-3 "أهلًا وسهلًا بكم" --voice F2 -o welcome.wav
+```
+
+### tiny-voca-ar-en
+
+<span dir="rtl">فصحى مع كلمات إنجليزية في الجملة نفسها (اجتماع الـ team على Zoom)، صوتان: رجل وامرأة</span>
+
+Modern Standard Arabic with English words mixed into the same sentence (code-switching), the
+way people talk about work and technology. English words are read in English, `الـ` before an
+English word is kept, and digits inside English names (`iPhone 15`) stay English.
+
+| | |
+| --- | --- |
+| Source | [oddadmix/tiny-voca-arabic-code-switching](https://huggingface.co/oddadmix/tiny-voca-arabic-code-switching) @ `3b44d63` |
+| Engine | `tiny_voca_cs_onnx` (ONNX Runtime, CPU) with a vendored English phonemizer (dizione) |
+| Voices | `0` / `arcs_male` (default), `1` / `arcs_female` |
+| Sample rate | 24 kHz |
+| Speed | 0.25 to 4.0 |
+
+```bash
+rawi run tiny-voca-ar-en "اجتماع الـ team غدا على Zoom" --voice arcs_female -o meeting.wav
+```
+
+---
+
+## Text to speech with PyTorch (optional extras)
+
+These models come from the [Arabic TTS Arena](https://huggingface.co/spaces/Navid-AI/Arabic-TTS-Arena)
+and run on PyTorch, so each engine lives behind its own extra. They share the same behavior:
+
+- **Device**: CUDA, then Apple MPS, then the CPU, with automatic fallback (`rawi ps` shows the
+  device). They are much slower than the ONNX models on a CPU; a GPU or Apple Silicon helps.
+- **Text**: normalized, numbers read out in Arabic words, split into sentences and generated one
+  sentence at a time (that is what streaming sends).
+- **Speed**: honored by the F5 (SILMA, Habibi) and Kokoro (Nabra) engines, from 0.5 to 2.0.
+  Chatterbox and VoxCPM ignore it and add a warning.
+- **Repeatable output**: the engines accept a `seed` option, which is not exposed through the
+  CLI or API yet.
+
+!!! warning "The `chatterbox` extra can't share an install with the others"
+    Chatterbox pins its own versions of PyTorch and Transformers, so `rawi[chatterbox]` can't be
+    installed together with `cohere`, `qwen`, `voxcpm`, `f5` or `kokoro`. Install it in a
+    separate tool environment if you need both (see
+    [Installation](../getting-started/installation.md#optional-extras)).
+
+### nabra
+
+<span dir="rtl">نبرة: نموذج Kokoro صغير (82 مليون معامل) بصوت نسائي فصيح، سريع على المعالج</span>
+
+Nabra-82M: a small Kokoro (StyleTTS 2) fine-tune with one female MSA voice. The fastest of the
+PyTorch models, and fine on a CPU.
+
+| | |
+| --- | --- |
+| Source | [oddadmix/Nabra-82M-v0.1](https://huggingface.co/oddadmix/Nabra-82M-v0.1) @ `adf6abf` |
+| Engine | `kokoro` (`rawi[kokoro]`): CATT diacritizer + espeak-ng phonemes |
+| Voices | `af_msa` / `female` |
+| Sample rate | 24 kHz |
+| License | Apache-2.0 weights; espeak-ng and phonemizer-fork in the extra are GPL-3.0 |
+
+### silma-tts
+
+<span dir="rtl">SILMA TTS: نموذج عربي-إنجليزي خفيف (150 مليون معامل) من سلمى، فصحى مع تشكيل تلقائي</span>
+
+SILMA TTS v1 Small: a light (150M) Arabic/English F5-TTS model for MSA, with automatic tashkeel.
+
+| | |
+| --- | --- |
+| Source | [silma-ai/silma-tts](https://huggingface.co/silma-ai/silma-tts) @ `226dd7a` |
+| Engine | `f5_tts` (`rawi[f5]`), Vocos vocoder downloaded with the model |
+| Voice | one fixed voice (from the model's reference clip) |
+| Sample rate | 24 kHz |
+
+### habibi
+
+<span dir="rtl">Habibi: نماذج F5-TTS متخصصة في الفصحى واللهجات المصرية والعراقية والمغربية والجزائرية</span>
+
+Habibi-TTS: F5-TTS models each specialized in one variety of Arabic. Each speaks in the voice of
+its built-in reference clip, recorded in that dialect.
+
+| Model | Variety |
+| --- | --- |
+| `habibi-msa` | Modern Standard Arabic |
+| `habibi-egy` | Egyptian |
+| `habibi-irq` | Iraqi |
+| `habibi-mar` | Moroccan (Darija) |
+| `habibi-alg` | Algerian |
+
+| | |
+| --- | --- |
+| Source | [SWivid/Habibi-TTS](https://huggingface.co/SWivid/Habibi-TTS) @ `3ad11a1` |
+| Engine | `f5_tts` (`rawi[f5]`) |
+| Sample rate | 24 kHz |
+
+```bash
+rawi run habibi-egy "ازيك عامل ايه النهارده؟" -o egy.wav -y
+```
+
+### chatterbox-ar
+
+<span dir="rtl">Chatterbox Multilingual V3 من Resemble AI: كلام طبيعي بالعربية و22 لغة أخرى</span>
+
+Chatterbox Multilingual V3 by Resemble AI: natural, expressive speech in Arabic and 22 more
+languages, with one built-in voice.
+
+| | |
+| --- | --- |
+| Source | [ResembleAI/chatterbox](https://huggingface.co/ResembleAI/chatterbox) @ `5bb1f6e` |
+| Engine | `chatterbox` (`rawi[chatterbox]`) |
+| Sample rate | 24 kHz |
+
+### lahgtna
+
+<span dir="rtl">لهجتنا: نموذج Chatterbox مدرب على لهجات عربية</span>
+
+Lahgtna ("our dialect"): Chatterbox fine-tuned on Arabic dialects. `lahgtna` (version 2.0)
+covers Egyptian, Saudi, Moroccan, Iraqi, Levantine, Sudanese, Libyan and Tunisian speech;
+`lahgtna-v0` is the first version, kept for comparison.
+
+| | |
+| --- | --- |
+| Source | [oddadmix/lahgtna-chatterbox-v1](https://huggingface.co/oddadmix/lahgtna-chatterbox-v1) @ `6b37e50`, [v0](https://huggingface.co/oddadmix/lahgtna-chatterbox-v0) @ `828f6fd` |
+| Engine | `chatterbox` (`rawi[chatterbox]`) |
+| Sample rate | 24 kHz |
+
+### voxcpm2
+
+<span dir="rtl">VoxCPM 2 من OpenBMB: نموذج 2B بجودة 48 كيلوهرتز، يصمم الصوت من وصف نصي</span>
+
+VoxCPM 2 by OpenBMB: a 2B-parameter model at 48 kHz that designs its voice from a short text
+description. A GPU is recommended.
+
+| | |
+| --- | --- |
+| Source | [openbmb/VoxCPM2](https://huggingface.co/openbmb/VoxCPM2) @ `7936080` |
+| Engine | `voxcpm` (`rawi[voxcpm]`) |
+| Voices | `male`, `female`, `narrator`, `news`, or your own description in parentheses |
+| Sample rate | 48 kHz |
+
+The preset voices are descriptions, so the same name gives a similar voice every time. Pass your
+own description (English works best) as the voice:
+
+```bash
+rawi run voxcpm2 "كان يا ما كان في قديم الزمان" --voice "(An old man, slow and deep voice)" -o story.wav
 ```
 
 ---

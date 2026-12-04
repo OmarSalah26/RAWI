@@ -2114,9 +2114,10 @@
 CATT diacritizer) to download files. Synthesis and transcription happen entirely on your machine,
 and Rawi itself collects no telemetry.</p>
 <h3 id="do-i-need-a-gpu">Do I need a GPU?<a class="headerlink" href="#do-i-need-a-gpu" title="Permanent link">&para;</a></h3>
-<p>No. Every TTS model and every Whisper model runs on the CPU, and they are fast on modern laptops
-and Apple Silicon. <code>qwen3-asr</code> and <code>cohere-ar</code> use a GPU (CUDA or Apple MPS) if one is available,
-and also work on the CPU, more slowly.</p>
+<p>No. The base TTS models (tiny-voca, Supertonic) and every Whisper model run on the CPU, and they
+are fast on modern laptops and Apple Silicon. The PyTorch models (<code>qwen3-asr</code>, <code>cohere-ar</code>, and
+the F5, Chatterbox, VoxCPM and Kokoro voices) use a GPU (CUDA or Apple MPS) if one is available,
+and also work on the CPU, more slowly. <code>voxcpm2</code> really wants a GPU.</p>
 <h3 id="do-i-need-an-openai-or-hugging-face-account">Do I need an OpenAI or Hugging Face account?<a class="headerlink" href="#do-i-need-an-openai-or-hugging-face-account" title="Permanent link">&para;</a></h3>
 <p>No OpenAI account at all. A Hugging Face account and token are needed only for the gated
 <code>cohere-ar</code> model.</p>
@@ -2126,24 +2127,32 @@ text. It is a separate project. Rawi uses port 11435 so it can run next to Ollam
 the two pair well: Ollama for the LLM, Rawi for the voice, Open WebUI on top.</p>
 <h3 id="which-dialects-are-supported">Which dialects are supported?<a class="headerlink" href="#which-dialects-are-supported" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Text to speech</strong>: Modern Standard Arabic (<code>tiny-voca-ar</code>, <code>tiny-voca-ar-v2</code>,
-  <code>supertonic-3</code>) and Saudi Gulf Arabic (<code>tiny-voca-saudi</code>).</li>
+<li><strong>Text to speech</strong>: Modern Standard Arabic (<code>tiny-voca-ar</code>, <code>tiny-voca-ar-v2</code>, <code>supertonic-3</code>,
+  <code>nabra</code>, <code>silma-tts</code>, <code>chatterbox-ar</code>, <code>voxcpm2</code>, <code>habibi-msa</code>), Arabic mixed with English
+  (<code>tiny-voca-ar-en</code>), Saudi (<code>tiny-voca-saudi</code>), Egyptian (<code>habibi-egy</code>), Iraqi (<code>habibi-irq</code>),
+  Moroccan (<code>habibi-mar</code>), Algerian (<code>habibi-alg</code>), and many dialects in one model (<code>lahgtna</code>).</li>
 <li><strong>Speech to text</strong>: all models handle MSA. For dialects, use <code>whisper-dialectal</code> (13 dialects),
   <code>cohere-ar</code> (Gulf, Egyptian, Levantine, Maghrebi) or <code>qwen3-asr</code>.</li>
 </ul>
 <h3 id="can-i-clone-a-voice">Can I clone a voice?<a class="headerlink" href="#can-i-clone-a-voice" title="Permanent link">&para;</a></h3>
-<p>No. Rawi offers each model's preset voices only, and voice cloning is not planned for v1.</p>
+<p>No. Rawi offers each model's built-in voices only. Some engines (F5, Chatterbox) can clone a
+voice from a reference recording, but Rawi uses only the reference clip each model ships with and
+doesn't accept your own recordings. VoxCPM 2 <em>designs</em> a new voice from a text description, which
+is not a copy of a real person.</p>
 <h3 id="can-i-use-the-audio-commercially">Can I use the audio commercially?<a class="headerlink" href="#can-i-use-the-audio-commercially" title="Permanent link">&para;</a></h3>
 <p>That depends on the model's license, not on Rawi (which is Apache-2.0). tiny-voca models are
-Apache-2.0; <code>supertonic-3</code> is OpenRAIL-M, which permits commercial use with use restrictions.
+Apache-2.0, Chatterbox and Lahgtna are MIT, and SILMA, Habibi, VoxCPM 2 and Nabra are Apache-2.0;
+<code>supertonic-3</code> is OpenRAIL-M, which permits commercial use with use restrictions. The <code>kokoro</code>
+extra installs espeak-ng (GPL-3.0).
 Check the model page linked in the <a href="../../reference/models/">catalog</a>. In all cases, disclose that
 the voice is synthetic.</p>
 <h3 id="does-rawi-translate">Does Rawi translate?<a class="headerlink" href="#does-rawi-translate" title="Permanent link">&para;</a></h3>
 <p>No. Transcription stays in the spoken language. <code>/v1/audio/translations</code> returns 501.</p>
 <h3 id="can-i-use-english-or-other-languages">Can I use English or other languages?<a class="headerlink" href="#can-i-use-english-or-other-languages" title="Permanent link">&para;</a></h3>
-<p>Whisper and Qwen3 transcribe many languages; set <code>--language</code> or use <code>auto</code>. For speech, the
-tiny-voca models read Arabic only. <code>supertonic-3</code> supports 31 languages, but Rawi v1 always reads
-Arabic with it.</p>
+<p>Whisper and Qwen3 transcribe many languages; set <code>--language</code> or use <code>auto</code>. For speech,
+<code>tiny-voca-ar-en</code> reads English words inside Arabic sentences; the other tiny-voca models read
+Arabic only. <code>supertonic-3</code> supports 31 languages, but Rawi v1 always reads Arabic with it.
+<code>chatterbox-ar</code> and <code>silma-tts</code> also speak English and other languages in their own right.</p>
 <h3 id="how-much-memory-do-i-need">How much memory do I need?<a class="headerlink" href="#how-much-memory-do-i-need" title="Permanent link">&para;</a></h3>
 <p>Roughly the model's download size, plus about 1 GB for Rawi and Python. Running the defaults
 (<code>tiny-voca-ar</code> and <code>whisper-turbo</code>) together takes about 2 to 3 GB. Use

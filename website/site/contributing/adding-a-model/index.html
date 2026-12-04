@@ -1992,10 +1992,40 @@ without touching Rawi's code.</p>
 <td></td>
 </tr>
 <tr>
+<td><code>tiny_voca_cs_onnx</code></td>
+<td>TTS</td>
+<td>tiny-voca code-switching models (Arabic with English words, dizione English phonemizer)</td>
+<td></td>
+</tr>
+<tr>
 <td><code>supertonic_onnx</code></td>
 <td>TTS</td>
 <td>Supertonic ONNX models with preset voice styles</td>
 <td></td>
+</tr>
+<tr>
+<td><code>f5_tts</code></td>
+<td>TTS</td>
+<td>F5-TTS checkpoints with a reference clip and transcript (SILMA, Habibi); options <code>arch</code>, <code>ckpt</code>, <code>vocab</code>, <code>ref_audio</code>, <code>ref_text</code>, <code>nfe_step</code></td>
+<td><code>f5</code></td>
+</tr>
+<tr>
+<td><code>chatterbox</code></td>
+<td>TTS</td>
+<td>Chatterbox Multilingual checkpoints and fine-tunes (<code>t3_file</code>, <code>repetition_penalty</code> options)</td>
+<td><code>chatterbox</code></td>
+</tr>
+<tr>
+<td><code>voxcpm</code></td>
+<td>TTS</td>
+<td>VoxCPM 2 with voice-design descriptions</td>
+<td><code>voxcpm</code></td>
+</tr>
+<tr>
+<td><code>kokoro</code></td>
+<td>TTS</td>
+<td>Kokoro / StyleTTS 2 fine-tunes (CATT + espeak-ng front end; <code>weights</code> option, one <code>.pt</code> file per voice)</td>
+<td><code>kokoro</code></td>
 </tr>
 <tr>
 <td><code>faster_whisper</code></td>
@@ -2017,8 +2047,12 @@ without touching Rawi's code.</p>
 </tr>
 </tbody>
 </table>
-<p>So a new Whisper fine-tune in CTranslate2 format, or a new tiny-voca fine-tune, needs no code at
-all.</p>
+<p>So a new Whisper fine-tune in CTranslate2 format, a new tiny-voca fine-tune, a new F5-TTS dialect
+checkpoint or a new Chatterbox fine-tune needs no code at all, only a manifest entry.</p>
+<p>The four PyTorch TTS engines share <code>engines/tts/torch_base.py</code> (<code>TorchTTSEngine</code>): it checks the
+extra, picks CUDA → MPS → CPU, normalizes text, reads numbers in Arabic, splits sentences and
+streams them. A new PyTorch engine subclasses it and implements <code>_load_model(device)</code>,
+<code>_unload_model()</code> and <code>_generate(piece, voice, speed, opts)</code>.</p>
 <h2 id="1-check-the-model">1. Check the model<a class="headerlink" href="#1-check-the-model" title="Permanent link">&para;</a></h2>
 <p>On the model's Hugging Face page, confirm:</p>
 <ul>

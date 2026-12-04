@@ -84,6 +84,13 @@ Other commands: `rawi models available` (every model), `rawi list` (downloaded),
 | `tiny-voca-saudi` | TTS | 110 MB | Saudi (Gulf) male voice, reads without MSA case endings |
 | `tiny-voca-ar-en` | TTS | 115 MB | MSA with English words mixed in (`اجتماع الـ team على Zoom`), male + female voices |
 | `supertonic-3` | TTS | 400 MB | Ten preset voices (`M1`-`M5`, `F1`-`F5`), 44.1 kHz; OpenRAIL-M |
+| `tiny-voca-ar-en` | TTS | 115 MB | Arabic with English words mixed in; male and female voices |
+| `nabra` | TTS | 415 MB | Small female MSA voice (Kokoro); needs `rawi[kokoro]` |
+| `silma-tts` | TTS | 2.8 GB | Light MSA model with automatic tashkeel; needs `rawi[f5]` |
+| `habibi-msa`, `-egy`, `-irq`, `-mar`, `-alg` | TTS | 1.4 GB each | One variety each: MSA, Egyptian, Iraqi, Moroccan, Algerian; needs `rawi[f5]` |
+| `chatterbox-ar` | TTS | 3.2 GB | Natural, expressive MSA; needs `rawi[chatterbox]` |
+| `lahgtna`, `lahgtna-v0` | TTS | 3.2 GB | Many Arabic dialects in one model; needs `rawi[chatterbox]` |
+| `voxcpm2` | TTS | 5.0 GB | 48 kHz, voice designed from a description; needs `rawi[voxcpm]` |
 | `chatterbox-ar` | TTS | 3.2 GB | Chatterbox Multilingual V3, 23 languages; needs `rawi[chatterbox]` |
 | `lahgtna` | TTS | 3.2 GB | Arabic dialects (Egypt, Gulf, Maghreb, Iraq, Levant, Sudan); `rawi[chatterbox]` |
 | `lahgtna-v0` | TTS | 3.2 GB | First Lahgtna release, for comparison; `rawi[chatterbox]` |

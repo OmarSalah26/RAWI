@@ -5,6 +5,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Docs: new models and engines
+- Documentation site and README updated for the 12 TTS models added since the docs were
+  written (`tiny-voca-ar-en`, `nabra`, `silma-tts`, five `habibi-*`, `chatterbox-ar`, `lahgtna`,
+  `lahgtna-v0`, `voxcpm2`), the `tiny_voca_cs_onnx`, `f5_tts`, `chatterbox`, `voxcpm` and `kokoro`
+  engines, and the `f5`, `chatterbox`, `voxcpm` and `kokoro` extras (including how to run
+  Chatterbox in its own environment). Model catalog, TTS guide, installation, home page, API
+  speed ranges, architecture, adding a model, FAQ, licenses and the Arabic pages.
 ### Model hub navigation bar
 - The hub page now has the same top bar and tabs as the documentation site (Home, Model hub,
   Getting started, Guides, Reference, Concepts, Contributing, Help, About, العربية, GitHub).

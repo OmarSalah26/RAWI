@@ -803,6 +803,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Choosing a model">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#on-any-cpu-no-extras" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        On any CPU, no extras
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pytorch-models-optional-extras-gpu-or-apple-silicon-recommended" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PyTorch models (optional extras, GPU or Apple Silicon recommended)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1872,6 +1900,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Choosing a model">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#on-any-cpu-no-extras" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        On any CPU, no extras
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pytorch-models-optional-extras-gpu-or-apple-silicon-recommended" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PyTorch models (optional extras, GPU or Apple Silicon recommended)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1977,9 +2033,10 @@
 
 
 <h1 id="text-to-speech">Text to speech<a class="headerlink" href="#text-to-speech" title="Permanent link">&para;</a></h1>
-<p>Rawi reads Arabic text aloud with one of four TTS models. This guide covers choosing a model,
+<p>Rawi reads Arabic text aloud with one of 17 TTS models, from tiny CPU voices to large dialect models. This guide covers choosing a model,
 voices, speed and pitch, long text, output formats and streaming.</p>
 <h2 id="choosing-a-model">Choosing a model<a class="headerlink" href="#choosing-a-model" title="Permanent link">&para;</a></h2>
+<h3 id="on-any-cpu-no-extras">On any CPU, no extras<a class="headerlink" href="#on-any-cpu-no-extras" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -2013,6 +2070,13 @@ voices, speed and pitch, long text, output formats and streaming.</p>
 <td>0.25 to 4.0</td>
 </tr>
 <tr>
+<td><code>tiny-voca-ar-en</code></td>
+<td>MSA with English words mixed in</td>
+<td>2 (<code>arcs_male</code>, <code>arcs_female</code>)</td>
+<td>24 kHz</td>
+<td>0.25 to 4.0</td>
+</tr>
+<tr>
 <td><code>supertonic-3</code></td>
 <td>Natural preset voices, higher fidelity</td>
 <td>10</td>
@@ -2021,11 +2085,73 @@ voices, speed and pitch, long text, output formats and streaming.</p>
 </tr>
 </tbody>
 </table>
-<p>All four run on the CPU with ONNX Runtime, need no PyTorch and no Hugging Face token.</p>
+<p>These run with ONNX Runtime, need no PyTorch and no Hugging Face token, and are the fastest.</p>
+<h3 id="pytorch-models-optional-extras-gpu-or-apple-silicon-recommended">PyTorch models (optional extras, GPU or Apple Silicon recommended)<a class="headerlink" href="#pytorch-models-optional-extras-gpu-or-apple-silicon-recommended" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Best for</th>
+<th>Voices</th>
+<th>Sample rate</th>
+<th>Extra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nabra</code></td>
+<td>Small female MSA voice, fine on a CPU</td>
+<td>1 (<code>af_msa</code>)</td>
+<td>24 kHz</td>
+<td><code>kokoro</code></td>
+</tr>
+<tr>
+<td><code>silma-tts</code></td>
+<td>Light MSA model with automatic tashkeel</td>
+<td>1</td>
+<td>24 kHz</td>
+<td><code>f5</code></td>
+</tr>
+<tr>
+<td><code>habibi-msa</code>, <code>-egy</code>, <code>-irq</code>, <code>-mar</code>, <code>-alg</code></td>
+<td>One dialect each: MSA, Egyptian, Iraqi, Moroccan, Algerian</td>
+<td>1 each</td>
+<td>24 kHz</td>
+<td><code>f5</code></td>
+</tr>
+<tr>
+<td><code>chatterbox-ar</code></td>
+<td>Natural, expressive MSA</td>
+<td>1</td>
+<td>24 kHz</td>
+<td><code>chatterbox</code></td>
+</tr>
+<tr>
+<td><code>lahgtna</code>, <code>lahgtna-v0</code></td>
+<td>Many dialects in one model</td>
+<td>1</td>
+<td>24 kHz</td>
+<td><code>chatterbox</code></td>
+</tr>
+<tr>
+<td><code>voxcpm2</code></td>
+<td>Highest fidelity, voice from a description</td>
+<td>4 presets or any description</td>
+<td>48 kHz</td>
+<td><code>voxcpm</code></td>
+</tr>
+</tbody>
+</table>
+<p>Install the extras from <a href="../../getting-started/installation/#optional-extras">Optional extras</a>.
+F5 and Kokoro models accept speed 0.5 to 2.0; Chatterbox and VoxCPM ignore speed (with a warning).
+None of them use the pitch settings.</p>
+<p><strong>Which one for a dialect?</strong> Egyptian: <code>habibi-egy</code> or <code>lahgtna</code>. Iraqi: <code>habibi-irq</code> or
+<code>lahgtna</code>. Moroccan / Algerian: <code>habibi-mar</code>, <code>habibi-alg</code> or <code>lahgtna</code>. Saudi: <code>tiny-voca-saudi</code>
+(fast) or <code>lahgtna</code>. Levantine and Sudanese: <code>lahgtna</code>.</p>
 <h2 id="voices">Voices<a class="headerlink" href="#voices" title="Permanent link">&para;</a></h2>
 <p>Pass <code>--voice</code> on the command line or <code>voice</code> in the API. Rawi accepts either the voice <strong>id</strong>
 or its <strong>name</strong>. If you leave it out, the model's first voice is used.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">tiny-voca-ar-v2</label><label for="__tabbed_1_2">supertonic-3</label><label for="__tabbed_1_3">tiny-voca-ar / tiny-voca-saudi</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:5"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><input id="__tabbed_1_5" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">tiny-voca-ar-v2</label><label for="__tabbed_1_2">supertonic-3</label><label for="__tabbed_1_3">tiny-voca-ar-en</label><label for="__tabbed_1_4">voxcpm2</label><label for="__tabbed_1_5">Single-voice models</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <table>
@@ -2108,7 +2234,36 @@ male (<code>m</code>).</p>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<p>One voice each (<code>a000</code> / <code>saudi-male</code>); <code>--voice</code> can be left out.</p>
+<table>
+<thead>
+<tr>
+<th>id</th>
+<th>name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td><code>arcs_male</code> (default)</td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td><code>arcs_female</code></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>rawi<span class="w"> </span>run<span class="w"> </span>tiny-voca-ar-en<span class="w"> </span><span class="s2">"اجتماع الـ team غدا على Zoom"</span><span class="w"> </span>--voice<span class="w"> </span>arcs_female<span class="w"> </span>-o<span class="w"> </span>meeting.wav
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<p>Presets <code>male</code>, <code>female</code>, <code>narrator</code> and <code>news</code>, or any description in parentheses
+(English works best):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>rawi<span class="w"> </span>run<span class="w"> </span>voxcpm2<span class="w"> </span><span class="s2">"مرحبًا بكم"</span><span class="w"> </span>--voice<span class="w"> </span><span class="s2">"(A young woman, cheerful and fast)"</span><span class="w"> </span>-o<span class="w"> </span>hi.wav
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<p><code>tiny-voca-ar</code> (<code>a000</code>), <code>tiny-voca-saudi</code> (<code>saudi-male</code>), <code>nabra</code> (<code>af_msa</code>), and the
+Chatterbox, Lahgtna, SILMA and Habibi models have one voice each; leave <code>--voice</code> out.</p>
 </div>
 </div>
 </div>
@@ -2116,8 +2271,8 @@ male (<code>m</code>).</p>
 fail on these: it uses the model's default voice and adds a warning (in the CLI output, or the
 <code>X-Rawi-Warnings</code> response header).</p>
 <h2 id="speed-and-pitch">Speed and pitch<a class="headerlink" href="#speed-and-pitch" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>rawi<span class="w"> </span>run<span class="w"> </span>tiny-voca-ar<span class="w"> </span><span class="s2">"تمهل في القراءة"</span><span class="w"> </span>--speed<span class="w"> </span><span class="m">0</span>.8<span class="w"> </span>-o<span class="w"> </span>slow.wav
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>rawi<span class="w"> </span>run<span class="w"> </span>tiny-voca-ar<span class="w"> </span><span class="s2">"صوت أعلى قليلًا"</span><span class="w"> </span>--pitch<span class="w"> </span><span class="m">2</span><span class="w"> </span>-o<span class="w"> </span>higher.wav
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>rawi<span class="w"> </span>run<span class="w"> </span>tiny-voca-ar<span class="w"> </span><span class="s2">"تمهل في القراءة"</span><span class="w"> </span>--speed<span class="w"> </span><span class="m">0</span>.8<span class="w"> </span>-o<span class="w"> </span>slow.wav
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>rawi<span class="w"> </span>run<span class="w"> </span>tiny-voca-ar<span class="w"> </span><span class="s2">"صوت أعلى قليلًا"</span><span class="w"> </span>--pitch<span class="w"> </span><span class="m">2</span><span class="w"> </span>-o<span class="w"> </span>higher.wav
 </code></pre></div>
 <ul>
 <li><code>speed</code>: <code>1.0</code> is natural, higher is faster. tiny-voca models accept 0.25 to 4.0, Supertonic
@@ -2139,8 +2294,8 @@ fail on these: it uses the model's default voice and adds a warning (in the CLI 
 <li><strong>Phonemes</strong>: rule-based MSA phonemes feed the acoustic model. <code>tiny-voca-saudi</code> drops the
    optional MSA case endings (i'rab) the way Saudi speakers read.</li>
 </ol>
-<p>Text in other scripts (Latin letters, for example) is skipped by the tiny-voca models with a
-warning. Write English words in Arabic letters if you need them read.</p>
+<p>Text in other scripts (Latin letters, for example) is skipped by the Arabic-only tiny-voca models
+with a warning. To mix English words into Arabic sentences, use <code>tiny-voca-ar-en</code>.</p>
 <div class="admonition tip">
 <p class="admonition-title">Getting the best pronunciation</p>
 <ul>
@@ -2151,7 +2306,7 @@ warning. Write English words in Arabic letters if you need them read.</p>
 </div>
 <h2 id="long-text">Long text<a class="headerlink" href="#long-text" title="Permanent link">&para;</a></h2>
 <p>The CLI and the API accept up to 20,000 characters per request. For a book chapter, use a file:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>rawi<span class="w"> </span>run<span class="w"> </span>tiny-voca-ar<span class="w"> </span>-f<span class="w"> </span>chapter1.txt<span class="w"> </span>-o<span class="w"> </span>chapter1.wav
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>rawi<span class="w"> </span>run<span class="w"> </span>tiny-voca-ar<span class="w"> </span>-f<span class="w"> </span>chapter1.txt<span class="w"> </span>-o<span class="w"> </span>chapter1.wav
 </code></pre></div>
 <p>Rawi synthesizes sentence by sentence and joins them with short pauses.</p>
 <h2 id="output-formats">Output formats<a class="headerlink" href="#output-formats" title="Permanent link">&para;</a></h2>
@@ -2185,23 +2340,23 @@ warning. Write English words in Arabic letters if you need them read.</p>
 <h2 id="streaming">Streaming<a class="headerlink" href="#streaming" title="Permanent link">&para;</a></h2>
 <p>With <code>"stream": true</code> and <code>wav</code> or <code>pcm</code>, the server sends audio as each sentence is ready, so
 playback can start before the whole text is done:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">openai</span><span class="w"> </span><span class="kn">import</span> <span class="n">OpenAI</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">client</span> <span class="o">=</span> <span class="n">OpenAI</span><span class="p">(</span><span class="n">base_url</span><span class="o">=</span><span class="s2">"http://127.0.0.1:11435/v1"</span><span class="p">,</span> <span class="n">api_key</span><span class="o">=</span><span class="s2">"unused"</span><span class="p">)</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="k">with</span> <span class="n">client</span><span class="o">.</span><span class="n">audio</span><span class="o">.</span><span class="n">speech</span><span class="o">.</span><span class="n">with_streaming_response</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="n">model</span><span class="o">=</span><span class="s2">"tiny-voca-ar"</span><span class="p">,</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="n">voice</span><span class="o">=</span><span class="s2">"alloy"</span><span class="p">,</span>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    <span class="n">response_format</span><span class="o">=</span><span class="s2">"pcm"</span><span class="p">,</span>          <span class="c1"># 24 kHz, 16-bit, mono for tiny-voca</span>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>    <span class="nb">input</span><span class="o">=</span><span class="s2">"الجملة الأولى. الجملة الثانية. الجملة الثالثة."</span><span class="p">,</span>
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>    <span class="n">extra_body</span><span class="o">=</span><span class="p">{</span><span class="s2">"stream"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
-<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="p">)</span> <span class="k">as</span> <span class="n">resp</span><span class="p">:</span>
-<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>    <span class="k">for</span> <span class="n">chunk</span> <span class="ow">in</span> <span class="n">resp</span><span class="o">.</span><span class="n">iter_bytes</span><span class="p">():</span>
-<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>        <span class="o">...</span>  <span class="c1"># write to an audio device</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">openai</span><span class="w"> </span><span class="kn">import</span> <span class="n">OpenAI</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">client</span> <span class="o">=</span> <span class="n">OpenAI</span><span class="p">(</span><span class="n">base_url</span><span class="o">=</span><span class="s2">"http://127.0.0.1:11435/v1"</span><span class="p">,</span> <span class="n">api_key</span><span class="o">=</span><span class="s2">"unused"</span><span class="p">)</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="k">with</span> <span class="n">client</span><span class="o">.</span><span class="n">audio</span><span class="o">.</span><span class="n">speech</span><span class="o">.</span><span class="n">with_streaming_response</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    <span class="n">model</span><span class="o">=</span><span class="s2">"tiny-voca-ar"</span><span class="p">,</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="n">voice</span><span class="o">=</span><span class="s2">"alloy"</span><span class="p">,</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    <span class="n">response_format</span><span class="o">=</span><span class="s2">"pcm"</span><span class="p">,</span>          <span class="c1"># 24 kHz, 16-bit, mono for tiny-voca</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>    <span class="nb">input</span><span class="o">=</span><span class="s2">"الجملة الأولى. الجملة الثانية. الجملة الثالثة."</span><span class="p">,</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>    <span class="n">extra_body</span><span class="o">=</span><span class="p">{</span><span class="s2">"stream"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="p">)</span> <span class="k">as</span> <span class="n">resp</span><span class="p">:</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>    <span class="k">for</span> <span class="n">chunk</span> <span class="ow">in</span> <span class="n">resp</span><span class="o">.</span><span class="n">iter_bytes</span><span class="p">():</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>        <span class="o">...</span>  <span class="c1"># write to an audio device</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>curl<span class="w"> </span>-N<span class="w"> </span>http://127.0.0.1:11435/v1/audio/speech<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"model": "tiny-voca-ar", "input": "مرحبا. أهلا وسهلا.", "response_format": "pcm", "stream": true}'</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">  </span><span class="p">|</span><span class="w"> </span>ffplay<span class="w"> </span>-f<span class="w"> </span>s16le<span class="w"> </span>-ar<span class="w"> </span><span class="m">24000</span><span class="w"> </span>-ac<span class="w"> </span><span class="m">1</span><span class="w"> </span>-nodisp<span class="w"> </span>-autoexit<span class="w"> </span>-
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>curl<span class="w"> </span>-N<span class="w"> </span>http://127.0.0.1:11435/v1/audio/speech<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">  </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"model": "tiny-voca-ar", "input": "مرحبا. أهلا وسهلا.", "response_format": "pcm", "stream": true}'</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">  </span><span class="p">|</span><span class="w"> </span>ffplay<span class="w"> </span>-f<span class="w"> </span>s16le<span class="w"> </span>-ar<span class="w"> </span><span class="m">24000</span><span class="w"> </span>-ac<span class="w"> </span><span class="m">1</span><span class="w"> </span>-nodisp<span class="w"> </span>-autoexit<span class="w"> </span>-
 </code></pre></div>
 <p>Input errors (for example text with no Arabic in it) come back as a JSON error before any audio
 is sent.</p>
