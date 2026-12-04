@@ -49,6 +49,28 @@ qwen = [
     "transformers>=5.13.0",
     "accelerate>=1.0",
 ]
+# TTS engines from the Arabic TTS Arena. Each pulls in torch; they are separate extras because
+# their pins clash (see [tool.uv] conflicts below), so install only the ones you need.
+# Chatterbox Multilingual V3 and Lahgtna (MIT).
+chatterbox = [
+    "chatterbox-tts>=0.1.7",
+]
+# VoxCPM 2 (Apache-2.0).
+voxcpm = [
+    "voxcpm>=2.0.3",
+]
+# F5-TTS checkpoints: SILMA TTS and Habibi.
+f5 = [
+    "f5-tts>=1.2.0",
+    "vocos>=0.1.0",
+]
+# Kokoro voices (Nabra-82M); espeak-ng and phonemizer-fork are GPL-3.0.
+kokoro = [
+    "kokoro>=0.9.4; python_version < '3.13'",
+    "misaki>=0.9.4; python_version < '3.13'",
+    "phonemizer-fork>=3.3.2",
+    "espeakng-loader>=0.2.4",
+]
 dev = [
     "pytest>=8.2",
     "pytest-asyncio>=0.23",
@@ -64,6 +86,17 @@ rawi = "rawi.cli:app"
 
 [project.urls]
 Homepage = "https://github.com/OmarSalah26/RAWI"
+
+[tool.uv]
+# These extras pin incompatible versions of torch/transformers/numpy; uv resolves each separately.
+conflicts = [
+    [{ extra = "chatterbox" }, { extra = "qwen" }],
+    [{ extra = "chatterbox" }, { extra = "cohere" }],
+    [{ extra = "chatterbox" }, { extra = "voxcpm" }],
+    [{ extra = "chatterbox" }, { extra = "f5" }],
+    [{ extra = "chatterbox" }, { extra = "kokoro" }],
+    [{ extra = "chatterbox" }, { extra = "all" }],
+]
 
 [build-system]
 requires = ["hatchling>=1.26"]
@@ -108,7 +141,7 @@ ignore_errors = true
 follow_imports = "skip"
 
 [[tool.mypy.overrides]]
-module = ["onnxruntime", "onnxruntime.*", "faster_whisper", "faster_whisper.*", "soxr", "soundfile", "torch", "torch.*", "transformers", "transformers.*"]
+module = ["onnxruntime", "onnxruntime.*", "faster_whisper", "faster_whisper.*", "soxr", "soundfile", "torch", "torch.*", "transformers", "transformers.*", "chatterbox.*", "voxcpm", "voxcpm.*", "f5_tts.*", "kokoro", "kokoro.*", "misaki.*", "safetensors.*"]
 ignore_missing_imports = true
 
 [[tool.mypy.overrides]]

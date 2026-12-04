@@ -109,6 +109,347 @@ models:
     description_ar: "صوت سعودي (رجل) مبني على tiny-voca-arabic، يقرأ بلا إعراب كما يتكلم السعوديون"
     description_en: "Saudi male voice fine-tuned from tiny-voca-arabic; reads without MSA case endings."
 
+  # ---- From the Arabic TTS Arena (huggingface.co/spaces/Navid-AI/Arabic-TTS-Arena, 2026-12-04) ----
+  # PyTorch engines behind optional extras. Each model needs its extra: pip install "rawi[<extra>]".
+
+  # Arena rank 13 (Chatterbox Multilingual V3). Built-in voice; 23 languages.
+  - name: chatterbox-ar
+    task: tts
+    engine: chatterbox
+    repo: ResembleAI/chatterbox
+    revision: 5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18   # verified 2026-12-04
+    files: ["ve.pt", "t3_mtl23ls_v3.safetensors", "s3gen.pt", "grapheme_mtl_merged_expanded_v1.json",
+            "conds.pt", "Cangjie5_TC.json"]
+    dialects: [msa]
+    languages: [ar, da, de, el, en, es, fi, fr, he, hi, it, ja, ko, ms, nl, "no", pl, pt, ru, sv,
+                sw, tr, zh]
+    voices: [{id: default, name: default}]
+    options: {t3_file: t3_mtl23ls_v3.safetensors, repetition_penalty: 1.2}
+    sample_rate: 24000
+    size_mb: 3210
+    license: MIT
+    gated: false
+    requires_extra: chatterbox
+    description_ar: "Chatterbox Multilingual V3 من Resemble AI: كلام طبيعي بالعربية و22 لغة أخرى"
+    description_en: "Chatterbox Multilingual V3 (Resemble AI): natural speech in Arabic and 22 more languages. Needs rawi[chatterbox]."
+
+  # Arena (retired) Lahgtna 2.0: oddadmix's Chatterbox fine-tune for Arabic dialects.
+  - name: lahgtna
+    task: tts
+    engine: chatterbox
+    repo: oddadmix/lahgtna-chatterbox-v1
+    revision: 6b37e50d1952f07306dc9ff3f3d4ff4ddaf32541   # verified 2026-12-04
+    files: ["ve.pt", "t3_mtl23ls_v2.safetensors", "s3gen.pt", "grapheme_mtl_merged_expanded_v1.json",
+            "conds.pt", "Cangjie5_TC.json"]
+    dialects: [egyptian, gulf, iraqi, levantine, maghrebi, sudanese]
+    languages: [ar]
+    voices: [{id: default, name: default}]
+    options: {t3_file: t3_mtl23ls_v2.safetensors, repetition_penalty: 2.0}
+    sample_rate: 24000
+    size_mb: 3210
+    license: MIT
+    gated: false
+    requires_extra: chatterbox
+    description_ar: "لهجتنا 2.0: نموذج Chatterbox مدرب على لهجات عربية (مصرية، سعودية، مغربية، عراقية، شامية، سودانية، ليبية، تونسية)"
+    description_en: "Lahgtna 2.0: Chatterbox fine-tuned on Arabic dialects (Egypt, Saudi, Morocco, Iraq, Levant, Sudan, Libya, Tunisia). Needs rawi[chatterbox]."
+
+  # Arena (retired) Lahgtna: oddadmix's Chatterbox fine-tune for Arabic dialects.
+  - name: lahgtna-v0
+    task: tts
+    engine: chatterbox
+    repo: oddadmix/lahgtna-chatterbox-v0
+    revision: 828f6fdf2f2f3bb970921eb3fbf50bd28b7e19b7   # verified 2026-12-04
+    files: ["ve.pt", "t3_mtl23ls_v2.safetensors", "s3gen.pt", "grapheme_mtl_merged_expanded_v1.json",
+            "conds.pt", "Cangjie5_TC.json"]
+    dialects: [egyptian, gulf, iraqi, maghrebi]
+    languages: [ar]
+    voices: [{id: default, name: default}]
+    options: {t3_file: t3_mtl23ls_v2.safetensors, repetition_penalty: 2.0}
+    sample_rate: 24000
+    size_mb: 3210
+    license: MIT
+    gated: false
+    requires_extra: chatterbox
+    description_ar: "الإصدار الأول من لهجتنا (اللهجات العربية) مبني على Chatterbox"
+    description_en: "Lahgtna v0: the first Chatterbox dialect fine-tune (kept for comparison). Needs rawi[chatterbox]."
+
+  # Arena rank 8 (VoxCPM 2). Voices are voice-design prompts; pass your own "(description)".
+  - name: voxcpm2
+    task: tts
+    engine: voxcpm
+    repo: openbmb/VoxCPM2
+    revision: 7936080b41163874f38610f46f438e2c0757f9fd   # verified 2026-12-04
+    files: ["config.json", "model.safetensors", "audiovae.pth", "tokenizer.json", "tokenizer_config.json",
+            "special_tokens_map.json", "tokenization_voxcpm2.py"]
+    dialects: [msa]
+    languages: [ar, en, zh, my, da, nl, fi, fr, de, el, he, hi, id, it, ja, km, ko, lo, ms, "no", pl,
+                pt, ru, es, sw, sv, tl, th, tr, vi]
+    voices:
+      - {id: male, name: male}
+      - {id: female, name: female}
+      - {id: narrator, name: narrator}
+      - {id: news, name: news}
+    sample_rate: 48000
+    size_mb: 4960
+    license: Apache-2.0
+    gated: false
+    requires_extra: voxcpm
+    description_ar: "VoxCPM 2 من OpenBMB: نموذج 2B بجودة 48 كيلوهرتز، يصمم الصوت من وصف نصي (يفضل كرت شاشة)"
+    description_en: "VoxCPM 2 (OpenBMB): 2B model, 48 kHz, voices designed from a text description (GPU recommended). Needs rawi[voxcpm]."
+
+  # Arena rank 15 (SILMA TTS v1 Small). F5-TTS architecture, speaks in the voice of SILMA's sample clip.
+  - name: silma-tts
+    task: tts
+    engine: f5_tts
+    repo: silma-ai/silma-tts
+    revision: 226dd7a65cadf51f9a6dbe3953fc89003b3844d5   # verified 2026-12-04
+    files: ["model.pt", "vocab.txt", "config.yaml"]
+    assets:
+      # Vocos vocoder (MIT), shared by every F5-TTS model.
+      - url: https://huggingface.co/charactr/vocos-mel-24khz/resolve/0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21/pytorch_model.bin
+        sha256: 97ec976ad1fd67a33ab2682d29c0ac7df85234fae875aefcc5fb215681a91b2a
+        dest: vocos
+        size_mb: 54
+      # SILMA's reference voice clip (MIT repo).
+      - url: https://raw.githubusercontent.com/SILMA-AI/silma-tts/409fb713514bad72613993258012aecc3ae67785/src/silma_tts/infer/ref_audio_samples/ar.ref.24k.wav
+        sha256: b6b88232c3b851a3d9833c66349c71b2527de346b467ccba944809bad776c7ae
+        dest: ref
+        size_mb: 1
+      - url: https://github.com/abjadai/catt/releases/download/v2/ed_model_onnx.zip
+        sha256: 75d2a6360725c7e0bbb238b5a950f621fb8e30b21ad7c65e91e0f36759bcb3ce
+        unpack: zip
+        dest: catt/ed_model
+        size_mb: 86
+    dialects: [msa]
+    languages: [ar, en]
+    voices: [{id: default, name: default}]
+    options:
+      arch: silma_v1_small
+      ckpt: model.pt
+      vocab: vocab.txt
+      use_ema: false
+      ref_audio: ref/ar.ref.24k.wav
+      ref_text: "ويدقق النظر في القرآن الكريم وسائر الكتب السماوية ويتبع مسالك الرسل العظام عليهم الصلاة والسلام."
+      tashkeel: true
+      nfe_step: 16
+    sample_rate: 24000
+    size_mb: 2750
+    license: Apache-2.0
+    gated: false
+    requires_extra: f5
+    description_ar: "SILMA TTS: نموذج عربي-إنجليزي خفيف (150 مليون معامل) من سلمى، فصحى مع تشكيل تلقائي"
+    description_en: "SILMA TTS v1 Small: light Arabic/English model (150M), MSA with automatic tashkeel. Needs rawi[f5]."
+
+  # Arena (retired) Habibi TTS, MSA specialized model (Apache-2.0). Voice = the Habibi sample clip.
+  - name: habibi-msa
+    task: tts
+    engine: f5_tts
+    repo: SWivid/Habibi-TTS
+    revision: 3ad11a152851245c002156526c5e1d0b12f2b9d5   # verified 2026-12-04
+    files: ["Specialized/MSA/*"]
+    assets:
+      # Vocos vocoder (MIT), shared by every F5-TTS model.
+      - url: https://huggingface.co/charactr/vocos-mel-24khz/resolve/0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21/pytorch_model.bin
+        sha256: 97ec976ad1fd67a33ab2682d29c0ac7df85234fae875aefcc5fb215681a91b2a
+        dest: vocos
+        size_mb: 54
+      - url: https://raw.githubusercontent.com/SWivid/Habibi-TTS/6a1fc8b4b7aac086674bce5a6e78d23f25761aa7/src/habibi_tts/assets/MSA.mp3
+        sha256: 5cd939e826bc42becc13a55eade1ac242f18014ddefb6e01819ec798ca7a03b0
+        dest: ref
+        size_mb: 1
+    dialects: [msa]
+    languages: [ar]
+    voices: [{id: default, name: default}]
+    options:
+      arch: f5_v1_base
+      ckpt: Specialized/MSA/model_200000.safetensors
+      vocab: Specialized/MSA/vocab.txt
+      use_ema: true
+      ref_audio: ref/MSA.mp3
+      ref_text: "كان اللعيب حاضرًا في العديد من الأنشطة والفعاليات المرتبطة بكأس العالم، مما سمح للجماهير بالتفاعل معه والتقاط الصور التذكارية."
+      dialect: MSA
+      nfe_step: 32
+    sample_rate: 24000
+    size_mb: 1410
+    license: Apache-2.0
+    gated: false
+    requires_extra: f5
+    description_ar: "Habibi: نموذج F5-TTS متخصص في اللهجة الفصحى"
+    description_en: "Habibi: F5-TTS model specialized in Modern Standard Arabic. Needs rawi[f5]."
+
+  # Arena (retired) Habibi TTS, EGY specialized model (Apache-2.0). Voice = the Habibi sample clip.
+  - name: habibi-egy
+    task: tts
+    engine: f5_tts
+    repo: SWivid/Habibi-TTS
+    revision: 3ad11a152851245c002156526c5e1d0b12f2b9d5   # verified 2026-12-04
+    files: ["Specialized/EGY/*"]
+    assets:
+      # Vocos vocoder (MIT), shared by every F5-TTS model.
+      - url: https://huggingface.co/charactr/vocos-mel-24khz/resolve/0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21/pytorch_model.bin
+        sha256: 97ec976ad1fd67a33ab2682d29c0ac7df85234fae875aefcc5fb215681a91b2a
+        dest: vocos
+        size_mb: 54
+      - url: https://raw.githubusercontent.com/SWivid/Habibi-TTS/6a1fc8b4b7aac086674bce5a6e78d23f25761aa7/src/habibi_tts/assets/EGY.mp3
+        sha256: d62d956f752b7078cff4e88bbdaf50054cf4338c8ecd1de98734d0e8475b0be8
+        dest: ref
+        size_mb: 1
+    dialects: [egyptian]
+    languages: [ar]
+    voices: [{id: default, name: default}]
+    options:
+      arch: f5_v1_base
+      ckpt: Specialized/EGY/model_100000.safetensors
+      vocab: Specialized/EGY/vocab.txt
+      use_ema: true
+      ref_audio: ref/EGY.mp3
+      ref_text: "ايه الكلام. بقولك ايه. استخدم صوتي في المحادثات. استخدمه هيعجبك اوي."
+      dialect: EGY
+      nfe_step: 32
+    sample_rate: 24000
+    size_mb: 1410
+    license: Apache-2.0
+    gated: false
+    requires_extra: f5
+    description_ar: "Habibi: نموذج F5-TTS متخصص في اللهجة المصرية"
+    description_en: "Habibi: F5-TTS model specialized in Egyptian Arabic. Needs rawi[f5]."
+
+  # Arena (retired) Habibi TTS, IRQ specialized model (Apache-2.0). Voice = the Habibi sample clip.
+  - name: habibi-irq
+    task: tts
+    engine: f5_tts
+    repo: SWivid/Habibi-TTS
+    revision: 3ad11a152851245c002156526c5e1d0b12f2b9d5   # verified 2026-12-04
+    files: ["Specialized/IRQ/*"]
+    assets:
+      # Vocos vocoder (MIT), shared by every F5-TTS model.
+      - url: https://huggingface.co/charactr/vocos-mel-24khz/resolve/0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21/pytorch_model.bin
+        sha256: 97ec976ad1fd67a33ab2682d29c0ac7df85234fae875aefcc5fb215681a91b2a
+        dest: vocos
+        size_mb: 54
+      - url: https://raw.githubusercontent.com/SWivid/Habibi-TTS/6a1fc8b4b7aac086674bce5a6e78d23f25761aa7/src/habibi_tts/assets/IRQ.wav
+        sha256: d6180049f407364cc6667ad6903ba5e55a2b00f002d17ffe16a685199859fca4
+        dest: ref
+        size_mb: 1
+    dialects: [iraqi]
+    languages: [ar]
+    voices: [{id: default, name: default}]
+    options:
+      arch: f5_v1_base
+      ckpt: Specialized/IRQ/model_100000.safetensors
+      vocab: Specialized/IRQ/vocab.txt
+      use_ema: true
+      ref_audio: ref/IRQ.wav
+      ref_text: "يعني ااا ما نقدر ناخذ وقت أكثر، ااا لأنه شروط كلش يحتاجلها وقت."
+      dialect: IRQ
+      nfe_step: 32
+    sample_rate: 24000
+    size_mb: 1410
+    license: Apache-2.0
+    gated: false
+    requires_extra: f5
+    description_ar: "Habibi: نموذج F5-TTS متخصص في اللهجة العراقية"
+    description_en: "Habibi: F5-TTS model specialized in Iraqi Arabic. Needs rawi[f5]."
+
+  # Arena (retired) Habibi TTS, MAR specialized model (Apache-2.0). Voice = the Habibi sample clip.
+  - name: habibi-mar
+    task: tts
+    engine: f5_tts
+    repo: SWivid/Habibi-TTS
+    revision: 3ad11a152851245c002156526c5e1d0b12f2b9d5   # verified 2026-12-04
+    files: ["Specialized/MAR/*"]
+    assets:
+      # Vocos vocoder (MIT), shared by every F5-TTS model.
+      - url: https://huggingface.co/charactr/vocos-mel-24khz/resolve/0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21/pytorch_model.bin
+        sha256: 97ec976ad1fd67a33ab2682d29c0ac7df85234fae875aefcc5fb215681a91b2a
+        dest: vocos
+        size_mb: 54
+      - url: https://raw.githubusercontent.com/SWivid/Habibi-TTS/6a1fc8b4b7aac086674bce5a6e78d23f25761aa7/src/habibi_tts/assets/MAR.mp3
+        sha256: 71b6d17eef9799623180f05206ff3cbd4329c75e4a83d4efaa348c3fa343a535
+        dest: ref
+        size_mb: 1
+    dialects: [maghrebi]
+    languages: [ar]
+    voices: [{id: default, name: default}]
+    options:
+      arch: f5_v1_base
+      ckpt: Specialized/MAR/model_100000.safetensors
+      vocab: Specialized/MAR/vocab.txt
+      use_ema: true
+      ref_audio: ref/MAR.mp3
+      ref_text: "إذا بغيتي شي صوت باللهجة المغربية للإعلانات ديالك هذا أحسن واحد غادي تلقاه."
+      dialect: MAR
+      nfe_step: 32
+    sample_rate: 24000
+    size_mb: 1410
+    license: Apache-2.0
+    gated: false
+    requires_extra: f5
+    description_ar: "Habibi: نموذج F5-TTS متخصص في اللهجة المغربية (الدارجة)"
+    description_en: "Habibi: F5-TTS model specialized in Moroccan Arabic (Darija). Needs rawi[f5]."
+
+  # Arena (retired) Habibi TTS, ALG specialized model (Apache-2.0). Voice = the Habibi sample clip.
+  - name: habibi-alg
+    task: tts
+    engine: f5_tts
+    repo: SWivid/Habibi-TTS
+    revision: 3ad11a152851245c002156526c5e1d0b12f2b9d5   # verified 2026-12-04
+    files: ["Specialized/ALG/*"]
+    assets:
+      # Vocos vocoder (MIT), shared by every F5-TTS model.
+      - url: https://huggingface.co/charactr/vocos-mel-24khz/resolve/0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21/pytorch_model.bin
+        sha256: 97ec976ad1fd67a33ab2682d29c0ac7df85234fae875aefcc5fb215681a91b2a
+        dest: vocos
+        size_mb: 54
+      - url: https://raw.githubusercontent.com/SWivid/Habibi-TTS/6a1fc8b4b7aac086674bce5a6e78d23f25761aa7/src/habibi_tts/assets/ALG.wav
+        sha256: 187b5992f7b068371f2769860a8b776e50abcc4168d9d24811ebb97ec0b8664f
+        dest: ref
+        size_mb: 1
+    dialects: [maghrebi]
+    languages: [ar]
+    voices: [{id: default, name: default}]
+    options:
+      arch: f5_v1_base
+      ckpt: Specialized/ALG/model_100000.safetensors
+      vocab: Specialized/ALG/vocab.txt
+      use_ema: true
+      ref_audio: ref/ALG.wav
+      ref_text: "أنيا هكا باغية ناكل هكا أني ن نشوف فيها الحاجة هذيكا."
+      dialect: ALG
+      nfe_step: 32
+    sample_rate: 24000
+    size_mb: 1410
+    license: Apache-2.0
+    gated: false
+    requires_extra: f5
+    description_ar: "Habibi: نموذج F5-TTS متخصص في اللهجة الجزائرية"
+    description_en: "Habibi: F5-TTS model specialized in Algerian Arabic. Needs rawi[f5]."
+
+  # Arena rank 16 (Nabra 82M). Kokoro fine-tune, one female MSA voice; CATT adds tashkeel first.
+  - name: nabra
+    task: tts
+    engine: kokoro
+    repo: oddadmix/Nabra-82M-v0.1
+    revision: adf6abf35c46db5f2b08803b5067a12c759b1ee1   # verified 2026-12-04
+    files: ["config.json", "kokoro_arabic.pth", "af_msa.pt"]
+    assets:
+      - url: https://github.com/abjadai/catt/releases/download/v2/ed_model_onnx.zip
+        sha256: 75d2a6360725c7e0bbb238b5a950f621fb8e30b21ad7c65e91e0f36759bcb3ce
+        unpack: zip
+        dest: catt/ed_model
+        size_mb: 86
+    dialects: [msa]
+    languages: [ar]
+    voices: [{id: af_msa, name: female}]
+    options: {weights: kokoro_arabic.pth}
+    sample_rate: 24000
+    size_mb: 415
+    license: Apache-2.0
+    gated: false
+    requires_extra: kokoro
+    description_ar: "نبرة: نموذج Kokoro صغير (82 مليون معامل) بصوت نسائي فصيح، سريع على المعالج"
+    description_en: "Nabra-82M: small Kokoro fine-tune with one female MSA voice, fast on CPU. Needs rawi[kokoro] (espeak-ng)."
+
   - name: whisper-turbo
     task: stt
     engine: faster_whisper

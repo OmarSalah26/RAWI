@@ -34,6 +34,20 @@ It runs on the Apple GPU (MPS) when available and falls back to the CPU if a loa
 inference fails there; `rawi ps` shows the device in use. Force the CPU with
 `RAWI_DEVICE=cpu`. Whisper models always run on the CPU (CTranslate2 has no Metal backend).
 
+**Arena TTS models (PyTorch).** Chatterbox, VoxCPM, SILMA/Habibi (F5-TTS) and Nabra (Kokoro)
+each need their own extra. They pin different versions of torch and transformers, so install
+`chatterbox` on its own (uv refuses to combine it with the others):
+
+```bash
+uv tool install --force "rawi[f5] @ git+https://github.com/OmarSalah26/RAWI"       # silma-tts, habibi-*
+uv tool install --force "rawi[voxcpm] @ git+https://github.com/OmarSalah26/RAWI"   # voxcpm2
+uv tool install --force "rawi[kokoro] @ git+https://github.com/OmarSalah26/RAWI"   # nabra
+uv tool install --force "rawi[chatterbox] @ git+https://github.com/OmarSalah26/RAWI"  # chatterbox-ar, lahgtna*
+```
+
+They use the Apple GPU (MPS) or CUDA when available and fall back to the CPU. `voxcpm2` (2B) is
+slow on a CPU. `nabra` uses espeak-ng, which is GPL-3.0 and installed with the `kokoro` extra.
+
 ## Linux
 
 Same as macOS, with `sudo apt-get install ffmpeg` (Debian/Ubuntu) or your distribution's package.
