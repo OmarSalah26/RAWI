@@ -114,7 +114,7 @@ models:
     task: tts
     engine: tiny_voca_cs_onnx
     repo: oddadmix/tiny-voca-arabic-code-switching
-    revision: PASTE_SHA_HERE
+    revision: 3b44d63ef4e4c81ba412dbeb81afed1ea909e807
     files: ["onnx/model.onnx", "onnx/model.json", "config.json", "phonemizer/*", "LICENSE"]
     assets:
       - url: https://github.com/abjadai/catt/releases/download/v2/ed_model_onnx.zip
