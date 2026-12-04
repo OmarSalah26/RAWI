@@ -178,8 +178,19 @@ The CLI always writes WAV. The API's `response_format` accepts:
 
 ## Streaming
 
-With `"stream": true` and `wav` or `pcm`, the server sends audio as each sentence is ready, so
-playback can start before the whole text is done:
+Streaming lets playback start before the whole text is done. It is off by default and works with
+every TTS model. Turn it on per request, in one of two ways:
+
+- `"stream": true` sends raw audio bytes as they are made (`wav`, `pcm`, `mp3` or `aac`).
+- `"stream_format": "sse"` sends OpenAI-style server-sent events with base64 audio.
+
+The server splits the text into sentences, cuts sentences longer than 50 characters at commas,
+and sends each piece the moment it is synthesized, so the time to the first sound depends on the
+first clause, not on the length of the text. Pieces are separated by a short pause (a sentence
+gap, or half of it after a clause), and the stream never ends with silence. Without streaming,
+whole sentences are synthesized as before.
+
+Raw audio with the OpenAI Python SDK:
 
 ```python
 from openai import OpenAI
@@ -190,11 +201,37 @@ with client.audio.speech.with_streaming_response.create(
     voice="alloy",
     response_format="pcm",          # 24 kHz, 16-bit, mono for tiny-voca
     input="الجملة الأولى. الجملة الثانية. الجملة الثالثة.",
-    extra_body={"stream": True},
+    extra_body={"stream": True},    # Rawi extra: stream raw audio
 ) as resp:
     for chunk in resp.iter_bytes():
         ...  # write to an audio device
 ```
+
+Server-sent events, OpenAI's own streaming format:
+
+```python
+import base64
+import json
+
+with client.audio.speech.with_streaming_response.create(
+    model="tiny-voca-ar",
+    voice="alloy",
+    response_format="pcm",
+    input="الجملة الأولى، وهي طويلة بعض الشيء. الجملة الثانية.",
+    stream_format="sse",
+) as resp:
+    for line in resp.iter_lines():
+        if not line.startswith("data: "):
+            continue
+        event = json.loads(line[len("data: "):])
+        if event["type"] == "speech.audio.delta":
+            pcm = base64.b64decode(event["audio"])
+            ...  # write to an audio device
+        elif event["type"] == "speech.audio.done":
+            break
+```
+
+From the command line, piped straight into a player:
 
 ```bash
 curl -N http://127.0.0.1:11435/v1/audio/speech \
@@ -203,8 +240,9 @@ curl -N http://127.0.0.1:11435/v1/audio/speech \
   | ffplay -f s16le -ar 24000 -ac 1 -nodisp -autoexit -
 ```
 
-Input errors (for example text with no Arabic in it) come back as a JSON error before any audio
-is sent.
+`flac` and `opus` cannot be streamed (the request gets a 400 error that says so). Input errors,
+for example text with no Arabic in it, come back as a JSON error before any audio is sent. See
+[Streaming in the API reference](../reference/api.md#streaming) for the event format and headers.
 
 ## Speaking through the server
 

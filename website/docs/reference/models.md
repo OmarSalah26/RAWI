@@ -168,7 +168,8 @@ and run on PyTorch, so each engine lives behind its own extra. They share the sa
 - **Device**: CUDA, then Apple MPS, then the CPU, with automatic fallback (`rawi ps` shows the
   device). They are much slower than the ONNX models on a CPU; a GPU or Apple Silicon helps.
 - **Text**: normalized, numbers read out in Arabic words, split into sentences and generated one
-  sentence at a time (that is what streaming sends).
+  sentence at a time. When streaming, long sentences are also cut at commas and each clause is
+  sent as soon as it is ready.
 - **Speed**: honored by the F5 (SILMA, Habibi, Arabic F5), Kokoro (Nabra), XTTS and OmniVoice
   engines, from 0.5 to 2.0. Chatterbox, VoxCPM, SpeechT5 and the MLX models ignore it and add a
   warning.
