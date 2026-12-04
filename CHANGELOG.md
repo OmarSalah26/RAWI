@@ -27,6 +27,8 @@ All notable changes to this project are documented here. The format follows
 - Closed/API-only Arena models are listed as not addable in the plan (§1.1d).
 - Plan change: Kokoro/espeak-ng (GPL) and cloning-based F5 models, skipped in §1.1c, are now in,
   each behind an optional extra.
+- Fix: the `cohere` Docker image read the first torch version in `uv.lock` (now Chatterbox's
+  2.6.0); it now takes torch's pin from the cohere export.
 ### Documentation on GitHub Pages
 - The model hub deploy (`hub.yml`) now also builds the MkDocs site from `website/` and publishes
   it at https://omarsalah26.github.io/RAWI/docs/. The hub page links to it, and the README's
