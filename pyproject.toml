@@ -106,6 +106,9 @@ mlx = [
     "mlx-audio[tts]>=0.6.9; sys_platform == 'darwin' and platform_machine == 'arm64' and python_version >= '3.11'",
     # Voxtral's tekken.json needs a recent tokenizer (voice_num_audio_tokens).
     "mistral-common[audio]>=1.13; sys_platform == 'darwin' and platform_machine == 'arm64' and python_version >= '3.11'",
+    # mistral-common caps numpy below 2.4 on Python <= 3.12; ask for numpy 2 so uv does not fall
+    # back to numpy 1.26 for every Apple Silicon install.
+    "numpy>=2.0; sys_platform == 'darwin' and platform_machine == 'arm64' and python_version >= '3.11'",
 ]
 dev = [
     "pytest>=8.2",
