@@ -66,7 +66,7 @@ Content-Type: application/json
 | `input` | string | **required** | Text to speak, 1 to 20,000 characters |
 | `voice` | string | model default | Voice id or name. Unknown names (e.g. `alloy`) use the default voice and add a warning |
 | `response_format` | string | `wav` | `wav`, `flac`, `pcm`, `mp3`, `opus`, `aac` (the last three need ffmpeg) |
-| `speed` | number | `1.0` | tiny-voca models 0.25 to 4.0, `supertonic-3` 0.5 to 2.0 |
+| `speed` | number | `1.0` | tiny-voca models 0.25 to 4.0; `supertonic-3`, F5 (SILMA, Habibi) and Kokoro (Nabra) models 0.5 to 2.0; Chatterbox and VoxCPM ignore it |
 | `stream` | boolean | `false` | With `wav` or `pcm`, send audio sentence by sentence as it is generated |
 | `keep_alive` | string or number | server default | How long to keep the model loaded: `"30s"`, `"10m"`, `"1h"`, seconds, `"0"`, `"-1"` |
 | `pitch_shift` | number | `0.0` | Rawi extra: pitch shift in semitones (tiny-voca models) |
@@ -78,7 +78,7 @@ Unknown fields (such as OpenAI's `instructions`) are ignored.
 
 The audio bytes, with `Content-Type` set to the format (`audio/wav`, `audio/flac`, `audio/mpeg`,
 …). `pcm` is raw 16-bit little-endian mono at the model's sample rate (24,000 Hz for tiny-voca
-models, 44,100 Hz for `supertonic-3`).
+models and most PyTorch models, 44,100 Hz for `supertonic-3`, 48,000 Hz for `voxcpm2`).
 
 | Header | Description |
 | --- | --- |

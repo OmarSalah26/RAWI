@@ -13,6 +13,25 @@
 | `tiny-voca-ar-v2` | ثمانية أصوات فصحى: مساعد، أخبار، قصص، إعلانات | `a000` `am6` `nf2` `nm2` `sf1` `sm3` `pf4` `pm2` | 110 MB | Apache-2.0 |
 | `tiny-voca-saudi` | صوت سعودي (رجل)، يقرأ بلا إعراب كما يتكلم السعوديون | `saudi-male` | 110 MB | Apache-2.0 |
 | `supertonic-3` | عشرة أصوات جاهزة بجودة 44.1 kHz، سريع على المعالج | `M1`–`M5`، `F1`–`F5` | 400 MB | OpenRAIL-M |
+| `tiny-voca-ar-en` | فصحى مع كلمات إنجليزية في الجملة نفسها | `arcs_male` `arcs_female` | 115 MB | Apache-2.0 |
+
+### نماذج PyTorch (إضافات اختيارية، يُفضَّل كرت شاشة أو Apple Silicon)
+
+| النموذج | الوصف | الحجم | الإضافة |
+| --- | --- | --- | --- |
+| `nabra` | نبرة: صوت نسائي فصيح، صغير وسريع | 415 MB | `rawi[kokoro]` |
+| `silma-tts` | سلمى: فصحى مع تشكيل تلقائي | 2.8 GB | `rawi[f5]` |
+| `habibi-msa` | حبيبي: الفصحى | 1.4 GB | `rawi[f5]` |
+| `habibi-egy` | حبيبي: اللهجة المصرية | 1.4 GB | `rawi[f5]` |
+| `habibi-irq` | حبيبي: اللهجة العراقية | 1.4 GB | `rawi[f5]` |
+| `habibi-mar` | حبيبي: اللهجة المغربية (الدارجة) | 1.4 GB | `rawi[f5]` |
+| `habibi-alg` | حبيبي: اللهجة الجزائرية | 1.4 GB | `rawi[f5]` |
+| `chatterbox-ar` | Chatterbox: كلام طبيعي معبّر | 3.2 GB | `rawi[chatterbox]` |
+| `lahgtna` | لهجتنا: لهجات كثيرة في نموذج واحد | 3.2 GB | `rawi[chatterbox]` |
+| `lahgtna-v0` | الإصدار الأول من لهجتنا | 3.2 GB | `rawi[chatterbox]` |
+| `voxcpm2` | VoxCPM 2: جودة 48 كيلوهرتز، صوت من وصف نصي | 5.0 GB | `rawi[voxcpm]` |
+
+الإضافة `chatterbox` لا تُثبَّت مع الإضافات الأخرى في البيئة نفسها؛ التفاصيل في [صفحة التثبيت](../getting-started/installation.md#chatterbox-in-its-own-environment).
 
 ## تحويل الكلام إلى نص
 
@@ -33,6 +52,8 @@
 - **للبداية:** `tiny-voca-ar` للكلام و`whisper-turbo` للتفريغ.
 - **صوت بأسلوب معين** (أخبار أو قصص): `tiny-voca-ar-v2`.
 - **لهجة سعودية:** `tiny-voca-saudi`.
+- **لهجة مصرية أو عراقية أو مغربية أو جزائرية:** `habibi-egy` أو `habibi-irq` أو `habibi-mar` أو `habibi-alg`، أو `lahgtna` للهجات كثيرة.
+- **عربية مع كلمات إنجليزية:** `tiny-voca-ar-en`.
 - **تسجيلات باللهجات العامية:** `whisper-dialectal`.
 - **أعلى دقة** مع ذاكرة 8 GB أو أكثر: `qwen3-asr` أو `cohere-ar`.
 - **جهاز قديم:** `whisper-small`.

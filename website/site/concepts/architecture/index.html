@@ -1944,9 +1944,9 @@
     CLI --&gt; F
     SRV --&gt; MGR["manager.py&lt;br&gt;load · keep_alive · LRU · per-model locks"]
     MGR --&gt; F["engines/factory.py&lt;br&gt;engine name → class, imported lazily"]
-    F --&gt; TTS["engines/tts/&lt;br&gt;tiny_voca · supertonic"]
+    F --&gt; TTS["engines/tts/&lt;br&gt;tiny_voca · tiny_voca_cs · supertonic&lt;br&gt;f5 · chatterbox · voxcpm · kokoro"]
     F --&gt; STT["engines/stt/&lt;br&gt;faster_whisper · qwen3 · cohere"]
-    TTS --&gt; V["vendor/&lt;br&gt;tiny-voca front end · CATT · Supertonic text"]
+    TTS --&gt; V["vendor/&lt;br&gt;tiny-voca front ends · CATT · Supertonic text · dizione"]
     REG["registry/&lt;br&gt;models.yaml + models.local.yaml"] --&gt; F
     STORE["registry/store.py&lt;br&gt;~/.rawi/models/&amp;lt;name&amp;gt;"] --&gt; F</code></pre>
 <table>
@@ -2006,14 +2006,15 @@
 <li><strong>Engines are synchronous.</strong> No asyncio or FastAPI in engines. The server runs them in worker
   threads, so one engine is easy to test and reuse outside the server.</li>
 <li><strong>Light base install.</strong> Everything in the base install runs on ONNX Runtime or CTranslate2.
-  PyTorch is only pulled in by the <code>cohere</code> and <code>qwen</code> extras.</li>
+  PyTorch is only pulled in by the optional extras (<code>qwen</code>, <code>cohere</code>, <code>f5</code>, <code>chatterbox</code>,
+  <code>voxcpm</code>, <code>kokoro</code>). Extras whose pins clash are declared as uv conflicts.</li>
 <li><strong>Pinned models.</strong> Every built-in model has an exact commit SHA. Assets from outside Hugging Face
   (the CATT diacritizer) carry a SHA-256 checksum.</li>
 <li><strong>Helpful errors.</strong> Every error names the fix. The API uses OpenAI's error format.</li>
 <li><strong>Honest audio.</strong> Synthesized audio is labeled with <code>X-Rawi-Synthetic: true</code>.</li>
 </ul>
 <h2 id="text-to-speech-pipelines">Text to speech pipelines<a class="headerlink" href="#text-to-speech-pipelines" title="Permanent link">&para;</a></h2>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">tiny-voca (tiny-voca-ar, -v2, -saudi)</label><label for="__tabbed_1_2">Supertonic 3</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:4"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">tiny-voca (tiny-voca-ar, -v2, -saudi)</label><label for="__tabbed_1_2">Supertonic 3</label><label for="__tabbed_1_3">tiny-voca code-switching (tiny-voca-ar-en)</label><label for="__tabbed_1_4">PyTorch engines (F5, Chatterbox, VoxCPM, Kokoro)</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>text → normalize → numbers to words → split into sentences
@@ -2031,6 +2032,44 @@ warns at load time if they drift.</p>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>     → 44.1 kHz audio, chunks joined with 300 ms pauses
 </code></pre></div>
 <p>Text goes in as Unicode characters with a language tag, so there is no diacritizer.</p>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>text → split Arabic and English runs (keeping الـ before English words, and digits
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>     inside English names) → Arabic: CATT + MSA phonemes · English: dizione phonemes
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>     → one shared symbol set → acoustic model (ONNX) → 24 kHz audio
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>text → normalize → numbers to words → sentences → pieces within the engine's budget
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>     → model on CUDA / MPS / CPU (fallback if a device fails) → audio per sentence
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>     → joined with 150 ms pauses, peak-limited
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Engine</th>
+<th>How it makes the voice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>f5_tts</code></td>
+<td>Flow matching conditioned on a built-in reference clip and its transcript; Vocos vocoder</td>
+</tr>
+<tr>
+<td><code>chatterbox</code></td>
+<td>Speech-token language model + token-to-wave decoder, built-in voice conditionals</td>
+</tr>
+<tr>
+<td><code>voxcpm</code></td>
+<td>Voice designed from a text description in parentheses</td>
+</tr>
+<tr>
+<td><code>kokoro</code></td>
+<td>StyleTTS 2 from espeak-ng phonemes (after CATT diacritization) and a voice-style tensor</td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
 </div>

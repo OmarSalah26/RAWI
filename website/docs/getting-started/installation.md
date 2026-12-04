@@ -89,20 +89,40 @@ image.
 
 ## Optional extras
 
-The base install covers `tiny-voca-ar`, `tiny-voca-ar-v2`, `tiny-voca-saudi`, `supertonic-3` and
-every Whisper model, with no PyTorch. Two speech-to-text models need an extra set of
-dependencies (PyTorch and Hugging Face Transformers, roughly 1 to 3 GB):
+The base install runs these models with no PyTorch: `tiny-voca-ar`, `tiny-voca-ar-v2`,
+`tiny-voca-saudi`, `tiny-voca-ar-en`, `supertonic-3` and every Whisper model. The other models
+need an extra set of dependencies that includes PyTorch (roughly 1 to 3 GB each):
 
 | Extra | Unlocks | Install |
 | --- | --- | --- |
-| `cohere` | `cohere-ar` (gated, also needs `HF_TOKEN`) | `uv tool install "rawi[cohere] @ git+https://github.com/OmarSalah26/RAWI"` |
-| `qwen` | `qwen3-asr` | `uv tool install "rawi[qwen] @ git+https://github.com/OmarSalah26/RAWI"` |
-| `all` | both | `uv tool install "rawi[all] @ git+https://github.com/OmarSalah26/RAWI"` |
+| `qwen` | `qwen3-asr` | `uv tool install --force "rawi[qwen] @ git+https://github.com/OmarSalah26/RAWI"` |
+| `cohere` | `cohere-ar` (gated, also needs `HF_TOKEN`) | `uv tool install --force "rawi[cohere] @ git+https://github.com/OmarSalah26/RAWI"` |
+| `f5` | `silma-tts`, `habibi-msa`, `habibi-egy`, `habibi-irq`, `habibi-mar`, `habibi-alg` | `uv tool install --force "rawi[f5] @ git+https://github.com/OmarSalah26/RAWI"` |
+| `kokoro` | `nabra` (bundles espeak-ng, GPL-3.0) | `uv tool install --force "rawi[kokoro] @ git+https://github.com/OmarSalah26/RAWI"` |
+| `voxcpm` | `voxcpm2` | `uv tool install --force "rawi[voxcpm] @ git+https://github.com/OmarSalah26/RAWI"` |
+| `chatterbox` | `chatterbox-ar`, `lahgtna`, `lahgtna-v0` | see below: install it on its own |
+| `all` | `cohere` + `qwen` | `uv tool install --force "rawi[all] @ git+https://github.com/OmarSalah26/RAWI"` |
 
-With pip or pipx, the same names work: `pipx install "rawi[qwen] @ git+https://github.com/OmarSalah26/RAWI"`.
-If you already installed Rawi with uv, re-run `uv tool install` with the extra and `--force`.
+Combine extras with commas, for example `"rawi[qwen,f5,kokoro] @ git+https://github.com/OmarSalah26/RAWI"`. With pip or pipx the
+same names work: `pipx install "rawi[f5] @ git+https://github.com/OmarSalah26/RAWI"`.
 
 If you try a model whose extra is missing, Rawi stops and prints the exact install command.
+
+### Chatterbox in its own environment
+
+`rawi[chatterbox]` pins its own versions of PyTorch and Transformers, so it can't be installed
+together with any other extra. Run it in a separate environment; it shares your downloaded models
+because both use the same `~/.rawi`:
+
+```bash
+# one-off runs, no install needed
+uvx --from "rawi[chatterbox] @ git+https://github.com/OmarSalah26/RAWI" rawi run chatterbox-ar "مرحبا بكم" -o hi.wav -y
+
+# or a dedicated virtualenv with its own `rawi serve`
+uv venv ~/.venvs/rawi-chatterbox
+uv pip install --python ~/.venvs/rawi-chatterbox "rawi[chatterbox] @ git+https://github.com/OmarSalah26/RAWI"
+~/.venvs/rawi-chatterbox/bin/rawi serve --port 11436
+```
 
 ### Gated models and `HF_TOKEN`
 

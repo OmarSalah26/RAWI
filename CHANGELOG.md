@@ -5,6 +5,14 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Docs: new models and engines
+- Documentation site and README updated for the 12 TTS models added since the docs were
+  written (`tiny-voca-ar-en`, `nabra`, `silma-tts`, five `habibi-*`, `chatterbox-ar`, `lahgtna`,
+  `lahgtna-v0`, `voxcpm2`), the `tiny_voca_cs_onnx`, `f5_tts`, `chatterbox`, `voxcpm` and `kokoro`
+  engines, and the `f5`, `chatterbox`, `voxcpm` and `kokoro` extras (including how to run
+  Chatterbox in its own environment). Model catalog, TTS guide, installation, home page, API
+  speed ranges, architecture, adding a model, FAQ, licenses and the Arabic pages.
+
 ### Website design: Arabic identity
 - Docs site and model hub restyled with an Arabic-identity palette (ink `#1c1c1e`, graphite
   `#3a3a3c`, copper `#a8784f`, warm paper `#f6f4f2`) and IBM Plex Sans Arabic. Dark (ink) is the

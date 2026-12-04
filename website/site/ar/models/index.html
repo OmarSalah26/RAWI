@@ -1740,6 +1740,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="تحويل النص إلى كلام">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pytorch-apple-silicon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        نماذج PyTorch (إضافات اختيارية، يُفضَّل كرت شاشة أو Apple Silicon)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1814,6 +1831,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="تحويل النص إلى كلام">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pytorch-apple-silicon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        نماذج PyTorch (إضافات اختيارية، يُفضَّل كرت شاشة أو Apple Silicon)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1908,8 +1942,95 @@
 <td>400 MB</td>
 <td>OpenRAIL-M</td>
 </tr>
+<tr>
+<td><code>tiny-voca-ar-en</code></td>
+<td>فصحى مع كلمات إنجليزية في الجملة نفسها</td>
+<td><code>arcs_male</code> <code>arcs_female</code></td>
+<td>115 MB</td>
+<td>Apache-2.0</td>
+</tr>
 </tbody>
 </table>
+<h3 id="pytorch-apple-silicon">نماذج PyTorch (إضافات اختيارية، يُفضَّل كرت شاشة أو Apple Silicon)<a class="headerlink" href="#pytorch-apple-silicon" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>النموذج</th>
+<th>الوصف</th>
+<th>الحجم</th>
+<th>الإضافة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nabra</code></td>
+<td>نبرة: صوت نسائي فصيح، صغير وسريع</td>
+<td>415 MB</td>
+<td><code>rawi[kokoro]</code></td>
+</tr>
+<tr>
+<td><code>silma-tts</code></td>
+<td>سلمى: فصحى مع تشكيل تلقائي</td>
+<td>2.8 GB</td>
+<td><code>rawi[f5]</code></td>
+</tr>
+<tr>
+<td><code>habibi-msa</code></td>
+<td>حبيبي: الفصحى</td>
+<td>1.4 GB</td>
+<td><code>rawi[f5]</code></td>
+</tr>
+<tr>
+<td><code>habibi-egy</code></td>
+<td>حبيبي: اللهجة المصرية</td>
+<td>1.4 GB</td>
+<td><code>rawi[f5]</code></td>
+</tr>
+<tr>
+<td><code>habibi-irq</code></td>
+<td>حبيبي: اللهجة العراقية</td>
+<td>1.4 GB</td>
+<td><code>rawi[f5]</code></td>
+</tr>
+<tr>
+<td><code>habibi-mar</code></td>
+<td>حبيبي: اللهجة المغربية (الدارجة)</td>
+<td>1.4 GB</td>
+<td><code>rawi[f5]</code></td>
+</tr>
+<tr>
+<td><code>habibi-alg</code></td>
+<td>حبيبي: اللهجة الجزائرية</td>
+<td>1.4 GB</td>
+<td><code>rawi[f5]</code></td>
+</tr>
+<tr>
+<td><code>chatterbox-ar</code></td>
+<td>Chatterbox: كلام طبيعي معبّر</td>
+<td>3.2 GB</td>
+<td><code>rawi[chatterbox]</code></td>
+</tr>
+<tr>
+<td><code>lahgtna</code></td>
+<td>لهجتنا: لهجات كثيرة في نموذج واحد</td>
+<td>3.2 GB</td>
+<td><code>rawi[chatterbox]</code></td>
+</tr>
+<tr>
+<td><code>lahgtna-v0</code></td>
+<td>الإصدار الأول من لهجتنا</td>
+<td>3.2 GB</td>
+<td><code>rawi[chatterbox]</code></td>
+</tr>
+<tr>
+<td><code>voxcpm2</code></td>
+<td>VoxCPM 2: جودة 48 كيلوهرتز، صوت من وصف نصي</td>
+<td>5.0 GB</td>
+<td><code>rawi[voxcpm]</code></td>
+</tr>
+</tbody>
+</table>
+<p>الإضافة <code>chatterbox</code> لا تُثبَّت مع الإضافات الأخرى في البيئة نفسها؛ التفاصيل في <a href="../../getting-started/installation/#chatterbox-in-its-own-environment">صفحة التثبيت</a>.</p>
 <h2 id="_3">تحويل الكلام إلى نص<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1971,6 +2092,8 @@
 <li><strong>للبداية:</strong> <code>tiny-voca-ar</code> للكلام و<code>whisper-turbo</code> للتفريغ.</li>
 <li><strong>صوت بأسلوب معين</strong> (أخبار أو قصص): <code>tiny-voca-ar-v2</code>.</li>
 <li><strong>لهجة سعودية:</strong> <code>tiny-voca-saudi</code>.</li>
+<li><strong>لهجة مصرية أو عراقية أو مغربية أو جزائرية:</strong> <code>habibi-egy</code> أو <code>habibi-irq</code> أو <code>habibi-mar</code> أو <code>habibi-alg</code>، أو <code>lahgtna</code> للهجات كثيرة.</li>
+<li><strong>عربية مع كلمات إنجليزية:</strong> <code>tiny-voca-ar-en</code>.</li>
 <li><strong>تسجيلات باللهجات العامية:</strong> <code>whisper-dialectal</code>.</li>
 <li><strong>أعلى دقة</strong> مع ذاكرة 8 GB أو أكثر: <code>qwen3-asr</code> أو <code>cohere-ar</code>.</li>
 <li><strong>جهاز قديم:</strong> <code>whisper-small</code>.</li>

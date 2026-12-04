@@ -14,9 +14,9 @@ flowchart TB
     CLI --> F
     SRV --> MGR["manager.py<br>load · keep_alive · LRU · per-model locks"]
     MGR --> F["engines/factory.py<br>engine name → class, imported lazily"]
-    F --> TTS["engines/tts/<br>tiny_voca · supertonic"]
+    F --> TTS["engines/tts/<br>tiny_voca · tiny_voca_cs · supertonic<br>f5 · chatterbox · voxcpm · kokoro"]
     F --> STT["engines/stt/<br>faster_whisper · qwen3 · cohere"]
-    TTS --> V["vendor/<br>tiny-voca front end · CATT · Supertonic text"]
+    TTS --> V["vendor/<br>tiny-voca front ends · CATT · Supertonic text · dizione"]
     REG["registry/<br>models.yaml + models.local.yaml"] --> F
     STORE["registry/store.py<br>~/.rawi/models/&lt;name&gt;"] --> F
 ```
@@ -41,7 +41,8 @@ flowchart TB
 - **Engines are synchronous.** No asyncio or FastAPI in engines. The server runs them in worker
   threads, so one engine is easy to test and reuse outside the server.
 - **Light base install.** Everything in the base install runs on ONNX Runtime or CTranslate2.
-  PyTorch is only pulled in by the `cohere` and `qwen` extras.
+  PyTorch is only pulled in by the optional extras (`qwen`, `cohere`, `f5`, `chatterbox`,
+  `voxcpm`, `kokoro`). Extras whose pins clash are declared as uv conflicts.
 - **Pinned models.** Every built-in model has an exact commit SHA. Assets from outside Hugging Face
   (the CATT diacritizer) carry a SHA-256 checksum.
 - **Helpful errors.** Every error names the fix. The API uses OpenAI's error format.
@@ -71,6 +72,29 @@ flowchart TB
     ```
 
     Text goes in as Unicode characters with a language tag, so there is no diacritizer.
+
+=== "tiny-voca code-switching (tiny-voca-ar-en)"
+
+    ```text
+    text → split Arabic and English runs (keeping الـ before English words, and digits
+         inside English names) → Arabic: CATT + MSA phonemes · English: dizione phonemes
+         → one shared symbol set → acoustic model (ONNX) → 24 kHz audio
+    ```
+
+=== "PyTorch engines (F5, Chatterbox, VoxCPM, Kokoro)"
+
+    ```text
+    text → normalize → numbers to words → sentences → pieces within the engine's budget
+         → model on CUDA / MPS / CPU (fallback if a device fails) → audio per sentence
+         → joined with 150 ms pauses, peak-limited
+    ```
+
+    | Engine | How it makes the voice |
+    | --- | --- |
+    | `f5_tts` | Flow matching conditioned on a built-in reference clip and its transcript; Vocos vocoder |
+    | `chatterbox` | Speech-token language model + token-to-wave decoder, built-in voice conditionals |
+    | `voxcpm` | Voice designed from a text description in parentheses |
+    | `kokoro` | StyleTTS 2 from espeak-ng phonemes (after CATT diacritization) and a voice-style tensor |
 
 ## Speech to text engines
 

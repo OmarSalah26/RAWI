@@ -1,18 +1,40 @@
 # Text to speech
 
-Rawi reads Arabic text aloud with one of four TTS models. This guide covers choosing a model,
+Rawi reads Arabic text aloud with one of 17 TTS models, from tiny CPU voices to large dialect models. This guide covers choosing a model,
 voices, speed and pitch, long text, output formats and streaming.
 
 ## Choosing a model
+
+### On any CPU, no extras
 
 | Model | Best for | Voices | Sample rate | Speed range |
 | --- | --- | --- | --- | --- |
 | `tiny-voca-ar` (default) | Fast, clear MSA on any CPU | 1 (`a000`) | 24 kHz | 0.25 to 4.0 |
 | `tiny-voca-ar-v2` | MSA with a choice of voice and style | 8 | 24 kHz | 0.25 to 4.0 |
 | `tiny-voca-saudi` | Saudi (Gulf) pronunciation | 1 (`saudi-male`) | 24 kHz | 0.25 to 4.0 |
+| `tiny-voca-ar-en` | MSA with English words mixed in | 2 (`arcs_male`, `arcs_female`) | 24 kHz | 0.25 to 4.0 |
 | `supertonic-3` | Natural preset voices, higher fidelity | 10 | 44.1 kHz | 0.5 to 2.0 |
 
-All four run on the CPU with ONNX Runtime, need no PyTorch and no Hugging Face token.
+These run with ONNX Runtime, need no PyTorch and no Hugging Face token, and are the fastest.
+
+### PyTorch models (optional extras, GPU or Apple Silicon recommended)
+
+| Model | Best for | Voices | Sample rate | Extra |
+| --- | --- | --- | --- | --- |
+| `nabra` | Small female MSA voice, fine on a CPU | 1 (`af_msa`) | 24 kHz | `kokoro` |
+| `silma-tts` | Light MSA model with automatic tashkeel | 1 | 24 kHz | `f5` |
+| `habibi-msa`, `-egy`, `-irq`, `-mar`, `-alg` | One dialect each: MSA, Egyptian, Iraqi, Moroccan, Algerian | 1 each | 24 kHz | `f5` |
+| `chatterbox-ar` | Natural, expressive MSA | 1 | 24 kHz | `chatterbox` |
+| `lahgtna`, `lahgtna-v0` | Many dialects in one model | 1 | 24 kHz | `chatterbox` |
+| `voxcpm2` | Highest fidelity, voice from a description | 4 presets or any description | 48 kHz | `voxcpm` |
+
+Install the extras from [Optional extras](../getting-started/installation.md#optional-extras).
+F5 and Kokoro models accept speed 0.5 to 2.0; Chatterbox and VoxCPM ignore speed (with a warning).
+None of them use the pitch settings.
+
+**Which one for a dialect?** Egyptian: `habibi-egy` or `lahgtna`. Iraqi: `habibi-irq` or
+`lahgtna`. Moroccan / Algerian: `habibi-mar`, `habibi-alg` or `lahgtna`. Saudi: `tiny-voca-saudi`
+(fast) or `lahgtna`. Levantine and Sudanese: `lahgtna`.
 
 ## Voices
 
@@ -52,9 +74,30 @@ or its **name**. If you leave it out, the model's first voice is used.
     rawi run supertonic-3 "مرحبًا، كيف يمكنني مساعدتك؟" --voice F3 -o hi.wav
     ```
 
-=== "tiny-voca-ar / tiny-voca-saudi"
+=== "tiny-voca-ar-en"
 
-    One voice each (`a000` / `saudi-male`); `--voice` can be left out.
+    | id | name |
+    | --- | --- |
+    | `0` | `arcs_male` (default) |
+    | `1` | `arcs_female` |
+
+    ```bash
+    rawi run tiny-voca-ar-en "اجتماع الـ team غدا على Zoom" --voice arcs_female -o meeting.wav
+    ```
+
+=== "voxcpm2"
+
+    Presets `male`, `female`, `narrator` and `news`, or any description in parentheses
+    (English works best):
+
+    ```bash
+    rawi run voxcpm2 "مرحبًا بكم" --voice "(A young woman, cheerful and fast)" -o hi.wav
+    ```
+
+=== "Single-voice models"
+
+    `tiny-voca-ar` (`a000`), `tiny-voca-saudi` (`saudi-male`), `nabra` (`af_msa`), and the
+    Chatterbox, Lahgtna, SILMA and Habibi models have one voice each; leave `--voice` out.
 
 **OpenAI voice names.** Apps written for OpenAI send voices like `alloy` or `nova`. Rawi doesn't
 fail on these: it uses the model's default voice and adds a warning (in the CLI output, or the
@@ -87,8 +130,8 @@ Rawi prepares Arabic text before it reaches the model:
 5. **Phonemes**: rule-based MSA phonemes feed the acoustic model. `tiny-voca-saudi` drops the
    optional MSA case endings (i'rab) the way Saudi speakers read.
 
-Text in other scripts (Latin letters, for example) is skipped by the tiny-voca models with a
-warning. Write English words in Arabic letters if you need them read.
+Text in other scripts (Latin letters, for example) is skipped by the Arabic-only tiny-voca models
+with a warning. To mix English words into Arabic sentences, use `tiny-voca-ar-en`.
 
 !!! tip "Getting the best pronunciation"
     - Add tashkeel to names and ambiguous words: `عَلِم` vs `عِلْم`.

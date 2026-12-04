@@ -733,6 +733,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#chatterbox-in-its-own-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chatterbox in its own environment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#gated-models-and-hf_token" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1948,6 +1959,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#chatterbox-in-its-own-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chatterbox in its own environment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#gated-models-and-hf_token" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2107,9 +2129,9 @@ instructions.</p>
 is tagged. See the <a href="../../guides/docker/">Docker guide</a> for Compose, Open WebUI, and the Cohere
 image.</p>
 <h2 id="optional-extras">Optional extras<a class="headerlink" href="#optional-extras" title="Permanent link">&para;</a></h2>
-<p>The base install covers <code>tiny-voca-ar</code>, <code>tiny-voca-ar-v2</code>, <code>tiny-voca-saudi</code>, <code>supertonic-3</code> and
-every Whisper model, with no PyTorch. Two speech-to-text models need an extra set of
-dependencies (PyTorch and Hugging Face Transformers, roughly 1 to 3 GB):</p>
+<p>The base install runs these models with no PyTorch: <code>tiny-voca-ar</code>, <code>tiny-voca-ar-v2</code>,
+<code>tiny-voca-saudi</code>, <code>tiny-voca-ar-en</code>, <code>supertonic-3</code> and every Whisper model. The other models
+need an extra set of dependencies that includes PyTorch (roughly 1 to 3 GB each):</p>
 <table>
 <thead>
 <tr>
@@ -2120,25 +2142,57 @@ dependencies (PyTorch and Hugging Face Transformers, roughly 1 to 3 GB):</p>
 </thead>
 <tbody>
 <tr>
-<td><code>cohere</code></td>
-<td><code>cohere-ar</code> (gated, also needs <code>HF_TOKEN</code>)</td>
-<td><code>uv tool install "rawi[cohere] @ git+https://github.com/OmarSalah26/RAWI"</code></td>
-</tr>
-<tr>
 <td><code>qwen</code></td>
 <td><code>qwen3-asr</code></td>
-<td><code>uv tool install "rawi[qwen] @ git+https://github.com/OmarSalah26/RAWI"</code></td>
+<td><code>uv tool install --force "rawi[qwen] @ git+https://github.com/OmarSalah26/RAWI"</code></td>
+</tr>
+<tr>
+<td><code>cohere</code></td>
+<td><code>cohere-ar</code> (gated, also needs <code>HF_TOKEN</code>)</td>
+<td><code>uv tool install --force "rawi[cohere] @ git+https://github.com/OmarSalah26/RAWI"</code></td>
+</tr>
+<tr>
+<td><code>f5</code></td>
+<td><code>silma-tts</code>, <code>habibi-msa</code>, <code>habibi-egy</code>, <code>habibi-irq</code>, <code>habibi-mar</code>, <code>habibi-alg</code></td>
+<td><code>uv tool install --force "rawi[f5] @ git+https://github.com/OmarSalah26/RAWI"</code></td>
+</tr>
+<tr>
+<td><code>kokoro</code></td>
+<td><code>nabra</code> (bundles espeak-ng, GPL-3.0)</td>
+<td><code>uv tool install --force "rawi[kokoro] @ git+https://github.com/OmarSalah26/RAWI"</code></td>
+</tr>
+<tr>
+<td><code>voxcpm</code></td>
+<td><code>voxcpm2</code></td>
+<td><code>uv tool install --force "rawi[voxcpm] @ git+https://github.com/OmarSalah26/RAWI"</code></td>
+</tr>
+<tr>
+<td><code>chatterbox</code></td>
+<td><code>chatterbox-ar</code>, <code>lahgtna</code>, <code>lahgtna-v0</code></td>
+<td>see below: install it on its own</td>
 </tr>
 <tr>
 <td><code>all</code></td>
-<td>both</td>
-<td><code>uv tool install "rawi[all] @ git+https://github.com/OmarSalah26/RAWI"</code></td>
+<td><code>cohere</code> + <code>qwen</code></td>
+<td><code>uv tool install --force "rawi[all] @ git+https://github.com/OmarSalah26/RAWI"</code></td>
 </tr>
 </tbody>
 </table>
-<p>With pip or pipx, the same names work: <code>pipx install "rawi[qwen] @ git+https://github.com/OmarSalah26/RAWI"</code>.
-If you already installed Rawi with uv, re-run <code>uv tool install</code> with the extra and <code>--force</code>.</p>
+<p>Combine extras with commas, for example <code>"rawi[qwen,f5,kokoro] @ git+https://github.com/OmarSalah26/RAWI"</code>. With pip or pipx the
+same names work: <code>pipx install "rawi[f5] @ git+https://github.com/OmarSalah26/RAWI"</code>.</p>
 <p>If you try a model whose extra is missing, Rawi stops and prints the exact install command.</p>
+<h3 id="chatterbox-in-its-own-environment">Chatterbox in its own environment<a class="headerlink" href="#chatterbox-in-its-own-environment" title="Permanent link">&para;</a></h3>
+<p><code>rawi[chatterbox]</code> pins its own versions of PyTorch and Transformers, so it can't be installed
+together with any other extra. Run it in a separate environment; it shares your downloaded models
+because both use the same <code>~/.rawi</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># one-off runs, no install needed</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>uvx<span class="w"> </span>--from<span class="w"> </span><span class="s2">"rawi[chatterbox] @ git+https://github.com/OmarSalah26/RAWI"</span><span class="w"> </span>rawi<span class="w"> </span>run<span class="w"> </span>chatterbox-ar<span class="w"> </span><span class="s2">"مرحبا بكم"</span><span class="w"> </span>-o<span class="w"> </span>hi.wav<span class="w"> </span>-y
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="c1"># or a dedicated virtualenv with its own `rawi serve`</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>uv<span class="w"> </span>venv<span class="w"> </span>~/.venvs/rawi-chatterbox
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--python<span class="w"> </span>~/.venvs/rawi-chatterbox<span class="w"> </span><span class="s2">"rawi[chatterbox] @ git+https://github.com/OmarSalah26/RAWI"</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>~/.venvs/rawi-chatterbox/bin/rawi<span class="w"> </span>serve<span class="w"> </span>--port<span class="w"> </span><span class="m">11436</span>
+</code></pre></div>
 <h3 id="gated-models-and-hf_token">Gated models and <code>HF_TOKEN</code><a class="headerlink" href="#gated-models-and-hf_token" title="Permanent link">&para;</a></h3>
 <p><code>cohere-ar</code> is gated on Hugging Face: you must accept its terms before you can download it.</p>
 <ol>
@@ -2148,16 +2202,16 @@ If you already installed Rawi with uv, re-run <code>uv tool install</code> with 
 <li>Create a read token at <a href="https://huggingface.co/settings/tokens">huggingface.co/settings/tokens</a>.</li>
 <li>
 <p>Make it available to Rawi:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">HF_TOKEN</span><span class="o">=</span>hf_...<span class="w">            </span><span class="c1"># add to ~/.zshrc or ~/.bashrc to keep it</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>rawi<span class="w"> </span>pull<span class="w"> </span>cohere-ar
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">HF_TOKEN</span><span class="o">=</span>hf_...<span class="w">            </span><span class="c1"># add to ~/.zshrc or ~/.bashrc to keep it</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>rawi<span class="w"> </span>pull<span class="w"> </span>cohere-ar
 </code></pre></div>
 </li>
 </ol>
 <p>The token is only used to download. Transcription itself runs offline.</p>
 <h2 id="upgrading-and-uninstalling">Upgrading and uninstalling<a class="headerlink" href="#upgrading-and-uninstalling" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>uv<span class="w"> </span>tool<span class="w"> </span>upgrade<span class="w"> </span>rawi<span class="w">                 </span><span class="c1"># or: uv tool install --force "rawi @ git+https://github.com/OmarSalah26/RAWI"</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>uv<span class="w"> </span>tool<span class="w"> </span>uninstall<span class="w"> </span>rawi<span class="w">               </span><span class="c1"># or: pipx uninstall rawi</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>rm<span class="w"> </span>-rf<span class="w"> </span>~/.rawi<span class="w">                       </span><span class="c1"># also delete downloaded models and settings</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>uv<span class="w"> </span>tool<span class="w"> </span>upgrade<span class="w"> </span>rawi<span class="w">                 </span><span class="c1"># or: uv tool install --force "rawi @ git+https://github.com/OmarSalah26/RAWI"</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>uv<span class="w"> </span>tool<span class="w"> </span>uninstall<span class="w"> </span>rawi<span class="w">               </span><span class="c1"># or: pipx uninstall rawi</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>rm<span class="w"> </span>-rf<span class="w"> </span>~/.rawi<span class="w">                       </span><span class="c1"># also delete downloaded models and settings</span>
 </code></pre></div>
 <h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
 <ul>

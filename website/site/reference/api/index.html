@@ -2351,7 +2351,7 @@ that solves it:</p>
 <td><code>speed</code></td>
 <td>number</td>
 <td><code>1.0</code></td>
-<td>tiny-voca models 0.25 to 4.0, <code>supertonic-3</code> 0.5 to 2.0</td>
+<td>tiny-voca models 0.25 to 4.0; <code>supertonic-3</code>, F5 (SILMA, Habibi) and Kokoro (Nabra) models 0.5 to 2.0; Chatterbox and VoxCPM ignore it</td>
 </tr>
 <tr>
 <td><code>stream</code></td>
@@ -2383,7 +2383,7 @@ that solves it:</p>
 <h3 id="response">Response<a class="headerlink" href="#response" title="Permanent link">&para;</a></h3>
 <p>The audio bytes, with <code>Content-Type</code> set to the format (<code>audio/wav</code>, <code>audio/flac</code>, <code>audio/mpeg</code>,
 …). <code>pcm</code> is raw 16-bit little-endian mono at the model's sample rate (24,000 Hz for tiny-voca
-models, 44,100 Hz for <code>supertonic-3</code>).</p>
+models and most PyTorch models, 44,100 Hz for <code>supertonic-3</code>, 48,000 Hz for <code>voxcpm2</code>).</p>
 <table>
 <thead>
 <tr>
