@@ -7,7 +7,7 @@ OpenAI client can call by changing one URL.
 
 Everything runs locally. No text or audio leaves your computer, and there is no account to create.
 
-[English](#quick-start) · [العربية](#راوي-بالعربية) · [Documentation](https://omarsalah26.github.io/RAWI/docs/) · [Model hub](https://omarsalah26.github.io/RAWI/)
+[English](#quick-start) · [العربية](#راوي-بالعربية) · [Documentation](https://omarsalah26.github.io/RAWI/docs/) · [Model hub](https://omarsalah26.github.io/RAWI/docs/hub/)
 
 > **Status:** v0.0.1, pre-release. Not on PyPI yet, so you install it from GitHub. The CLI and
 > the OpenAI-compatible API are working; options may still grow.
@@ -115,7 +115,7 @@ Other commands: `rawi models available` (every model), `rawi list` (downloaded),
 | `cohere-ar` | STT | 4.1 GB | Best Arabic and dialect accuracy; gated, needs `rawi[cohere]` |
 
 ★ default for its task. Licenses and sources are in [NOTICE](NOTICE); browse the models on the
-[model hub](https://omarsalah26.github.io/RAWI/) or add your own with
+[model hub](https://omarsalah26.github.io/RAWI/docs/hub/) or add your own with
 [docs/MODELS.md](docs/MODELS.md).
 
 ## Use it from apps

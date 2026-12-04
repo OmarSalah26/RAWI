@@ -5,6 +5,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Model hub inside the docs site
+- The model hub is now a page of the documentation site (`/RAWI/docs/hub/`), so it has the same
+  header, tabs, search and light/dark toggle as every other page. `hub/build.py --docs-page`
+  generates `website/docs/hub.md` from `models.yaml`, and `--redirect` turns the old address
+  (`/RAWI/`) into a redirect to it. `models.json` stays at `/RAWI/models.json`.
+
 ### Docs: new models and engines
 - Documentation site and README updated for the 12 TTS models added since the docs were
   written (`tiny-voca-ar-en`, `nabra`, `silma-tts`, five `habibi-*`, `chatterbox-ar`, `lahgtna`,
