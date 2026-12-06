@@ -16,7 +16,8 @@ Rawi writes `hello.wav` and prints how long synthesis took:
 ✓ Wrote hello.wav (3.4 s of audio in 0.41 s, 8x real time). The voice is synthetic.
 ```
 
-`--play` plays the file on macOS. Elsewhere, open `hello.wav` in any audio player.
+`--play` plays the file on macOS. On Windows run `start hello.wav`; elsewhere, open `hello.wav`
+in any audio player.
 
 !!! tip
     If you skip `rawi pull`, `rawi run` asks whether to download the model first. Add `-y` to

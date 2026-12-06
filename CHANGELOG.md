@@ -14,6 +14,8 @@ All notable changes to this project are documented here. The format follows
   listed twice.
 - Windows install steps: uv, ffmpeg and Git with winget, then the same `uv tool install` as
   macOS and Linux, in English and Arabic.
+- Docs site and `docs/INSTALL.md`: the same native Windows steps (installation page with uv and
+  pipx tabs, Arabic quickstart, FAQ, home page), replacing "not tested, use Docker or WSL 2".
 
 ### Streaming TTS for every model
 - `/v1/audio/speech` streams on request for every TTS model; non-streaming stays the default.

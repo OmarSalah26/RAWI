@@ -1,6 +1,7 @@
 # Installation
 
-Rawi runs natively on **macOS** (Apple Silicon or Intel) and **Linux**, or anywhere Docker runs.
+Rawi runs natively on **macOS** (Apple Silicon or Intel), **Windows** and **Linux**, or anywhere
+Docker runs.
 Models are not bundled: `rawi pull` downloads them on demand into `~/.rawi` (change this with
 [`RAWI_HOME`](../reference/configuration.md)).
 
@@ -72,8 +73,40 @@ uv tool install "rawi @ git+https://github.com/OmarSalah26/RAWI"
 
 ## Windows
 
-Windows is not tested yet. Use [Docker](../guides/docker.md) or WSL 2 with the Linux
-instructions.
+Windows installs the same way as macOS: install uv and ffmpeg, then Rawi. In **PowerShell**:
+
+=== "uv (recommended)"
+
+    ```powershell
+    # 1. Tools: uv, ffmpeg, and Git (uv needs Git to install from GitHub)
+    winget install --id=astral-sh.uv -e
+    winget install --id=Gyan.FFmpeg -e
+    winget install --id=Git.Git -e
+    #    no winget? powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+
+    # 2. Close and reopen PowerShell, then install Rawi
+    uv tool install "rawi @ git+https://github.com/OmarSalah26/RAWI"
+
+    # 3. Check it works
+    rawi version
+    ```
+
+=== "pipx"
+
+    ```powershell
+    winget install --id=Gyan.FFmpeg -e
+    winget install --id=Git.Git -e
+    py -m pip install --user pipx
+    py -m pipx ensurepath
+    # close and reopen PowerShell
+    pipx install "git+https://github.com/OmarSalah26/RAWI"
+    rawi version
+    ```
+
+Models go in `%USERPROFILE%\.rawi`. `--play` only works on macOS, so play a result with
+`start hello.wav`. In PowerShell, call `curl.exe` rather than `curl` (an alias for
+`Invoke-WebRequest`) when you try the API examples. [Docker](../guides/docker.md) and WSL 2 with
+the Linux instructions work too.
 
 ## Docker
 
