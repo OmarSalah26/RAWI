@@ -32,7 +32,7 @@ def test_factory_imports_no_torch() -> None:
         "import sys\n"
         "from rawi.engines.factory import engine_class\n"
         "names = ('tiny_voca_onnx', 'supertonic_onnx', 'faster_whisper', 'cohere_asr',"
-        " 'qwen3_asr')\n"
+        " 'qwen3_asr', 'sirocco_asr')\n"
         "[engine_class(n) for n in names]\n"
         "print([m for m in ('torch', 'transformers', 'faster_whisper', 'onnxruntime')"
         " if m in sys.modules])\n"
@@ -129,6 +129,18 @@ def test_long_text_is_chunked_under_budget(engine: TinyVocaEngine) -> None:
 def test_stream_yields_per_sentence(engine: TinyVocaEngine) -> None:
     chunks = list(engine.synthesize_stream("واحد. اثنان. ثلاثة"))
     assert len(chunks) == 3
+
+
+def test_stream_cuts_long_sentences_at_commas(engine: TinyVocaEngine) -> None:
+    long = "ذهبنا إلى السوق في الصباح الباكر، واشترينا خبزا وجبنا، ثم عدنا إلى البيت."
+    engine.budget = 10_000
+    session = engine._session
+    assert isinstance(session, FakeSession)
+    chunks = list(engine.synthesize_stream(long))
+    assert len(chunks) == 3 and len(session.calls) == 3  # one model call per clause
+    session.calls.clear()
+    engine.synthesize(long)
+    assert len(session.calls) == 1  # non-streaming keeps the whole sentence
 
 
 def test_warnings_and_voice_fallback(engine: TinyVocaEngine) -> None:

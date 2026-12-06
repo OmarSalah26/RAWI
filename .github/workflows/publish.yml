@@ -1,0 +1,87 @@
+# Publish Rawi to PyPI with Trusted Publishing (no passwords or tokens stored anywhere).
+#
+#   Real release:  bump __version__ in src/rawi/__init__.py, merge to main, then
+#                    git tag v0.1.0 && git push origin v0.1.0
+#                  -> builds and uploads to https://pypi.org/project/rawi-speech/
+#
+#   Practice run:  Actions tab -> "Publish to PyPI" -> "Run workflow"
+#                  -> builds and uploads to https://test.pypi.org/project/rawi-speech/
+#
+# One-time setup (see docs/RELEASING.md): add a "pending publisher" on pypi.org and on
+# test.pypi.org for this repository and workflow, and create the GitHub environments
+# "pypi" and "testpypi" under Settings -> Environments.
+
+name: Publish to PyPI
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build wheel and sdist
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Check the tag matches the package version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          version=$(sed -n 's/^__version__ = "\(.*\)"$/\1/p' src/rawi/__init__.py)
+          tag="${GITHUB_REF_NAME#v}"
+          if [ "$version" != "$tag" ]; then
+            echo "::error::Tag v$tag does not match __version__ = \"$version\" in src/rawi/__init__.py. Set __version__ to \"$tag\", commit, and tag that commit."
+            exit 1
+          fi
+
+      - name: Build
+        run: uv build
+
+      - name: Check metadata (what PyPI will validate)
+        run: uvx twine check --strict dist/*
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish-pypi:
+    name: Upload to PyPI
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/rawi-speech/
+    permissions:
+      id-token: write   # lets PyPI verify this workflow; replaces a password
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+
+  publish-testpypi:
+    name: Upload to TestPyPI
+    if: github.event_name == 'workflow_dispatch'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: testpypi
+      url: https://test.pypi.org/project/rawi-speech/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          repository-url: https://test.pypi.org/legacy/

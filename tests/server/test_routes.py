@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import base64
 import io
 import json
 from collections.abc import Iterator
@@ -82,6 +83,116 @@ def test_speech_stream_error_before_headers(client: TestClient, manager: ModelMa
     )
     assert r.status_code == 400
     assert "Arabic" in _err(r)["message"]
+    assert manager.ps()[0]["in_use"] == 0
+
+
+def _sse_events(r: Any) -> list[dict[str, Any]]:
+    text = "".join(r.iter_text())
+    assert text.endswith("\n\n")
+    events = []
+    for block in text.strip().split("\n\n"):
+        assert block.startswith("data: ")
+        events.append(json.loads(block[len("data: ") :]))
+    return events
+
+
+def test_speech_not_streamed_by_default(client: TestClient) -> None:
+    r = client.post("/v1/audio/speech", json={"model": "tiny-voca-ar", "input": AR})
+    assert r.status_code == 200
+    assert "x-rawi-processing-ms" in r.headers
+    assert "x-rawi-first-chunk-ms" not in r.headers
+
+
+def test_speech_stream_pcm(client: TestClient) -> None:
+    body = {"model": "tiny-voca-ar", "input": AR, "stream": True, "response_format": "pcm"}
+    with client.stream("POST", "/v1/audio/speech", json=body) as r:
+        assert r.status_code == 200
+        assert r.headers["content-type"] == "audio/pcm"
+        assert "x-rawi-first-chunk-ms" in r.headers
+        data = b"".join(r.iter_bytes())
+    assert len(data) == 3 * (SR // 10) * 2
+
+
+def test_speech_stream_sse(client: TestClient) -> None:
+    body = {"model": "tts-1", "input": AR, "stream_format": "sse", "response_format": "pcm"}
+    with client.stream("POST", "/v1/audio/speech", json=body) as r:
+        assert r.status_code == 200
+        assert r.headers["content-type"].startswith("text/event-stream")
+        assert r.headers["x-rawi-synthetic"] == "true"
+        events = _sse_events(r)
+    deltas = [e for e in events if e["type"] == "speech.audio.delta"]
+    assert len(deltas) == 3
+    audio = b"".join(base64.b64decode(e["audio"]) for e in deltas)
+    assert len(audio) == 3 * (SR // 10) * 2
+    assert events[-1]["type"] == "speech.audio.done"
+    assert set(events[-1]["usage"]) == {"input_tokens", "output_tokens", "total_tokens"}
+
+
+def test_speech_stream_sse_wav_header_in_first_delta(client: TestClient) -> None:
+    body = {"model": "tiny-voca-ar", "input": AR, "stream_format": "sse"}
+    with client.stream("POST", "/v1/audio/speech", json=body) as r:
+        events = _sse_events(r)
+    assert base64.b64decode(events[0]["audio"])[:4] == b"RIFF"
+
+
+def test_speech_stream_audio_format_alone_is_not_streamed(client: TestClient) -> None:
+    # OpenAI's default stream_format; without "stream": true the reply is one whole file.
+    body = {"model": "tiny-voca-ar", "input": AR, "stream_format": "audio"}
+    r = client.post("/v1/audio/speech", json=body)
+    assert r.status_code == 200 and "x-rawi-processing-ms" in r.headers
+
+
+@pytest.mark.skipif(aio.ffmpeg_path() is None, reason="needs ffmpeg")
+def test_speech_stream_mp3(client: TestClient) -> None:
+    body = {"model": "tiny-voca-ar", "input": AR, "stream": True, "response_format": "mp3"}
+    with client.stream("POST", "/v1/audio/speech", json=body) as r:
+        assert r.status_code == 200 and r.headers["content-type"] == "audio/mpeg"
+        data = b"".join(r.iter_bytes())
+    # three separately encoded pieces decode as one stream of all three pieces' audio
+    audio, _ = aio.decode(data, SR)
+    assert len(audio) >= 3 * (SR // 10)
+
+
+@pytest.mark.parametrize("fmt", ["flac", "opus"])
+def test_speech_stream_rejects_unstreamable_formats(client: TestClient, fmt: str) -> None:
+    body = {"model": "tiny-voca-ar", "input": AR, "stream": True, "response_format": fmt}
+    r = client.post("/v1/audio/speech", json=body)
+    assert r.status_code == 400
+    assert "cannot be streamed" in _err(r)["message"]
+
+
+def test_speech_stream_rejects_unknown_stream_format(client: TestClient) -> None:
+    body = {"model": "tiny-voca-ar", "input": AR, "stream_format": "json"}
+    r = client.post("/v1/audio/speech", json=body)
+    assert r.status_code == 400 and _err(r)["type"] == "invalid_request_error"
+
+
+def test_speech_sse_error_before_headers(client: TestClient, manager: ModelManager) -> None:
+    body = {"model": "tiny-voca-ar", "input": "hello", "stream_format": "sse"}
+    r = client.post("/v1/audio/speech", json=body)
+    assert r.status_code == 400 and "Arabic" in _err(r)["message"]
+    assert manager.ps()[0]["in_use"] == 0
+
+
+def test_speech_sse_error_mid_stream(
+    client: TestClient, manager: ModelManager, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from rawi.errors import InvalidInputError
+
+    original = FakeTTS.synthesize_stream
+
+    def broken(self: FakeTTS, *args: Any, **kwargs: Any) -> Iterator[Any]:
+        yield next(original(self, *args, **kwargs))
+        raise InvalidInputError("the model broke", fix="rawi ps")
+
+    monkeypatch.setattr(FakeTTS, "synthesize_stream", broken)
+    body = {"model": "tiny-voca-ar", "input": AR, "stream_format": "sse"}
+    with client.stream("POST", "/v1/audio/speech", json=body) as r:
+        assert r.status_code == 200
+        events = _sse_events(r)
+    assert events[0]["type"] == "speech.audio.delta"
+    assert events[-1]["type"] == "error"
+    assert "the model broke" in events[-1]["error"]["message"]
     assert manager.ps()[0]["in_use"] == 0
 
 

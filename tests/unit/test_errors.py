@@ -41,4 +41,5 @@ def test_statuses() -> None:
 def test_suggestions_in_message() -> None:
     err = ModelNotFoundError("tiny-voca", ["tiny-voca-ar"])
     assert "Did you mean: tiny-voca-ar?" in err.message
-    assert 'pip install "rawi[cohere]"' in (MissingExtraError("cohere-ar", "cohere").fix or "")
+    fix = MissingExtraError("cohere-ar", "cohere").fix or ""
+    assert 'pip install "rawi-speech[cohere]"' in fix

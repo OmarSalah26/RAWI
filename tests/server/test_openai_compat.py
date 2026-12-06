@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import base64
+import json
 import socket
 import threading
 import time
@@ -69,6 +71,17 @@ def test_speech_streaming_response(client: object) -> None:
     ) as resp:
         data = b"".join(resp.iter_bytes())
     assert len(data) > 0 and len(data) % 2 == 0
+
+
+def test_speech_sse_with_openai_sdk(client: object) -> None:
+    with client.audio.speech.with_streaming_response.create(  # type: ignore[attr-defined]
+        model="tts-1", voice="alloy", input=AR, response_format="pcm", stream_format="sse"
+    ) as resp:
+        lines = [line for line in resp.iter_lines() if line]
+    events = [json.loads(line.removeprefix("data: ")) for line in lines]
+    assert events[0]["type"] == "speech.audio.delta"
+    assert len(base64.b64decode(events[0]["audio"])) > 0
+    assert events[-1]["type"] == "speech.audio.done"
 
 
 def test_transcriptions_create(client: object, tmp_path: Path) -> None:

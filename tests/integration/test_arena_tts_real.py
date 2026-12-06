@@ -40,7 +40,7 @@ ARENA = [
     "speecht5-ar",
     "omnivoice",
     # Apple Silicon only
-    "moss-tts-nano",
+    "voxtral-tts",
 ]
 # Dialect, cloning and multilingual models are judged loosely: Whisper hears dialect as
 # MSA-ish text, and the multilingual models have a foreign accent in Arabic.
@@ -51,7 +51,7 @@ MAX_CER = {
     "xtts-v2": 0.5,
     "speecht5-ar": 0.5,
     "omnivoice": 0.5,
-    "moss-tts-nano": 0.6,
+    "voxtral-tts": 0.5,
 }
 
 
@@ -78,7 +78,7 @@ def stt(store: Store) -> Iterator[STTEngine]:
 def test_round_trip(name: str, store: Store, request: pytest.FixtureRequest) -> None:
     spec = Registry.load().get(name)
     if spec.requires_extra and not extra_installed(spec.requires_extra):
-        pytest.skip(f'needs pip install "rawi[{spec.requires_extra}]"')
+        pytest.skip(f'needs pip install "rawi-speech[{spec.requires_extra}]"')
     stt: STTEngine = request.getfixturevalue("stt")  # pulled only when a model runs
     local = store.pull(spec)
     tts = create_engine(local.spec, local.path, "cpu")

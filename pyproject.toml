@@ -1,6 +1,9 @@
 [project]
-name = "rawi"
-version = "0.0.1"
+# PyPI name (the name "rawi" was not available on PyPI). Only `pip install` uses it: the
+# project, the `rawi` command and `import rawi` keep the name Rawi.
+name = "rawi-speech"
+# The version lives in src/rawi/__init__.py (__version__); change it there for a release.
+dynamic = ["version"]
 description = "Ollama-style local runtime for Arabic speech models (TTS + STT) with an OpenAI-compatible API."
 readme = "README.md"
 license = "Apache-2.0"
@@ -9,6 +12,12 @@ requires-python = ">=3.10"
 authors = [{ name = "Rawi contributors" }]
 keywords = ["arabic", "tts", "stt", "speech", "asr", "openai", "local"]
 classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.11",
     "Natural Language :: Arabic",
@@ -49,6 +58,15 @@ qwen = [
     "transformers>=5.13.0",
     "accelerate>=1.0",
 ]
+# Sirocco-ASR-v1 (CC-BY-NC-4.0): its remote code is checked with transformers 5.14.1 and 5.23.
+sirocco = [
+    "torch>=2.4",
+    "transformers>=5.14.1",
+    "accelerate>=1.0",
+    # transformers refuses to load modeling_hybrid.py unless every package it imports is installed.
+    "julius>=0.2",
+    "librosa>=0.10",
+]
 # TTS engines from the Arabic TTS Arena. Each pulls in torch; they are separate extras because
 # their pins clash (see [tool.uv] conflicts below), so install only the ones you need.
 # Chatterbox Multilingual V3 and Lahgtna (MIT).
@@ -76,7 +94,8 @@ kokoro = [
 # Non-commercial Arena models (each model's license is in `rawi show <model>`).
 # Coqui XTTS v2 and Fasih (weights CPML; coqui-tts is MPL-2.0).
 xtts = [
-    "coqui-tts>=0.27.5",
+    "coqui-tts[codec]>=0.27.5",
+    "six",  # imported by coqui-tts but not declared
     "torch>=2.4",
     "torchaudio>=2.4",
 ]
@@ -91,9 +110,9 @@ speecht5 = [
 omnivoice = [
     "omnivoice>=0.2.1",
 ]
-# Apple Silicon only: Voxtral TTS, Higgs TTS 3, Fish S2 Pro, MOSS-TTS-Nano through mlx-audio.
+# Apple Silicon only: Voxtral TTS, Higgs TTS 3, Fish S2 Pro through mlx-audio.
 mlx = [
-    "mlx-audio>=0.6.9; sys_platform == 'darwin' and platform_machine == 'arm64' and python_version >= '3.11'",
+    "mlx-audio[tts]>=0.6.9; sys_platform == 'darwin' and platform_machine == 'arm64' and python_version >= '3.11'",
 ]
 dev = [
     "pytest>=8.2",
@@ -103,18 +122,22 @@ dev = [
     "types-PyYAML",
     "openai>=1.50",
 ]
-all = ["rawi[cohere]", "rawi[qwen]"]
+all = ["rawi-speech[cohere]", "rawi-speech[qwen]", "rawi-speech[sirocco]"]
 
 [project.scripts]
 rawi = "rawi.cli:app"
 
 [project.urls]
 Homepage = "https://github.com/OmarSalah26/RAWI"
+Documentation = "https://omarsalah26.github.io/RAWI/docs/"
+Changelog = "https://github.com/OmarSalah26/RAWI/blob/main/CHANGELOG.md"
+Issues = "https://github.com/OmarSalah26/RAWI/issues"
 
 [tool.uv]
 # These extras pin incompatible versions of torch/transformers/numpy; uv resolves each separately.
 conflicts = [
     [{ extra = "chatterbox" }, { extra = "qwen" }],
+    [{ extra = "chatterbox" }, { extra = "sirocco" }],
     [{ extra = "chatterbox" }, { extra = "cohere" }],
     [{ extra = "chatterbox" }, { extra = "voxcpm" }],
     [{ extra = "chatterbox" }, { extra = "f5" }],
@@ -132,8 +155,23 @@ conflicts = [
 requires = ["hatchling>=1.26"]
 build-backend = "hatchling.build"
 
+[tool.hatch.version]
+path = "src/rawi/__init__.py"
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/rawi"]
+
+# Keep the source archive small: code, tests and the files PyPI shows. No lock file, website,
+# hub, Docker files or local audio.
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src/rawi",
+    "/tests",
+    "/README.md",
+    "/CHANGELOG.md",
+    "/LICENSE",
+    "/NOTICE",
+]
 
 [tool.ruff]
 line-length = 100

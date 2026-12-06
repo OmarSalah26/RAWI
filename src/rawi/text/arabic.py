@@ -97,3 +97,21 @@ def has_arabic(text: str) -> bool:
 def skipped_spans(text: str) -> list[str]:
     """Latin words and emoji the Arabic front end will not pronounce."""
     return [m.group(0) for m in _SKIPPED.finditer(text)]
+
+
+#: Sentences longer than this are cut at clause punctuation when streaming, so the first audio
+#: is ready after one short clause instead of a whole long sentence.
+CLAUSE_SPLIT_CHARS = 50
+
+
+def split_clauses(sentence: str, max_chars: int = CLAUSE_SPLIT_CHARS) -> list[str]:
+    """Cut a long sentence at ``، , ; ؛ :`` (punctuation stays with its clause).
+
+    Sentences of at most ``max_chars`` characters, or with no clause punctuation, come back
+    whole.
+    """
+    sentence = sentence.strip()
+    if len(sentence) <= max_chars:
+        return [sentence] if sentence else []
+    parts = [p.strip() for p in _CLAUSE_END.split(sentence) if p.strip()]
+    return parts or [sentence]

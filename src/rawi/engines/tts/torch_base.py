@@ -8,8 +8,9 @@ torch-free. The base class handles the parts every engine needs the same way:
 * ``device="auto"`` tries CUDA, then Apple MPS, then CPU (same order as the STT engines);
 * text is normalized, numbers are read out in Arabic words, and the text is split into
   sentences, then into pieces no longer than the engine's budget;
-* audio is produced one sentence at a time (that is what streaming yields), joined with a
-  short silence and limited to a 0.99 peak.
+* audio is produced one sentence at a time (streaming also cuts long sentences at commas and
+  yields each clause as soon as it is ready), joined with a short silence and limited to a
+  0.99 peak.
 
 Subclasses implement ``_load_model(device)``, ``_unload_model()`` and ``_generate(piece, voice,
 speed, opts)``.
@@ -23,7 +24,7 @@ from collections.abc import Iterator
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, ClassVar
 
-from rawi.engines.base import SpeechResult, TTSEngine
+from rawi.engines.base import SpeechResult, TTSEngine, stream_pieces
 from rawi.engines.stt.cohere import candidate_devices
 from rawi.errors import InvalidInputError, MissingExtraError, ModelNotPulledError
 from rawi.registry.store import extra_installed
@@ -45,7 +46,7 @@ class TorchTTSEngine(TTSEngine):
     Per call: ``seed`` (int, repeatable output), ``silence_ms`` between sentences.
     """
 
-    #: Optional dependency group (``pip install "rawi[<extra>]"``).
+    #: Optional dependency group (``pip install "rawi-speech[<extra>]"``).
     EXTRA: ClassVar[str] = ""
     #: Largest piece of text passed to the model in one call (as measured by ``measure``).
     MAX_PIECE: ClassVar[int] = 300
@@ -193,7 +194,11 @@ class TorchTTSEngine(TTSEngine):
     def synthesize_stream(
         self, text: str, voice: str | None = None, speed: float = 1.0, **opts: Any
     ) -> Iterator[SpeechResult]:
-        """One result per sentence (each but the last ending with the inter-sentence gap)."""
+        """One result per sentence, or per clause of a long sentence, as soon as it is ready.
+
+        The pause between pieces is put at the start of the next piece, never at the end.
+        ``split_clauses=False`` keeps whole sentences (the non-streaming path uses that).
+        """
         import numpy as np
 
         if not SPEED_RANGE[0] <= speed <= SPEED_RANGE[1]:
@@ -216,29 +221,30 @@ class TorchTTSEngine(TTSEngine):
         seed = self._option(opts, "seed")
         if seed is not None:
             self._seed(int(seed))
-        gap = np.zeros(
-            int(float(opts.get("silence_ms", DEFAULT_SILENCE_MS)) * self.sample_rate / 1000),
-            dtype=np.float32,
-        )
+        pause_s = float(opts.get("silence_ms", DEFAULT_SILENCE_MS)) / 1000
+        gap = np.zeros(int(pause_s / 2 * self.sample_rate), dtype=np.float32)
 
         def dropped(piece: str) -> None:
             warnings.append(f"skipped a word too long to read: {piece[:30]}")
 
-        produced = False
-        for i, sentence in enumerate(sentences):
-            pieces = arabic.chunk_by_budget(sentence, self.measure, self.max_piece, dropped)
-            waves = [self._generate(p, vid, speed, opts) for p in pieces]
-            waves = [w for w in waves if w.size]
+        def render(piece: str) -> npt.NDArray[np.float32]:
+            parts = arabic.chunk_by_budget(piece, self.measure, self.max_piece, dropped)
+            waves = [w for w in (self._generate(p, vid, speed, opts) for p in parts) if w.size]
             if not waves:
-                continue
-            produced = True
+                return np.zeros(0, dtype=np.float32)
             joined: list[npt.NDArray[np.float32]] = []
-            for w in waves:
+            for w in waves:  # pieces cut for the model's budget get a clause pause
                 joined += [w, gap]
-            audio = np.concatenate(joined)
-            if i == len(sentences) - 1:
-                audio = audio[: len(audio) - len(gap)]
-            yield SpeechResult(limit(audio), self.sample_rate, warnings if i == 0 else [])
+            return limit(np.concatenate(joined[:-1]))
+
+        produced = yield from stream_pieces(
+            sentences,
+            render,
+            lambda: self.sample_rate,
+            warnings,
+            sentence_pause_s=pause_s,
+            split_clauses=as_bool(opts.get("split_clauses", True)),
+        )
         if not produced:
             raise InvalidInputError(
                 "The model produced no audio for this text.",
@@ -250,6 +256,7 @@ class TorchTTSEngine(TTSEngine):
     ) -> SpeechResult:
         import numpy as np
 
+        opts["split_clauses"] = False  # whole sentences give the best prosody
         chunks = list(self.synthesize_stream(text, voice=voice, speed=speed, **opts))
         audio = limit(np.concatenate([c.audio for c in chunks]))
         warnings = [w for c in chunks for w in c.warnings]

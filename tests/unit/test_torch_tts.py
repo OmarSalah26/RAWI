@@ -54,7 +54,7 @@ def test_missing_extra(name: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatc
     spec = REG.get(name)
     with pytest.raises(MissingExtraError) as info:
         engine_class(spec.engine)(spec, tmp_path).load()
-    assert info.value.fix == f'pip install "rawi[{spec.requires_extra}]"'
+    assert info.value.fix == f'pip install "rawi-speech[{spec.requires_extra}]"'
 
 
 @pytest.mark.parametrize("name", sorted(ARENA))
@@ -118,8 +118,11 @@ def test_base_splits_sentences_and_pieces(tmp_path: Path) -> None:
     assert all(c.sample_rate == 1000 for c in chunks)
     assert all(len(p) <= 20 for p, _, _ in e.calls)
     assert {v for _, v, _ in e.calls} == {"b"}
-    # first sentence ends with the 150 ms gap, the last does not
-    assert len(chunks[0].audio) == 100 + 150
+    # the 150 ms sentence gap opens the next chunk, so nothing trails the last one; the two
+    # budget pieces of the second sentence are joined with a 75 ms clause gap
+    assert len(chunks[0].audio) == 100
+    assert len(chunks[1].audio) == 150 + 100 + 75 + 100
+    assert chunks[1].audio[0] == 0.0
     assert chunks[1].audio[-1] == pytest.approx(0.5)
 
 
@@ -236,3 +239,19 @@ def test_kokoro_renames_parametrized_weight_norm() -> None:
     assert out["decoder"] == {"module.a.weight_g": 1, "module.a.weight_v": 2, "module.a.bias": 3}
     assert out["bert"] == {"x": 4}
     assert kokoro_engine.legacy_weight_norm({"bert": {"x": 1}})[1] is False
+
+
+def test_base_streams_clauses_but_synthesize_keeps_sentences(tmp_path: Path) -> None:
+    long = "ذهبنا إلى السوق في الصباح الباكر، واشترينا خبزا وجبنا، ثم عدنا إلى البيت."
+
+    class Roomy(FakeEngine):
+        MAX_PIECE = 300
+
+    e = Roomy(_fake(tmp_path).spec, tmp_path)
+    e.loaded = True
+    chunks = list(e.synthesize_stream(long))
+    assert len(chunks) == 3 and len(e.calls) == 3  # one chunk per clause
+    e.calls.clear()
+    whole = e.synthesize(long)
+    assert len(e.calls) == 1  # the whole sentence in one model call
+    assert len(whole.audio) == 100

@@ -36,16 +36,16 @@ exact Hugging Face commit, so `rawi pull` always downloads the same weights.
 | [`fasih`](#xtts-v2-and-fasih) | TTS | 2.0 GB | CPML † | no | `xtts` | MSA |
 | [`speecht5-ar`](#speecht5-ar) | TTS | 610 MB | CC-BY-NC-4.0 † | no | `speecht5` | Classical / MSA |
 | [`omnivoice`](#omnivoice) | TTS | 3.3 GB | CC-BY-NC-4.0 † | no | `omnivoice` | MSA + 600 languages |
-| [`voxtral-tts`](#apple-silicon-models-mlx) | TTS | 8.0 GB | CC-BY-NC-4.0 † | no | `mlx` ‡ | MSA |
+| [`voxtral-tts`](#apple-silicon-models-mlx) | TTS | 2.5 GB | CC-BY-NC-4.0 † | no | `mlx` ‡ | MSA |
 | [`higgs-tts-3`](#apple-silicon-models-mlx) | TTS | 9.3 GB | Boson-NC † | no | `mlx` ‡ | MSA |
 | [`fish-s2-pro`](#apple-silicon-models-mlx) | TTS | 11.0 GB | Fish-Research † | no | `mlx` ‡ | MSA |
-| [`moss-tts-nano`](#apple-silicon-models-mlx) | TTS | 290 MB | Apache-2.0 | no | `mlx` ‡ | MSA |
 | [`whisper-turbo`](#whisper-turbo) ★ | STT | 1.6 GB | MIT | no | | multilingual |
 | [`whisper-small`](#whisper-small) | STT | 490 MB | MIT | no | | multilingual |
 | [`whisper-medium`](#whisper-medium) | STT | 1.5 GB | MIT | no | | multilingual |
 | [`whisper-large-v3`](#whisper-large-v3) | STT | 3.1 GB | MIT | no | | multilingual |
 | [`whisper-dialectal`](#whisper-dialectal) | STT | 3.1 GB | Apache-2.0 | no | | 13 Arabic dialects |
 | [`qwen3-asr`](#qwen3-asr) | STT | 4.1 GB | Apache-2.0 | no | `qwen` | multilingual |
+| [`sirocco-asr`](#sirocco-asr) | STT | 4.3 GB | **CC-BY-NC-4.0** | no | `sirocco` | MSA, Gulf, Egyptian, Levantine, Maghrebi, Yemeni, Iraqi |
 | [`cohere-ar`](#cohere-ar) | STT | 4.1 GB | Apache-2.0 | **yes** | `cohere` | MSA, Gulf, Egyptian, Levantine, Maghrebi |
 
 † non-commercial or research-only weights: fine for trying and personal use, not for a
@@ -168,7 +168,8 @@ and run on PyTorch, so each engine lives behind its own extra. They share the sa
 - **Device**: CUDA, then Apple MPS, then the CPU, with automatic fallback (`rawi ps` shows the
   device). They are much slower than the ONNX models on a CPU; a GPU or Apple Silicon helps.
 - **Text**: normalized, numbers read out in Arabic words, split into sentences and generated one
-  sentence at a time (that is what streaming sends).
+  sentence at a time. When streaming, long sentences are also cut at commas and each clause is
+  sent as soon as it is ready.
 - **Speed**: honored by the F5 (SILMA, Habibi, Arabic F5), Kokoro (Nabra), XTTS and OmniVoice
   engines, from 0.5 to 2.0. Chatterbox, VoxCPM, SpeechT5 and the MLX models ignore it and add a
   warning.
@@ -389,20 +390,18 @@ has its own Arabic male voice, each speaks in the voice of an MSA reference clip
 
 | Model | What it is | License | Size | Sample rate |
 | --- | --- | --- | --- | --- |
-| `voxtral-tts` | Mistral Voxtral TTS 4B, voice `ar_male` | CC-BY-NC-4.0 | 8.0 GB | 24 kHz |
+| `voxtral-tts` | Mistral Voxtral TTS 4B (4-bit), voice `ar_male` | CC-BY-NC-4.0 | 2.5 GB | 24 kHz |
 | `higgs-tts-3` | Boson AI Higgs Audio TTS 3 (4B) | Boson research, non-commercial | 9.3 GB | 24 kHz |
 | `fish-s2-pro` | Fish Audio S2 Pro | Fish Audio research | 11.0 GB | 44.1 kHz |
-| `moss-tts-nano` | MOSS-TTS-Nano 100M, small and quick | Apache-2.0 | 290 MB | 48 kHz |
 
-Sources: [mlx-community/Voxtral-4B-TTS-2603-mlx-bf16](https://huggingface.co/mlx-community/Voxtral-4B-TTS-2603-mlx-bf16) @ `dd85c02`,
+Sources: [mlx-community/Voxtral-4B-TTS-2603-mlx-4bit](https://huggingface.co/mlx-community/Voxtral-4B-TTS-2603-mlx-4bit) @ `f98fc91`,
 [bosonai/higgs-tts-3-4b](https://huggingface.co/bosonai/higgs-tts-3-4b) @ `239f63f`,
-[mlx-community/fish-audio-s2-pro-bf16](https://huggingface.co/mlx-community/fish-audio-s2-pro-bf16) @ `eccd57b`,
-[mlx-community/MOSS-TTS-Nano-100M](https://huggingface.co/mlx-community/MOSS-TTS-Nano-100M) @ `229a9c5`.
+[mlx-community/fish-audio-s2-pro-bf16](https://huggingface.co/mlx-community/fish-audio-s2-pro-bf16) @ `eccd57b`.
 The MLX models ignore speed (with a warning).
 
 ```bash
-uv tool install --force "rawi[mlx] @ git+https://github.com/OmarSalah26/RAWI"
-rawi run moss-tts-nano "مرحبا بكم في راوي" -o moss.wav -y
+uv tool install --force "rawi-speech[mlx] @ git+https://github.com/OmarSalah26/RAWI"
+rawi run voxtral-tts "مرحبا بكم في راوي" -o voxtral.wav -y
 ```
 
 ---
@@ -473,9 +472,38 @@ Arabic ASR Leaderboard), open and ungated. Needs the `qwen` extra.
 | Long audio | Split at quiet points into pieces of at most 60 s |
 
 ```bash
-uv tool install --force "rawi[qwen] @ git+https://github.com/OmarSalah26/RAWI"
+uv tool install --force "rawi-speech[qwen] @ git+https://github.com/OmarSalah26/RAWI"
 rawi pull qwen3-asr
 rawi run qwen3-asr interview.wav
+```
+
+### sirocco-asr
+
+<span dir="rtl">أدق نموذج مفتوح للتعرف على الكلام العربي ولهجاته، بعلامات الترقيم (للاستخدام غير التجاري فقط)</span>
+
+Sirocco-ASR-v1 by AI71: a 2.1B-parameter fine-tune of Cohere Transcribe Arabic with an added CTC
+head. First on the Open Universal Arabic ASR Leaderboard (average WER 19.35, CER 6.91, as
+reported by its authors). It transcribes MSA and Gulf, Egyptian, Levantine, Maghrebi, Yemeni and
+Iraqi speech without being told the dialect, and writes punctuated text without diacritics.
+
+!!! warning "Non-commercial license"
+    The weights are CC-BY-NC-4.0: personal, research and other non-commercial use only. For
+    commercial use, contact AI71.
+
+| | |
+| --- | --- |
+| Source | [AI71ai/Sirocco-ASR-v1](https://huggingface.co/AI71ai/Sirocco-ASR-v1) @ `9a34ecf` |
+| Engine | `sirocco_asr` (PyTorch + Transformers ≥ 5.14.1) |
+| Remote code | The repo's `modeling_hybrid.py` (its beam search + CTC rescoring decoder) runs with `trust_remote_code`, from the pinned commit only |
+| Device | CUDA → Apple MPS → CPU, with automatic fallback. CPU loads float32 (~9 GB of memory) and is slow |
+| Languages | Arabic (`auto` means `ar`) |
+| Long audio | Split at quiet points into pieces of at most 35 s by the model's processor |
+| Options | `digits: true` writes numbers as digits; `latin: true` keeps more foreign words in Latin letters. Set them under `options:` in a `models.local.yaml` entry |
+
+```bash
+uv tool install --force "rawi-speech[sirocco] @ git+https://github.com/OmarSalah26/RAWI"
+rawi pull sirocco-asr
+rawi run sirocco-asr interview.wav
 ```
 
 ### cohere-ar
@@ -493,7 +521,7 @@ on Hugging Face (accept the terms and set `HF_TOKEN`) and needs the `cohere` ext
 | Languages | Arabic, English (no `auto` detection) |
 
 ```bash
-uv tool install --force "rawi[cohere] @ git+https://github.com/OmarSalah26/RAWI"
+uv tool install --force "rawi-speech[cohere] @ git+https://github.com/OmarSalah26/RAWI"
 export HF_TOKEN=hf_...
 rawi pull cohere-ar
 rawi run cohere-ar meeting.wav

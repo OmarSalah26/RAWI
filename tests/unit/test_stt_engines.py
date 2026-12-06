@@ -97,7 +97,7 @@ def test_cohere_missing_extra(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -
     monkeypatch.setattr(cohere, "extra_installed", lambda extra: False)
     with pytest.raises(MissingExtraError) as info:
         CohereAsrEngine(REG.get("cohere-ar"), tmp_path).load()
-    assert info.value.fix == 'pip install "rawi[cohere]"'
+    assert info.value.fix == 'pip install "rawi-speech[cohere]"'
 
 
 def test_cohere_language_check_and_silence(tmp_path: Path) -> None:

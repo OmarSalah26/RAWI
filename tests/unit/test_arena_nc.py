@@ -32,7 +32,6 @@ NC = {
     "voxtral-tts": ("mlx_audio", MLXAudioEngine),
     "higgs-tts-3": ("mlx_audio", MLXAudioEngine),
     "fish-s2-pro": ("mlx_audio", MLXAudioEngine),
-    "moss-tts-nano": ("mlx_audio", MLXAudioEngine),
 }
 
 
@@ -55,7 +54,7 @@ def test_missing_extra(name: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatc
     spec = REG.get(name)
     with pytest.raises(MissingExtraError) as info:
         engine_class(spec.engine)(spec, tmp_path).load()
-    assert info.value.fix == f'pip install "rawi[{spec.requires_extra}]"'
+    assert info.value.fix == f'pip install "rawi-speech[{spec.requires_extra}]"'
 
 
 @pytest.mark.parametrize("name", sorted(n for n in NC if NC[n][0] != "mlx_audio"))

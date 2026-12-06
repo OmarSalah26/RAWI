@@ -14,7 +14,7 @@ from collections.abc import Iterator
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
-from rawi.engines.base import SpeechResult, TTSEngine
+from rawi.engines.base import SpeechResult, TTSEngine, stream_pieces
 from rawi.errors import InvalidInputError, ModelNotPulledError
 from rawi.text import arabic
 
@@ -205,7 +205,11 @@ class TinyVocaEngine(TTSEngine):
     def synthesize_stream(
         self, text: str, voice: str | None = None, speed: float = 1.0, **opts: Any
     ) -> Iterator[SpeechResult]:
-        """One result per sentence (each ending with the inter-sentence silence)."""
+        """One result per sentence, or per clause of a long sentence, as soon as it is ready.
+
+        The pause between pieces is put at the start of the next piece, never at the end.
+        ``split_clauses=False`` keeps whole sentences (the non-streaming path uses that).
+        """
         import numpy as np
 
         warnings: list[str] = []
@@ -215,25 +219,26 @@ class TinyVocaEngine(TTSEngine):
         case_endings = _as_bool(
             opts.get("case_endings", self.spec.options.get("case_endings", True))
         )
-        gap = np.zeros(
-            int(opts.get("silence_ms", DEFAULT_SILENCE_MS) * self.sample_rate / 1000),
-            dtype=np.float32,
-        )
-        produced = False
-        for i, sentence in enumerate(sentences):
-            waves = self._sentence_audio(
-                sentence, vid, speed, pitch, prange, warnings, case_endings
-            )
+        pause_s = float(opts.get("silence_ms", DEFAULT_SILENCE_MS)) / 1000
+        gap = np.zeros(int(pause_s / 2 * self.sample_rate), dtype=np.float32)
+
+        def render(piece: str) -> npt.NDArray[np.float32]:
+            waves = self._sentence_audio(piece, vid, speed, pitch, prange, warnings, case_endings)
             if not waves:
-                continue
-            produced = True
+                return np.zeros(0, dtype=np.float32)
             joined: list[npt.NDArray[np.float32]] = []
-            for w in waves:
+            for w in waves:  # pieces cut for the phoneme budget get a clause pause
                 joined += [w, gap]
-            audio = np.concatenate(joined)
-            if i == len(sentences) - 1:
-                audio = audio[: len(audio) - len(gap)]
-            yield SpeechResult(_limit(audio), self.sample_rate, warnings if i == 0 else [])
+            return _limit(np.concatenate(joined[:-1]))
+
+        produced = yield from stream_pieces(
+            sentences,
+            render,
+            self.sample_rate,
+            warnings,
+            sentence_pause_s=pause_s,
+            split_clauses=_as_bool(opts.get("split_clauses", True)),
+        )
         if not produced:
             raise InvalidInputError(
                 "There is no Arabic text to read.", fix='rawi run tiny-voca-ar "مرحبا بكم"'
@@ -244,6 +249,7 @@ class TinyVocaEngine(TTSEngine):
     ) -> SpeechResult:
         import numpy as np
 
+        opts["split_clauses"] = False  # whole sentences give the best prosody
         chunks = list(self.synthesize_stream(text, voice=voice, speed=speed, **opts))
         audio = _limit(np.concatenate([c.audio for c in chunks]))
         warnings = [w for c in chunks for w in c.warnings]

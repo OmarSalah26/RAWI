@@ -25,6 +25,7 @@ without touching Rawi's code.
 | `kokoro` | TTS | Kokoro / StyleTTS 2 fine-tunes (CATT + espeak-ng front end; `weights` option, one `.pt` file per voice) | `kokoro` |
 | `faster_whisper` | STT | Any CTranslate2 Whisper conversion (`*-ct2`, `Systran/faster-whisper-*`) | |
 | `qwen3_asr` | STT | Transformers-native Qwen3-ASR checkpoints (`Qwen/Qwen3-ASR-*-hf`) | `qwen` |
+| `sirocco_asr` | STT | Sirocco-ASR checkpoints (Cohere ASR + CTC head, the repo's `modeling_hybrid.py` via `trust_remote_code`); options `digits`, `latin`, `dtype` | `sirocco` |
 | `cohere_asr` | STT | Cohere Transcribe checkpoints | `cohere` |
 
 So a new Whisper fine-tune in CTranslate2 format, a new tiny-voca fine-tune, a new F5-TTS dialect
@@ -196,12 +197,17 @@ A **TTS engine** subclasses `TTSEngine` and implements
 `synthesize(text, voice=None, speed=1.0, **opts) -> SpeechResult(audio, sample_rate, warnings)`.
 Also:
 
-- Override `synthesize_stream` to yield one `SpeechResult` per sentence; streaming responses use
-  it.
+- Streaming works with no extra code: the default `synthesize_stream` splits the text into
+  sentences and clauses and calls `synthesize` on each piece. If the engine can do better (its
+  own text front end, or a model that streams natively), override `synthesize_stream` and yield
+  one `SpeechResult` per piece. `rawi.engines.base.stream_pieces` does the clause splitting and
+  places the pauses between pieces, and is what the built-in engines use. Honor
+  `split_clauses=False` in `opts` (the non-streaming path passes it to keep whole sentences).
 - Expose a `sample_rate` attribute.
 - Put anything the user should know (a skipped span, a voice fallback) in `warnings`. The API
   returns them in `X-Rawi-Warnings`.
-- `rawi.text.arabic` has `normalize`, `split_sentences` and `chunk_by_budget` for Arabic text.
+- `rawi.text.arabic` has `normalize`, `split_sentences`, `split_clauses` and `chunk_by_budget`
+  for Arabic text.
 
 **Errors**: raise subclasses of `rawi.errors.RawiError` with a `fix=` that names the exact
 command (`InvalidInputError`, `ModelNotPulledError`, `EngineUnavailableError`,

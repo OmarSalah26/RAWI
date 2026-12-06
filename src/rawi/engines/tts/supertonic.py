@@ -18,7 +18,7 @@ from collections.abc import Iterator
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
-from rawi.engines.base import SpeechResult, TTSEngine
+from rawi.engines.base import SpeechResult, TTSEngine, stream_pieces
 from rawi.errors import InvalidInputError, ModelNotPulledError
 from rawi.text import arabic
 
@@ -172,22 +172,23 @@ class SupertonicEngine(TTSEngine):
         return wav[: int(wav_lengths[0])] if wav_lengths[0] > 0 else wav
 
     def _chunks(self, text: str, lang: str, warnings: list[str]) -> list[str]:
-        """Sentences, each split further at clauses or words if over ``MAX_CHARS``."""
+        """Sentences that have something to read (split further later, see ``_pieces``)."""
         if lang == "ar":
             from rawi.vendor.tiny_voca_ar.numbers import expand_numbers
 
             text = expand_numbers(arabic.normalize(text))
+        return [s for s in arabic.split_sentences(text) if any(c.isalnum() for c in s)]
 
-        def measure(piece: str) -> int | None:
-            return len(piece) if any(c.isalnum() for c in piece) else None
+    def _pieces(self, piece: str, warnings: list[str]) -> list[str]:
+        """``piece`` split at clauses or words if over ``MAX_CHARS``."""
 
-        def dropped(piece: str) -> None:
-            warnings.append(f"skipped a word too long to read: {piece[:30]}")
+        def measure(part: str) -> int | None:
+            return len(part) if any(c.isalnum() for c in part) else None
 
-        out: list[str] = []
-        for sentence in arabic.split_sentences(text):
-            out.extend(arabic.chunk_by_budget(sentence, measure, MAX_CHARS, dropped))
-        return out
+        def dropped(part: str) -> None:
+            warnings.append(f"skipped a word too long to read: {part[:30]}")
+
+        return arabic.chunk_by_budget(piece, measure, MAX_CHARS, dropped)
 
     def _prepare(
         self, text: str, voice: str | None, speed: float, opts: dict[str, Any], warnings: list[str]
@@ -232,27 +233,47 @@ class SupertonicEngine(TTSEngine):
     def synthesize_stream(
         self, text: str, voice: str | None = None, speed: float = 1.0, **opts: Any
     ) -> Iterator[SpeechResult]:
-        """One result per chunk (each but the last ending with the inter-chunk silence)."""
+        """One result per sentence, or per clause of a long sentence, as soon as it is ready.
+
+        The pause between pieces is put at the start of the next piece, never at the end.
+        ``split_clauses=False`` keeps whole sentences (the non-streaming path uses that).
+        """
         import numpy as np
 
         warnings: list[str] = []
-        chunks, lang, voice_id, steps = self._prepare(text, voice, speed, opts, warnings)
+        sentences, lang, voice_id, steps = self._prepare(text, voice, speed, opts, warnings)
         style = self._style(voice_id)
         seed = opts.get("seed")
         rng = np.random.default_rng(None if seed is None else int(seed))
         silence_s = float(opts.get("silence_ms", DEFAULT_SILENCE_S * 1000)) / 1000
-        gap = np.zeros(int(silence_s * self.sample_rate), dtype=np.float32)
-        for i, piece in enumerate(chunks):
-            audio = self._infer(piece, lang, style, steps, speed * REFERENCE_SPEED, rng)
-            if i < len(chunks) - 1:
-                audio = np.concatenate([audio, gap])
-            yield SpeechResult(_limit(audio), self.sample_rate, warnings if i == 0 else [])
+        gap = np.zeros(int(silence_s / 2 * self.sample_rate), dtype=np.float32)
+
+        def render(piece: str) -> npt.NDArray[np.float32]:
+            waves: list[npt.NDArray[np.float32]] = []
+            for part in self._pieces(piece, warnings):
+                waves += [self._infer(part, lang, style, steps, speed * REFERENCE_SPEED, rng), gap]
+            return _limit(np.concatenate(waves[:-1])) if waves else np.zeros(0, np.float32)
+
+        produced = yield from stream_pieces(
+            sentences,
+            render,
+            self.sample_rate,
+            warnings,
+            sentence_pause_s=silence_s,
+            split_clauses=str(opts.get("split_clauses", True)).lower() not in ("0", "false"),
+        )
+        if not produced:
+            raise InvalidInputError(
+                "There is nothing to read in the input text.",
+                fix=f'rawi run {self.spec.name} "مرحبا بكم"',
+            )
 
     def synthesize(
         self, text: str, voice: str | None = None, speed: float = 1.0, **opts: Any
     ) -> SpeechResult:
         import numpy as np
 
+        opts["split_clauses"] = False  # whole sentences give the best prosody
         parts = list(self.synthesize_stream(text, voice=voice, speed=speed, **opts))
         audio = _limit(np.concatenate([p.audio for p in parts]))
         return SpeechResult(audio, self.sample_rate, [w for p in parts for w in p.warnings])

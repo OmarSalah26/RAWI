@@ -4,7 +4,7 @@
 
 ## المتطلبات
 
-- macOS أو Linux (أو Docker على أي نظام).
+- macOS أو Windows أو Linux (أو Docker على أي نظام).
 - Python 3.10 أو أحدث (تنزّله أداة uv تلقائيًا).
 - مساحة للنماذج: من 110 MB إلى 4 GB لكل نموذج.
 - ffmpeg (اختياري ومستحسن) لصيغ mp3 وm4a وwebm.
@@ -15,19 +15,35 @@
 
 ```bash
 brew install uv ffmpeg
-uv tool install "rawi @ git+https://github.com/OmarSalah26/RAWI"
+uv tool install "rawi-speech @ git+https://github.com/OmarSalah26/RAWI"
 rawi version
 ```
 
 على Linux استخدم `sudo apt-get install ffmpeg` وثبّت uv بالأمر
 `curl -LsSf https://astral.sh/uv/install.sh | sh`.
 
+## التثبيت على Windows
+
+الخطوات نفسها: ثبّت uv و ffmpeg (و Git الذي تحتاجه uv للتثبيت من GitHub) في PowerShell، ثم أعد
+فتح PowerShell وثبّت راوي:
+
+```powershell
+winget install --id=astral-sh.uv -e
+winget install --id=Gyan.FFmpeg -e
+winget install --id=Git.Git -e
+uv tool install "rawi-speech @ git+https://github.com/OmarSalah26/RAWI"
+rawi version
+```
+
+الخيار `--play` يعمل على macOS فقط؛ على Windows شغّل الملف بالأمر `start hello.wav`.
+
 ### الإضافات الاختيارية
 
 | الإضافة | ما تتيحه | أمر التثبيت |
 | --- | --- | --- |
-| `qwen` | النموذج `qwen3-asr` | `uv tool install --force "rawi[qwen] @ git+https://github.com/OmarSalah26/RAWI"` |
-| `cohere` | النموذج `cohere-ar` | `uv tool install --force "rawi[cohere] @ git+https://github.com/OmarSalah26/RAWI"` |
+| `qwen` | النموذج `qwen3-asr` | `uv tool install --force "rawi-speech[qwen] @ git+https://github.com/OmarSalah26/RAWI"` |
+| `sirocco` | النموذج `sirocco-asr` (غير تجاري) | `uv tool install --force "rawi-speech[sirocco] @ git+https://github.com/OmarSalah26/RAWI"` |
+| `cohere` | النموذج `cohere-ar` | `uv tool install --force "rawi-speech[cohere] @ git+https://github.com/OmarSalah26/RAWI"` |
 
 النموذج `cohere-ar` محمي: اقبل شروطه على
 [صفحته في Hugging Face](https://huggingface.co/CohereLabs/cohere-transcribe-arabic-07-2026)،
@@ -101,6 +117,19 @@ client.audio.speech.create(
 
 with open("salam.wav", "rb") as f:
     print(client.audio.transcriptions.create(model="whisper-turbo", file=f).text)
+```
+
+### البث (Streaming)
+
+البث اختياري ومتاح لكل نماذج تحويل النص إلى كلام. أضف `"stream": true` لتصلك الأصوات جملةً
+جملة فور جاهزيتها (والجمل الطويلة تُقسَّم عند الفواصل)، أو `"stream_format": "sse"` لأحداث
+OpenAI بصيغة SSE:
+
+```bash
+curl -N http://127.0.0.1:11435/v1/audio/speech \
+  -H 'Content-Type: application/json' \
+  -d '{"model": "tiny-voca-ar", "input": "مرحبا. أهلا وسهلا.", "response_format": "pcm", "stream": true}' \
+  | ffplay -f s16le -ar 24000 -ac 1 -nodisp -autoexit -
 ```
 
 ## ٤. Docker

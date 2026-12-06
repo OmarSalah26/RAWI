@@ -5,6 +5,58 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Packaging for PyPI
+- The PyPI package is named **`rawi-speech`** (`rawi` was not available on PyPI). Only install
+  commands change (`pip install rawi-speech`, `"rawi-speech[qwen]"`, `"rawi-speech @ git+..."`),
+  including the fix commands in error messages. The project, the `rawi` command and
+  `import rawi` keep the name Rawi.
+- Version 0.1.0, ready for the first PyPI release. The version now lives only in
+  `src/rawi/__init__.py`; `pyproject.toml` reads it from there.
+- New workflow `.github/workflows/publish.yml`: a `v*` tag builds and uploads to PyPI with
+  Trusted Publishing (no tokens); running it by hand uploads to TestPyPI. It refuses a tag that
+  doesn't match `__version__`.
+- New `docs/RELEASING.md`: one-time PyPI setup, practice run, release steps, troubleshooting.
+- The sdist now holds only code, tests and the files PyPI shows (no lock file, website, hub or
+  local audio). Added project links (docs, changelog, issues) and classifiers.
+- README links and the poster use full URLs, so they also work on the PyPI page.
+- `.gitignore`: removed leftover merge-conflict markers.
+
+### README
+- New poster banner (`docs/assets/rawi-poster.svg`) in the docs-site palette, with badges and
+  quick links.
+- Step-by-step installation (requirements, macOS/Linux, verify, first model, extras, update and
+  uninstall), a "How it works" diagram, and the Arabic section now has install steps too.
+- Model table split into base-install TTS, optional-extra TTS and STT; removed rows that were
+  listed twice.
+- Windows install steps: uv, ffmpeg and Git with winget, then the same `uv tool install` as
+  macOS and Linux, in English and Arabic.
+- Docs site and `docs/INSTALL.md`: the same native Windows steps (installation page with uv and
+  pipx tabs, Arabic quickstart, FAQ, home page), replacing "not tested, use Docker or WSL 2".
+
+### Streaming TTS for every model
+- `/v1/audio/speech` streams on request for every TTS model; non-streaming stays the default.
+  `"stream": true` sends raw audio by chunked transfer (`wav`, `pcm`, and now `mp3` and `aac`).
+  OpenAI's `"stream_format": "sse"` sends `speech.audio.delta` events with base64 audio, then
+  `speech.audio.done`. `flac`/`opus` with streaming return a clear 400 error instead of quietly
+  not streaming.
+- Streaming cuts sentences longer than 50 characters at commas and sends each clause as soon as
+  it is ready, so the first audio no longer waits for a whole long sentence. The pause between
+  pieces goes in front of the next piece, so streams never end in silence.
+- New `rawi.engines.base.stream_pieces` and `rawi.text.arabic.split_clauses`. Engines that only
+  implement `synthesize` now stream through a generic sentence/clause fallback.
+- New header `X-Rawi-First-Chunk-Ms` on streaming responses. Each streamed piece carries only
+  the warnings that are new since the previous piece.
+- Docs: API reference (streaming section, SSE format), TTS guide, adding-a-model guide.
+
+### Sirocco-ASR-v1
+- New STT model `sirocco-asr` (AI71ai/Sirocco-ASR-v1 @ `9a34ecf`), first on the Open Universal
+  Arabic ASR Leaderboard (average WER 19.35). **CC-BY-NC-4.0: non-commercial use only.**
+- New engine `sirocco_asr` and extra `rawi[sirocco]` (torch, transformers ≥ 5.14.1). The model's
+  decoder is the repo's own `modeling_hybrid.py`, loaded with `trust_remote_code` from the pinned
+  commit in the local model folder. CUDA → MPS → CPU fallback; `digits`/`latin` options.
+- CI job `integration / sirocco-asr (CPU torch)`: tiny-voca → Sirocco round trip.
+- Docs: model catalog, STT guide, installation extras, licenses, hub page, Arabic pages, README.
+
 ### Model hub inside the docs site
 - The model hub is now a page of the documentation site (`/RAWI/docs/hub/`), so it has the same
   header, tabs, search and light/dark toggle as every other page. `hub/build.py --docs-page`
@@ -74,7 +126,10 @@ All notable changes to this project are documented here. The format follows
 - The torch engine base now leaves the framework to a `_devices()` / `_seed()` hook, so the MLX
   engine shares the sentence splitting and streaming.
 - CI: new arena jobs for `xtts`, `speecht5`, `omnivoice`, `habibi` + `arabic-f5`, and an
-  Apple Silicon job for `moss-tts-nano`.
+  Apple Silicon job for `voxtral-tts`.
+- After the first real CI run: `voxtral-tts` now uses the 4-bit MLX conversion (2.5 GB instead
+  of 8 GB, fits 8 GB Macs and the CI runner); `moss-tts-nano` was removed (no recognizable Arabic,
+  CER 0.8); the `xtts` extra installs `coqui-tts[codec]` (torchcodec, needed with torch >= 2.9).
 ### Documentation on GitHub Pages
 - The model hub deploy (`hub.yml`) now also builds the MkDocs site from `website/` and publishes
   it at https://omarsalah26.github.io/RAWI/docs/. The hub page links to it, and the README's

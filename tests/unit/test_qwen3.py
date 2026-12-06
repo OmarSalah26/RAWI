@@ -32,7 +32,7 @@ def test_missing_extra(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(qwen3, "extra_installed", lambda extra: False)
     with pytest.raises(MissingExtraError) as info:
         Qwen3AsrEngine(SPEC, tmp_path).load()
-    assert info.value.fix == 'pip install "rawi[qwen]"'
+    assert info.value.fix == 'pip install "rawi-speech[qwen]"'
 
 
 def test_old_transformers_counts_as_missing_extra(

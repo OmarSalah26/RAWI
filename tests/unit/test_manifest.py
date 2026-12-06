@@ -39,13 +39,13 @@ def test_builtin_manifest_is_valid() -> None:
         "voxtral-tts",
         "higgs-tts-3",
         "fish-s2-pro",
-        "moss-tts-nano",
         "whisper-turbo",
         "whisper-small",
         "whisper-large-v3",
         "whisper-medium",
         "cohere-ar",
         "qwen3-asr",
+        "sirocco-asr",
         "whisper-dialectal",
     ]
     assert m.default_tts == "tiny-voca-ar"

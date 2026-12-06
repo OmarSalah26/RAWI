@@ -33,7 +33,7 @@
 
 ### نماذج غير تجارية ونماذج Apple Silicon
 
-رخص هذه النماذج لا تسمح بالاستخدام التجاري (باستثناء `moss-tts-nano`)، فهي للتجربة والاستخدام الشخصي.
+رخص هذه النماذج لا تسمح بالاستخدام التجاري، فهي للتجربة والاستخدام الشخصي.
 
 | النموذج | الوصف | الحجم | يتطلب |
 | --- | --- | --- | --- |
@@ -45,10 +45,9 @@
 | `fasih` | فصيح: صوت ذكوري احترافي بالفصحى | 2.0 GB | `rawi[xtts]` |
 | `speecht5-ar` | SpeechT5: نموذج صغير للعربية الكلاسيكية، 16 كيلوهرتز | 610 MB | `rawi[speecht5]` |
 | `omnivoice` | OmniVoice: أكثر من 600 لغة، صوت من وسوم قصيرة | 3.3 GB | `rawi[omnivoice]` |
-| `voxtral-tts` | Voxtral TTS من Mistral بصوت عربي ذكوري (Apple Silicon فقط) | 8.0 GB | `rawi[mlx]` |
+| `voxtral-tts` | Voxtral TTS من Mistral بصوت عربي ذكوري (Apple Silicon فقط) | 2.5 GB | `rawi[mlx]` |
 | `higgs-tts-3` | Higgs Audio TTS 3 من Boson AI (Apple Silicon فقط) | 9.3 GB | `rawi[mlx]` |
 | `fish-s2-pro` | Fish Audio S2 Pro (Apple Silicon فقط) | 11.0 GB | `rawi[mlx]` |
-| `moss-tts-nano` | MOSS-TTS-Nano: صغير وسريع، Apache-2.0 (Apple Silicon فقط) | 290 MB | `rawi[mlx]` |
 
 الإضافة `chatterbox` لا تُثبَّت مع الإضافات الأخرى في البيئة نفسها؛ التفاصيل في [صفحة التثبيت](../getting-started/installation.md#chatterbox-in-its-own-environment).
 
@@ -62,6 +61,7 @@
 | `whisper-large-v3` | أدق قليلًا من Turbo في العربية لكنه أبطأ | 3.1 GB | |
 | `whisper-dialectal` | مدرَّب على 13 لهجة عربية، الأدق في اللهجات | 3.1 GB | |
 | `qwen3-asr` | أدق من Whisper في العربية، مفتوح | 4.1 GB | `rawi[qwen]` |
+| `sirocco-asr` | أدق نموذج مفتوح للعربية ولهجاتها، بعلامات الترقيم (غير تجاري) | 4.3 GB | `rawi[sirocco]` |
 | `cohere-ar` | الأدق في العربية ولهجاتها | 4.1 GB | `rawi[cohere]` و`HF_TOKEN` |
 
 ★ النموذج الافتراضي لمهمته.
@@ -74,7 +74,7 @@
 - **لهجة مصرية أو عراقية أو مغربية أو جزائرية:** `habibi-egy` أو `habibi-irq` أو `habibi-mar` أو `habibi-alg`، أو `lahgtna` للهجات كثيرة.
 - **عربية مع كلمات إنجليزية:** `tiny-voca-ar-en`.
 - **تسجيلات باللهجات العامية:** `whisper-dialectal`.
-- **أعلى دقة** مع ذاكرة 8 GB أو أكثر: `qwen3-asr` أو `cohere-ar`.
+- **أعلى دقة** مع ذاكرة 8 GB أو أكثر: `qwen3-asr` أو `cohere-ar`، أو `sirocco-asr` للاستخدام غير التجاري.
 - **جهاز قديم:** `whisper-small`.
 
 التفاصيل الكاملة بالإنجليزية في [دليل النماذج](../reference/models.md).

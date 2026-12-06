@@ -171,7 +171,7 @@ def test_missing_extra(store: Store, hub: FakeHub, monkeypatch: pytest.MonkeyPat
     monkeypatch.setattr("rawi.registry.store.extra_installed", lambda extra: False)
     with pytest.raises(MissingExtraError) as info:
         store.pull(_spec(requires_extra="cohere"))
-    assert info.value.fix == 'pip install "rawi[cohere]"'
+    assert info.value.fix == 'pip install "rawi-speech[cohere]"'
     assert hub.snapshot_calls == []
 
 
