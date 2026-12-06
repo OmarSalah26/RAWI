@@ -12,7 +12,8 @@ All notable changes to this project are documented here. The format follows
   uninstall), a "How it works" diagram, and the Arabic section now has install steps too.
 - Model table split into base-install TTS, optional-extra TTS and STT; removed rows that were
   listed twice.
-- Windows install steps: WSL 2 (recommended) and Docker Desktop, in English and Arabic.
+- Windows install steps: uv, ffmpeg and Git with winget, then the same `uv tool install` as
+  macOS and Linux, in English and Arabic.
 
 ### Streaming TTS for every model
 - `/v1/audio/speech` streams on request for every TTS model; non-streaming stays the default.

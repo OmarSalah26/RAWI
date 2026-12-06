@@ -7,7 +7,7 @@
 [![CI](https://github.com/OmarSalah26/RAWI/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/OmarSalah26/RAWI/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-a8784f?style=flat)](LICENSE)
 [![Python 3.11](https://img.shields.io/badge/python-3.11-3a3a3c?style=flat&logo=python&logoColor=white)](https://www.python.org/)
-[![Platforms](https://img.shields.io/badge/macOS%20%C2%B7%20Linux%20%C2%B7%20Windows%20%28WSL%202%29%20%C2%B7%20Docker-3a3a3c?style=flat)](docs/INSTALL.md)
+[![Platforms](https://img.shields.io/badge/macOS%20%C2%B7%20Linux%20%C2%B7%20Windows%20%C2%B7%20Docker-3a3a3c?style=flat)](docs/INSTALL.md)
 [![OpenAI-compatible](https://img.shields.io/badge/API-OpenAI--compatible-a8784f?style=flat)](docs/API.md)
 [![Status](https://img.shields.io/badge/status-v0.0.1%20pre--release-87847f?style=flat)](CHANGELOG.md)
 
@@ -79,9 +79,9 @@ no PyTorch in the base install. Heavier, more accurate models are opt-in extras.
 <tr>
 <td valign="top">
 
-### 💻 macOS, Linux & Docker
-Native on Apple Silicon and Intel Macs, plus multi-arch Docker images and a ready-made
-Open WebUI setup with voice input and output.
+### 💻 macOS, Windows, Linux & Docker
+Native on Apple Silicon and Intel Macs, Windows and Linux, plus multi-arch Docker images and
+a ready-made Open WebUI setup with voice input and output.
 
 </td>
 <td valign="top">
@@ -104,11 +104,11 @@ same weights tomorrow as today.
 
 | | |
 | --- | --- |
-| **OS** | macOS (Apple Silicon or Intel) or Linux. On Windows, use [WSL 2 or Docker Desktop](#windows). |
+| **OS** | macOS (Apple Silicon or Intel), Windows 10/11, or Linux. |
 | **Python** | 3.11. You don't need to install it yourself: `uv` downloads a suitable Python when needed. |
 | **uv** | Installs Rawi as an isolated command-line tool. [pipx](https://pipx.pypa.io/) works too. |
 | **ffmpeg** *(optional)* | Adds mp3/opus/aac output and decoding of mp3, m4a and webm uploads. Without it you get wav, flac and pcm. |
-| **Disk** | 115 MB for the smallest voice, 1.6 GB for the default speech-to-text model. Models go in `~/.rawi` (set `RAWI_HOME` to change it). |
+| **Disk** | 115 MB for the smallest voice, 1.6 GB for the default speech-to-text model. Models go in `~/.rawi` (`%USERPROFILE%\.rawi` on Windows; set `RAWI_HOME` to change it). |
 
 ### Step 1: Install uv and ffmpeg
 
@@ -133,7 +133,23 @@ Other distributions: install `ffmpeg` with your package manager.
 
 </details>
 
+<details>
+<summary><b>Windows</b> (PowerShell)</summary>
+
+```powershell
+winget install --id=astral-sh.uv -e
+winget install --id=Gyan.FFmpeg -e
+winget install --id=Git.Git -e        # uv needs Git to install from GitHub
+```
+
+Close and reopen PowerShell afterwards so the new commands are on your `PATH`. No winget? Install
+uv with `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
+
+</details>
+
 ### Step 2: Install Rawi
+
+The same command on macOS, Windows and Linux:
 
 ```bash
 uv tool install "rawi @ git+https://github.com/OmarSalah26/RAWI"
@@ -164,65 +180,13 @@ rawi pull tiny-voca-ar                                   # 115 MB Arabic voice
 rawi run tiny-voca-ar "مرحبًا بكم في راوي" -o hello.wav --play
 ```
 
-You should hear the sentence (`--play` works on macOS; on Linux, open `hello.wav` in any
-player). That's it: continue with the [Quick start](#quick-start).
+You should hear the sentence. `--play` works on macOS; on Windows run `start hello.wav`, and on
+Linux open `hello.wav` in any player. That's it: continue with the [Quick start](#quick-start).
 
-### Windows
-
-Rawi isn't tested natively on Windows yet. Use **WSL 2** (Linux inside Windows, recommended) or
-**Docker Desktop**. Both run the same Linux build that CI tests.
-
-<details open>
-<summary><b>Option A: WSL 2</b> (recommended)</summary>
-
-1. Open **PowerShell as Administrator**, install WSL with Ubuntu, then restart Windows:
-
-   ```powershell
-   wsl --install
-   ```
-
-2. Open **Ubuntu** from the Start menu and create a Linux user when asked.
-3. In the Ubuntu terminal, follow the Linux steps:
-
-   ```bash
-   curl -LsSf https://astral.sh/uv/install.sh | sh
-   source $HOME/.local/bin/env
-   sudo apt-get update && sudo apt-get install -y ffmpeg
-   uv tool install "rawi @ git+https://github.com/OmarSalah26/RAWI"
-   rawi version
-   ```
-
-4. Try it, then open the folder in Windows Explorer to play `hello.wav`:
-
-   ```bash
-   rawi pull tiny-voca-ar
-   rawi run tiny-voca-ar "مرحبًا بكم في راوي" -o hello.wav
-   explorer.exe .
-   ```
-
-`rawi serve` inside WSL is reachable from Windows apps at `http://localhost:11435/v1`.
-
-</details>
-
-<details>
-<summary><b>Option B: Docker Desktop</b></summary>
-
-1. Install [Docker Desktop](https://www.docker.com/products/docker-desktop/) with the WSL 2
-   backend (the default), and [Git for Windows](https://git-scm.com/download/win).
-2. In PowerShell:
-
-   ```powershell
-   git clone https://github.com/OmarSalah26/RAWI
-   cd RAWI
-   docker build -f docker/Dockerfile -t rawi .
-   docker run -d --name rawi -p 11435:11435 -v rawi-data:/data rawi
-   docker exec rawi rawi pull tiny-voca-ar
-   ```
-
-3. The API is now at `http://localhost:11435/v1`. In PowerShell, call `curl.exe` (not `curl`,
-   which is an alias for `Invoke-WebRequest`). More in [Docker](#docker).
-
-</details>
+> [!TIP]
+> On Windows, [WSL 2](https://learn.microsoft.com/windows/wsl/install) with the Linux steps, or
+> [Docker Desktop](#docker), work too. In PowerShell, call `curl.exe` rather than `curl`, which
+> is an alias for `Invoke-WebRequest`.
 
 ### Optional extras for heavier models
 
@@ -271,6 +235,8 @@ uv tool install --force "rawi @ git+https://github.com/OmarSalah26/RAWI"   # upd
 uv tool uninstall rawi                                                     # remove the CLI
 rm -rf ~/.rawi                                                             # also delete downloaded models
 ```
+
+On Windows, delete the models with `Remove-Item -Recurse -Force $HOME\.rawi` in PowerShell.
 
 More options (Docker images, GPU notes, every environment variable) are in
 [docs/INSTALL.md](docs/INSTALL.md).
@@ -486,6 +452,14 @@ their own licenses; see [NOTICE](NOTICE) for model and code attributions.
 brew install uv ffmpeg
 ```
 
+على Windows (في PowerShell، ثم أعد فتحه بعد التثبيت):
+
+```powershell
+winget install --id=astral-sh.uv -e
+winget install --id=Gyan.FFmpeg -e
+winget install --id=Git.Git -e
+```
+
 على Linux (Debian / Ubuntu):
 
 ```bash
@@ -493,7 +467,7 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 sudo apt-get install -y ffmpeg
 ```
 
-**الخطوة 2: ثبّت راوي**
+**الخطوة 2: ثبّت راوي** (الأمر نفسه على كل الأنظمة)
 
 ```bash
 uv tool install "rawi @ git+https://github.com/OmarSalah26/RAWI"
@@ -513,9 +487,6 @@ rawi run tiny-voca-ar "مرحبًا بكم في راوي" -o hello.wav
 rawi run whisper-turbo hello.wav
 rawi serve
 ```
-
-**على Windows:** استخدم WSL 2 (نفّذ `wsl --install` في PowerShell بصلاحيات المسؤول، ثم اتبع خطوات
-Linux داخل Ubuntu) أو Docker Desktop. التفاصيل في قسم [Windows](#windows).
 
 النماذج الأثقل تحتاج إلى إضافة (extra)، مثل:
 `uv tool install --force "rawi[qwen] @ git+https://github.com/OmarSalah26/RAWI"`.
