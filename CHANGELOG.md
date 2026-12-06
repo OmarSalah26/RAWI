@@ -5,6 +5,17 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Docs: install from PyPI
+- Every install command now uses the PyPI package directly: `uv tool install rawi-speech`,
+  `pipx install rawi-speech`, `uv tool install "rawi-speech[qwen]"`, instead of
+  `"rawi-speech @ git+https://github.com/OmarSalah26/RAWI"`. Covers the README, `docs/INSTALL.md`,
+  the Hugging Face org card and the model hub cards (`hub/build.py`). The documentation website
+  now lives in OmarSalah26/RAWI-docs and needs the same change there.
+- Removed the "not on PyPI yet" notes and the Windows Git install that was only needed for
+  GitHub installs. `qwencleo` and `nemo` (`qwencleo-asr`, `egytalk-asr`) are marked as arriving
+  in the release after 0.1.0. `docs/RELEASING.md`: TestPyPI step uses `rawi-speech==0.1.0rc1`,
+  and the finished "After the first release" step is removed.
+
 ### Docs site moved to RAWI-docs
 - The MkDocs documentation site moved from `website/` to its own repository,
   [OmarSalah26/RAWI-docs](https://github.com/OmarSalah26/RAWI-docs), with its git history, and is
