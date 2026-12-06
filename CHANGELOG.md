@@ -6,9 +6,9 @@ All notable changes to this project are documented here. The format follows
 ## [Unreleased]
 
 ### CLI banner
-- Running `rawi` with no command now prints a RAWI ASCII logo between dashed rules, the
+- Running `rawi` or `rawi --help` now prints a RAWI ASCII logo between dashed rules, the
   version and a short getting-started line, then the help (new `rawi/banner.py`, no new
-  dependency). `rawi --help` and every other command are unchanged.
+  dependency). Subcommand help (`rawi run --help`) and every command's output are unchanged.
 - Yes/no questions (pull a missing model, install an extra, delete a model) use the same
   style: `? Pull tiny-voca-ar now? [Y/n]`, label in blue, default answer in green, on stderr
   (new `rawi/ui.py`). Enter takes the default; "Pull it now?" now defaults to yes.

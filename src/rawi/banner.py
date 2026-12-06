@@ -1,4 +1,4 @@
-"""The RAWI banner shown when ``rawi`` runs with no command.
+"""The RAWI banner shown above the top-level help (``rawi`` and ``rawi --help``).
 
 A static string (no figlet dependency) so ``rawi --help`` stays fast. Rich is imported
 only inside :func:`print_banner`.
@@ -44,6 +44,6 @@ def print_banner() -> None:
     con.print(
         f"Get started: [{ACCENT}]rawi pull tiny-voca-ar[/], then "
         f'[{ACCENT}]rawi run tiny-voca-ar "مرحبا بكم"[/].\n'
-        "All commands are listed below."
+        "All commands are listed below. Add --help after one to see its options."
     )
     con.print()

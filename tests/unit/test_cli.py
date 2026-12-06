@@ -34,8 +34,16 @@ def test_bare_rawi_prints_banner_and_help() -> None:
     assert "pull" in result.output and "serve" in result.output
 
 
-def test_help_has_no_banner() -> None:
+def test_help_shows_banner_with_commands() -> None:
     result = runner.invoke(app, ["--help"])
+    assert result.exit_code == 0
+    assert "|_| \\_\\" in result.output
+    assert "pull" in result.output and "serve" in result.output
+
+
+def test_subcommand_help_has_no_banner() -> None:
+    result = runner.invoke(app, ["run", "--help"])
+    assert result.exit_code == 0
     assert "|_| \\_\\" not in result.output
 
 

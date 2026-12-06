@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Annotated, Any, TypeVar
 
 import typer
+from typer.core import TyperGroup
 
 from rawi import __version__
 from rawi.errors import RawiError
@@ -24,8 +25,21 @@ if TYPE_CHECKING:
     from rawi.registry.manifest import Registry
     from rawi.registry.store import ProgressFn, Store
 
+
+class _BannerGroup(TyperGroup):
+    """The top-level group: prints the RAWI banner above its help (bare ``rawi`` and ``--help``)."""
+
+    # Any: Typer 0.29 ships its own click (typer._click), a private module.
+    def format_help(self, ctx: Any, formatter: Any) -> None:
+        from rawi.banner import print_banner
+
+        print_banner()
+        super().format_help(ctx, formatter)
+
+
 app = typer.Typer(
     name="rawi",
+    cls=_BannerGroup,
     help="Rawi (راوي): run Arabic speech models locally. TTS + STT with an OpenAI-compatible API.",
     add_completion=False,
 )
@@ -152,10 +166,7 @@ def _ensure_extra(spec: Any, yes: bool) -> None:
 def main(ctx: typer.Context) -> None:
     """Rawi (راوي): run Arabic speech models locally."""
     if ctx.invoked_subcommand is None:
-        from rawi.banner import print_banner
-
-        print_banner()
-        typer.echo(ctx.get_help())
+        typer.echo(ctx.get_help())  # _BannerGroup adds the banner
         raise typer.Exit(0)
 
 
