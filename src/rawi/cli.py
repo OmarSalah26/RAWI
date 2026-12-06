@@ -49,10 +49,13 @@ def handle_errors(fn: F) -> F:
         try:
             return fn(*args, **kwargs)
         except RawiError as exc:
+            from rich.markup import escape
+
             con = _console(stderr=True)
-            con.print(f"[bold red]Error:[/] {exc.message}", highlight=False)
+            # escape(): otherwise Rich reads "[qwen]" in 'pip install "rawi-speech[qwen]"' as a tag.
+            con.print(f"[bold red]Error:[/] {escape(exc.message)}", highlight=False)
             if exc.fix:
-                con.print(f"[bold]Fix:[/] {exc.fix}", highlight=False)
+                con.print(f"[bold]Fix:[/] {escape(exc.fix)}", highlight=False)
             raise typer.Exit(1) from None
 
     return wrapper  # type: ignore[return-value]
@@ -109,6 +112,42 @@ def _fmt_mb(mb: float | None) -> str:
     return f"{mb / 1000:.1f} GB" if mb >= 1000 else f"{mb:.0f} MB"
 
 
+def _ensure_extra(spec: Any, yes: bool) -> None:
+    """Install a model's missing optional dependencies (with uv, else pip), asking first.
+
+    Does nothing for models without ``requires_extra`` or when everything is installed.
+    Answering no raises the usual MissingExtraError with the manual install command.
+    """
+    extra = spec.requires_extra
+    if not extra:
+        return
+    import shlex
+
+    from rich.markup import escape
+
+    from rawi import extras
+    from rawi.errors import MissingExtraError
+
+    missing = extras.missing_requirements(extra)
+    if not missing:
+        return
+    cmd = extras.install_command(extra, missing)
+    con = _console(stderr=True)
+    con.print(
+        escape(f"{spec.name} needs the optional '{extra}' dependencies: {', '.join(missing)}"),
+        highlight=False,
+    )
+    con.print(f"[dim]$ {escape(shlex.join(cmd))}[/]", highlight=False)
+    con.print(
+        "[dim]This installs into the environment Rawi runs in. Some extras pin different "
+        "versions of torch or transformers (see the extras table in the README).[/]"
+    )
+    if not yes and not typer.confirm("Install them now? This can take a few minutes."):
+        raise MissingExtraError(spec.name, extra)
+    extras.install(extra, missing)
+    con.print(f"[green]✓[/] Installed the '{extra}' dependencies.")
+
+
 @app.callback()
 def main() -> None:
     """Rawi (راوي): run Arabic speech models locally."""
@@ -131,6 +170,7 @@ def _ensure_pulled(model: str, yes: bool) -> tuple[Any, Any]:
             from rawi.errors import ModelNotPulledError
 
             raise ModelNotPulledError(spec.name)
+        _ensure_extra(spec, yes)
         with _progress() as progress:
             local = store.pull(spec, progress=progress)
     return spec, local
@@ -158,7 +198,10 @@ def run(
         str, typer.Option(help="STT: language code, or 'auto' (Whisper only).")
     ] = "ar",
     fmt: Annotated[str, typer.Option("--format", help="STT output: text or json.")] = "text",
-    yes: Annotated[bool, typer.Option("--yes", "-y", help="Pull without asking.")] = False,
+    yes: Annotated[
+        bool,
+        typer.Option("--yes", "-y", help="Pull and install missing dependencies without asking."),
+    ] = False,
     local: Annotated[
         bool, typer.Option("--local", help="Run in this process even if a server is running.")
     ] = False,
@@ -177,7 +220,7 @@ def run(
         source = text or (str(file) if file else None)
         if source is None:
             raise InvalidInputError("No audio file given.", fix=f"rawi run {spec.name} audio.wav")
-        _transcribe(spec, local_model, Path(source), language, fmt, use_server=not local)
+        _transcribe(spec, local_model, Path(source), language, fmt, use_server=not local, yes=yes)
         return
     if file is not None:
         if text is not None:
@@ -209,6 +252,7 @@ def run(
         from rawi.engines.base import TTSEngine
         from rawi.engines.factory import create_engine
 
+        _ensure_extra(spec, yes)  # the model may have been pulled in another environment
         engine = create_engine(spec, local_model.path, settings.device, threads=settings.threads)
         assert isinstance(engine, TTSEngine)
         with con.status(f"Loading {spec.name}…"):
@@ -261,7 +305,13 @@ def _wav_duration(data: bytes) -> float:
 
 
 def _transcribe(
-    spec: Any, local: Any, path: Path, language: str, fmt: str, use_server: bool = True
+    spec: Any,
+    local: Any,
+    path: Path,
+    language: str,
+    fmt: str,
+    use_server: bool = True,
+    yes: bool = False,
 ) -> None:
     import json
     import time
@@ -290,6 +340,7 @@ def _transcribe(
         as_json: dict[str, Any] = payload
     else:
         settings = get_settings()
+        _ensure_extra(spec, yes)  # the model may have been pulled in another environment
         engine = create_engine(spec, local.path, settings.device, threads=settings.threads)
         assert isinstance(engine, STTEngine)
         audio, sr = decode(path.read_bytes(), 16000)
@@ -309,9 +360,18 @@ def _transcribe(
 
 @app.command()
 @handle_errors
-def pull(model: Annotated[str, typer.Argument(help="Model name, or name:revision.")]) -> None:
-    """Download a model into the local store."""
+def pull(
+    model: Annotated[str, typer.Argument(help="Model name, or name:revision.")],
+    yes: Annotated[
+        bool, typer.Option("--yes", "-y", help="Install missing dependencies without asking.")
+    ] = False,
+) -> None:
+    """Download a model into the local store.
+
+    Offers to install the model's missing optional dependencies first (with uv, else pip).
+    """
     spec = _registry().get(model)
+    _ensure_extra(spec, yes)
     with _progress() as progress:
         local = _store().pull(spec, progress=progress)
     _console().print(

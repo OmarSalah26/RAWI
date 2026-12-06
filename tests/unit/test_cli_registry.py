@@ -131,3 +131,60 @@ def test_run_stt_dispatches_to_transcribe(
     assert '"language": "?"' in r.output
     r = runner.invoke(app, ["run", "whisper-turbo", str(tmp_path / "missing.wav")])
     assert r.exit_code == 1 and "not found" in r.output
+
+
+@pytest.fixture
+def fake_extras(monkeypatch: pytest.MonkeyPatch) -> list[tuple[str, list[str]]]:
+    """Pretend the qwen extra is missing; record installs instead of running uv."""
+    from rawi import extras
+
+    installed: list[tuple[str, list[str]]] = []
+    missing = {"qwen": ["torch>=2.4", "transformers>=5.13.0"]}
+    monkeypatch.setattr(extras, "missing_requirements", lambda extra: missing.get(extra, []))
+    monkeypatch.setattr(
+        extras, "install_command", lambda extra, reqs: ["uv", "pip", "install", *reqs]
+    )
+
+    def install(extra: str, reqs: list[str]) -> None:
+        installed.append((extra, reqs))
+        missing.pop(extra, None)
+
+    monkeypatch.setattr(extras, "install", install)
+    return installed
+
+
+def test_pull_offers_to_install_missing_extra(
+    fake_pull: list[str], fake_extras: list[tuple[str, list[str]]]
+) -> None:
+    r = runner.invoke(app, ["pull", "qwen3-asr"], input="y\n")
+    assert r.exit_code == 0, r.output
+    assert "needs the optional 'qwen' dependencies" in r.output
+    assert "uv pip install" in r.output
+    assert fake_extras == [("qwen", ["torch>=2.4", "transformers>=5.13.0"])]
+    assert fake_pull == ["qwen3-asr"]
+
+
+def test_pull_declining_install_shows_manual_fix(
+    fake_pull: list[str], fake_extras: list[tuple[str, list[str]]]
+) -> None:
+    r = runner.invoke(app, ["pull", "qwen3-asr"], input="n\n")
+    assert r.exit_code == 1
+    assert 'pip install "rawi-speech[qwen]"' in r.output
+    assert fake_extras == [] and fake_pull == []
+
+
+def test_pull_yes_installs_without_asking(
+    fake_pull: list[str], fake_extras: list[tuple[str, list[str]]]
+) -> None:
+    r = runner.invoke(app, ["pull", "qwen3-asr", "--yes"])
+    assert r.exit_code == 0, r.output
+    assert "Install them now?" not in r.output
+    assert fake_extras and fake_pull == ["qwen3-asr"]
+
+
+def test_pull_model_without_extra_skips_the_check(
+    fake_pull: list[str], fake_extras: list[tuple[str, list[str]]]
+) -> None:
+    r = runner.invoke(app, ["pull", "tiny-voca-ar"])
+    assert r.exit_code == 0, r.output
+    assert "optional" not in r.output and fake_extras == []

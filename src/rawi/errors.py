@@ -95,6 +95,14 @@ class GatedModelError(RawiError):
         self.repo = repo
 
 
+class InstallError(RawiError):
+    """Installing a model's optional dependencies failed or is not possible here."""
+
+    http_status = 500
+    error_type = "server_error"
+    code = "install_failed"
+
+
 class BadAudioError(RawiError):
     """Uploaded audio could not be decoded or is invalid."""
 

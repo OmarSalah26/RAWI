@@ -309,7 +309,7 @@ Errors: consistent JSON `{"error": {"message", "type", "code"}}` (OpenAI shape).
 ### 4.8 CLI (`cli.py`)
 ```
 rawi serve [--host] [--port] [--keep-alive 5m] [--device auto|cpu|mps]
-rawi pull <model>
+rawi pull <model> [--yes]
 rawi list
 rawi rm <model> [--yes]
 rawi show <model>
@@ -321,6 +321,7 @@ rawi models available                    # all manifest entries (pulled or not)
 rawi version
 ```
 - `run` behavior: if a server is reachable on the configured port, send the request to it (reuses loaded model); otherwise load in-process. Auto-pull if model missing, after a prompt (`--yes` to skip).
+- Missing extras (added 2026-12-06): `pull`, and `run` when it runs in-process, check the model's `requires_extra` against the requirements in Rawi's package metadata (`rawi/extras.py`). If any are missing or too old, show the exact command (`uv pip install --python <this python> ...`, else `python -m pip install ...`) and run it after a prompt (`--yes` to skip). Only the extra's packages are installed, never `rawi-speech` itself, so editable installs stay editable. Saying no gives the usual `MissingExtraError`. The server never installs packages.
 - `--play`: on macOS use `afplay`; elsewhere print the path.
 - Arabic text in terminals: print with Rich; don't attempt bidi reshaping in v1.
 
