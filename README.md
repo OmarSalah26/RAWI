@@ -43,7 +43,21 @@ Rawi is a **v0.1.0 pre-release**, on PyPI as **[`rawi-speech`](https://pypi.org/
 (the command is still `rawi`). You need Python 3.11, and optionally
 [ffmpeg](https://ffmpeg.org/) for mp3/opus/aac.
 
-### Option A: pip, a virtual environment and requirements.txt
+
+
+### Option A: uv
+
+```bash
+brew install uv ffmpeg                                # macOS
+# curl -LsSf https://astral.sh/uv/install.sh | sh     # Linux (and apt-get install ffmpeg)
+# winget install --id=astral-sh.uv -e                 # Windows (and Gyan.FFmpeg)
+uv tool install rawi-speech
+rawi version
+```
+
+If `rawi` isn't found, run `uv tool update-shell` and open a new terminal.
+
+### Option B: pip
 
 ```bash
 mkdir rawi-app && cd rawi-app
@@ -57,19 +71,6 @@ rawi version
 `requirements.txt` holds a single line, `rawi-speech==0.1.0`. Activate the environment again in
 every new terminal. [Step-by-step version](https://omarsalah26.github.io/RAWI-docs/getting-started/installation/#pip-a-virtual-environment-and-requirementstxt)
 (Windows details, updating, uninstalling).
-
-### Option B: uv
-
-```bash
-brew install uv ffmpeg                                # macOS
-# curl -LsSf https://astral.sh/uv/install.sh | sh     # Linux (and apt-get install ffmpeg)
-# winget install --id=astral-sh.uv -e                 # Windows (and Gyan.FFmpeg)
-uv tool install rawi-speech
-rawi version
-```
-
-If `rawi` isn't found, run `uv tool update-shell` and open a new terminal.
-
 ### Extras for heavier models
 
 Bigger, more accurate models need an extra, which pulls in PyTorch. Add it in brackets:
