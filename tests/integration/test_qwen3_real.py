@@ -39,7 +39,7 @@ def spoken(store: Store) -> tuple[object, int]:
 @pytest.fixture(scope="module")
 def engine(store: Store) -> Iterator[STTEngine]:
     if not extra_installed("qwen") or not transformers_supports_qwen3():
-        pytest.skip('needs rawi[qwen]: pip install "rawi[qwen]"')
+        pytest.skip('needs rawi[qwen]: pip install "rawi-speech[qwen]"')
     local = store.pull(Registry.load().get("qwen3-asr"))
     e = create_engine(local.spec, local.path, "cpu")
     assert isinstance(e, STTEngine)

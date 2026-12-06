@@ -40,7 +40,7 @@ def spoken(store: Store) -> tuple[object, int]:
 @pytest.fixture(scope="module")
 def engine(store: Store) -> Iterator[STTEngine]:
     if not extra_installed("sirocco") or not transformers_supports_sirocco():
-        pytest.skip('needs rawi[sirocco]: pip install "rawi[sirocco]"')
+        pytest.skip('needs rawi[sirocco]: pip install "rawi-speech[sirocco]"')
     local = store.pull(Registry.load().get("sirocco-asr"))
     e = create_engine(local.spec, local.path, "cpu")
     assert isinstance(e, STTEngine)

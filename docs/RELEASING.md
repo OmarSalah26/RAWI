@@ -1,9 +1,13 @@
 # Releasing Rawi to PyPI
 
-Rawi is published to [PyPI](https://pypi.org/project/rawi/) by the GitHub workflow
+Rawi is published to [PyPI](https://pypi.org/project/rawi-speech/) by the GitHub workflow
 [`.github/workflows/publish.yml`](../.github/workflows/publish.yml), using
 [Trusted Publishing](https://docs.pypi.org/trusted-publishers/): PyPI trusts that workflow in this
 repository, so no password or API token is stored anywhere.
+
+On PyPI the package is named **`rawi-speech`**, because `rawi` was not available. That name is
+only used to install it (`pip install rawi-speech`); the project, the `rawi` command and
+`import rawi` are still Rawi.
 
 Two rules to remember:
 
@@ -24,7 +28,7 @@ Two rules to remember:
 
    | Field | Value |
    | --- | --- |
-   | PyPI Project Name | `rawi` |
+   | PyPI Project Name | `rawi-speech` |
    | Owner | `OmarSalah26` |
    | Repository name | `RAWI` |
    | Workflow name | `publish.yml` |
@@ -54,7 +58,7 @@ uvx twine check --strict dist/*  # must say PASSED for both
    rawi version
    ```
 
-3. Check the page at <https://test.pypi.org/project/rawi/>: the poster image and links should work.
+3. Check the page at <https://test.pypi.org/project/rawi-speech/>: the poster image and links should work.
 
 ## Real release
 
@@ -78,13 +82,13 @@ uvx twine check --strict dist/*  # must say PASSED for both
 5. Watch the run in the **Actions** tab (approve it if you set a required reviewer). The workflow
    stops with an error if the tag and `__version__` differ. The same tag also publishes the Docker
    images (`docker.yml`).
-6. A minute later: <https://pypi.org/project/rawi/>, and `pip install rawi` works everywhere.
+6. A minute later: <https://pypi.org/project/rawi-speech/>, and `pip install rawi-speech` works everywhere.
 
 ## After the first release
 
-Replace the `"rawi @ git+https://github.com/OmarSalah26/RAWI"` install commands in `README.md`,
+Replace the `"rawi-speech @ git+https://github.com/OmarSalah26/RAWI"` install commands in `README.md`,
 `docs/INSTALL.md` and the documentation website with plain `rawi` (for example
-`pip install rawi`, `uv tool install rawi`, `pip install "rawi[qwen]"`), and remove the
+`pip install rawi-speech`, `uv tool install rawi-speech`, `pip install "rawi-speech[qwen]"`), and remove the
 "not on PyPI yet" notes.
 
 ## Troubleshooting
@@ -95,4 +99,4 @@ Replace the `"rawi @ git+https://github.com/OmarSalah26/RAWI"` install commands 
 | `invalid-publisher` | A field in the pending publisher differs from the workflow: owner, repository, `publish.yml`, or environment name (case-sensitive). |
 | Tag does not match `__version__` | Set `__version__` to the tag's number, commit, delete the tag (`git push --delete origin vX.Y.Z`, `git tag -d vX.Y.Z`) and tag the new commit. |
 | Workflow did not start | The tag must start with `v`, and `publish.yml` must already be on the tagged commit. |
-| `pip install "rawi[chatterbox,f5]"` fails | Expected: `chatterbox` must be installed on its own. |
+| `pip install "rawi-speech[chatterbox,f5]"` fails | Expected: `chatterbox` must be installed on its own. |

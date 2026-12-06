@@ -15,7 +15,7 @@
 
 ```bash
 brew install uv ffmpeg
-uv tool install "rawi @ git+https://github.com/OmarSalah26/RAWI"
+uv tool install "rawi-speech @ git+https://github.com/OmarSalah26/RAWI"
 rawi version
 ```
 
@@ -31,7 +31,7 @@ rawi version
 winget install --id=astral-sh.uv -e
 winget install --id=Gyan.FFmpeg -e
 winget install --id=Git.Git -e
-uv tool install "rawi @ git+https://github.com/OmarSalah26/RAWI"
+uv tool install "rawi-speech @ git+https://github.com/OmarSalah26/RAWI"
 rawi version
 ```
 
@@ -41,9 +41,9 @@ rawi version
 
 | الإضافة | ما تتيحه | أمر التثبيت |
 | --- | --- | --- |
-| `qwen` | النموذج `qwen3-asr` | `uv tool install --force "rawi[qwen] @ git+https://github.com/OmarSalah26/RAWI"` |
-| `sirocco` | النموذج `sirocco-asr` (غير تجاري) | `uv tool install --force "rawi[sirocco] @ git+https://github.com/OmarSalah26/RAWI"` |
-| `cohere` | النموذج `cohere-ar` | `uv tool install --force "rawi[cohere] @ git+https://github.com/OmarSalah26/RAWI"` |
+| `qwen` | النموذج `qwen3-asr` | `uv tool install --force "rawi-speech[qwen] @ git+https://github.com/OmarSalah26/RAWI"` |
+| `sirocco` | النموذج `sirocco-asr` (غير تجاري) | `uv tool install --force "rawi-speech[sirocco] @ git+https://github.com/OmarSalah26/RAWI"` |
+| `cohere` | النموذج `cohere-ar` | `uv tool install --force "rawi-speech[cohere] @ git+https://github.com/OmarSalah26/RAWI"` |
 
 النموذج `cohere-ar` محمي: اقبل شروطه على
 [صفحته في Hugging Face](https://huggingface.co/CohereLabs/cohere-transcribe-arabic-07-2026)،

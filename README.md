@@ -149,10 +149,12 @@ uv with `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install
 
 ### Step 2: Install Rawi
 
+On PyPI the package is named `rawi-speech`; everything else, including the `rawi` command, is Rawi.
+
 The same command on macOS, Windows and Linux:
 
 ```bash
-uv tool install "rawi @ git+https://github.com/OmarSalah26/RAWI"
+uv tool install "rawi-speech @ git+https://github.com/OmarSalah26/RAWI"
 ```
 
 <details>
@@ -195,7 +197,7 @@ which pulls in PyTorch, so install only the ones you use. Re-run the install wit
 the extra's name:
 
 ```bash
-uv tool install --force "rawi[qwen] @ git+https://github.com/OmarSalah26/RAWI"
+uv tool install --force "rawi-speech[qwen] @ git+https://github.com/OmarSalah26/RAWI"
 ```
 
 <details>
@@ -219,7 +221,7 @@ uv tool install --force "rawi[qwen] @ git+https://github.com/OmarSalah26/RAWI"
 For the gated Cohere model:
 
 ```bash
-uv tool install --force "rawi[cohere] @ git+https://github.com/OmarSalah26/RAWI"
+uv tool install --force "rawi-speech[cohere] @ git+https://github.com/OmarSalah26/RAWI"
 export HF_TOKEN=hf_...          # https://huggingface.co/settings/tokens
 rawi pull cohere-ar
 ```
@@ -231,8 +233,8 @@ PyTorch models use the Apple GPU (MPS) or CUDA when available and fall back to t
 ### Update or uninstall
 
 ```bash
-uv tool install --force "rawi @ git+https://github.com/OmarSalah26/RAWI"   # update to the latest main
-uv tool uninstall rawi                                                     # remove the CLI
+uv tool install --force "rawi-speech @ git+https://github.com/OmarSalah26/RAWI"   # update to the latest main
+uv tool uninstall rawi-speech                                                     # remove the CLI
 rm -rf ~/.rawi                                                             # also delete downloaded models
 ```
 
@@ -470,7 +472,7 @@ sudo apt-get install -y ffmpeg
 **الخطوة 2: ثبّت راوي** (الأمر نفسه على كل الأنظمة)
 
 ```bash
-uv tool install "rawi @ git+https://github.com/OmarSalah26/RAWI"
+uv tool install "rawi-speech @ git+https://github.com/OmarSalah26/RAWI"
 ```
 
 **الخطوة 3: تحقّق من التثبيت**
@@ -489,7 +491,7 @@ rawi serve
 ```
 
 النماذج الأثقل تحتاج إلى إضافة (extra)، مثل:
-`uv tool install --force "rawi[qwen] @ git+https://github.com/OmarSalah26/RAWI"`.
+`uv tool install --force "rawi-speech[qwen] @ git+https://github.com/OmarSalah26/RAWI"`.
 القائمة الكاملة في قسم [Installation](#installation).
 
 ### النماذج
