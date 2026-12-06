@@ -56,7 +56,7 @@ rawi version
 ```
 
 `requirements.txt` holds a single line, `rawi-speech==0.1.0`. Activate the environment again in
-every new terminal. [Step-by-step version](https://omarsalah26.github.io/RAWI-docs/getting-started/installation/#pip-a-virtual-environment-and-requirementstxt)
+every new terminal. [Step-by-step version](https://omarsalah26.github.io/RAWI-docs/getting-started/installation/#install-rawi)
 (Windows details, updating, uninstalling).
 
 ### Option B: uv (latest `main` from GitHub)
