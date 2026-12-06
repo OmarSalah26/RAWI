@@ -17,6 +17,8 @@ All notable changes to this project are documented here. The format follows
   of RAWI-docs). The test that read `website/docs/hub.md` is gone; the page is checked where it
   lives now.
 - README, `pyproject.toml` (Documentation URL) and the Hugging Face org card link to the new site.
+- The model hub's install lines use `rawi-speech[<extra>]` from PyPI. `qwencleo` and `nemo`,
+  which aren't in 0.1.0, still install from GitHub (`UNRELEASED_EXTRAS` in `hub/build.py`).
 
 ### Docs: shorter README
 - README cut from 796 to 266 lines. It keeps the essentials: why Rawi, install (pip with a venv

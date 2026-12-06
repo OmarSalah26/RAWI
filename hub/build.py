@@ -71,10 +71,16 @@ def _size(mb: int | None) -> str:
     return f"{mb / 1000:.1f} GB" if mb >= 1000 else f"{mb} MB"
 
 
+# Extras that are not in the latest PyPI release yet, so the hub installs them from GitHub.
+# Empty this after the next release.
+UNRELEASED_EXTRAS = {"qwencleo", "nemo"}
+
+
 def _install(spec: ModelSpec) -> str:
     lines = []
     if spec.requires_extra:
-        lines.append(f'uv tool install "rawi-speech[{spec.requires_extra}] @ git+{REPO_URL}"')
+        source = f" @ git+{REPO_URL}" if spec.requires_extra in UNRELEASED_EXTRAS else ""
+        lines.append(f'uv tool install "rawi-speech[{spec.requires_extra}]{source}"')
     if spec.gated:
         lines.append("export HF_TOKEN=hf_...   # after accepting the model terms")
     lines.append(f"rawi pull {spec.name}")
