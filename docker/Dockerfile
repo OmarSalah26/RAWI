@@ -44,14 +44,16 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     uv pip check --python /app/.venv/bin/python
 
 # ---- runtime ------------------------------------------------------------------------------------
-FROM python:${PYTHON_VERSION}-slim AS base
+# The venv is copied in last, by `base` and `cohere` below. Each stage copies its own venv onto
+# this one: copying the cohere venv over the base one would leave the base packages' metadata
+# behind (COPY merges folders), so Python could see two versions of a package.
+FROM python:${PYTHON_VERSION}-slim AS runtime
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ffmpeg \
     && rm -rf /var/lib/apt/lists/* \
     && useradd --create-home --uid 1000 --shell /usr/sbin/nologin rawi \
     && mkdir -p /data \
     && chown rawi:rawi /data
-COPY --from=build --chown=rawi:rawi /app/.venv /app/.venv
 ENV PATH=/app/.venv/bin:$PATH \
     PYTHONUNBUFFERED=1 \
     RAWI_HOME=/data \
@@ -71,7 +73,10 @@ LABEL org.opencontainers.image.title="rawi" \
 ENTRYPOINT ["rawi"]
 CMD ["serve"]
 
-FROM base AS cohere
+FROM runtime AS base
+COPY --from=build --chown=rawi:rawi /app/.venv /app/.venv
+
+FROM runtime AS cohere
 COPY --from=build-cohere --chown=rawi:rawi /app/.venv /app/.venv
 
 # Default target when no --target is given.

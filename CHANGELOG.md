@@ -15,6 +15,8 @@ All notable changes to this project are documented here. The format follows
 - Both engines share `engines/stt/torch_base.py` (extra check, CUDA → MPS → CPU fallback,
   silence trimming, splitting long audio at quiet points).
 - CI job `egyptian-asr` runs a real tiny-voca-ar round trip for each.
+- Docker: the `cohere` image no longer copies its venv over the base image's. The new lock
+  gives the base install an older `tokenizers`, and its leftover metadata broke `transformers`.
 
 ### Packaging for PyPI
 - The PyPI package is named **`rawi-speech`** (`rawi` was not available on PyPI). Only install
