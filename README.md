@@ -8,10 +8,10 @@
 [![PyPI](https://img.shields.io/pypi/v/rawi-speech?style=flat&color=a8784f&label=pypi)](https://pypi.org/project/rawi-speech/)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-a8784f?style=flat)](https://github.com/OmarSalah26/RAWI/blob/main/LICENSE)
 [![Python 3.11](https://img.shields.io/badge/python-3.11-3a3a3c?style=flat&logo=python&logoColor=white)](https://www.python.org/)
-[![Platforms](https://img.shields.io/badge/macOS%20%C2%B7%20Linux%20%C2%B7%20Windows%20%C2%B7%20Docker-3a3a3c?style=flat)](https://omarsalah26.github.io/RAWI/docs/getting-started/installation/)
+[![Platforms](https://img.shields.io/badge/macOS%20%C2%B7%20Linux%20%C2%B7%20Windows%20%C2%B7%20Docker-3a3a3c?style=flat)](https://omarsalah26.github.io/RAWI-docs/getting-started/installation/)
 [![OpenAI-compatible](https://img.shields.io/badge/API-OpenAI--compatible-a8784f?style=flat)](https://github.com/OmarSalah26/RAWI/blob/main/docs/API.md)
 
-**[Install](#installation)** · **[Quick start](#quick-start)** · **[Models](#models)** · **[API](#use-it-from-your-apps)** · **[Docs](https://omarsalah26.github.io/RAWI/docs/)** · **[Model hub](https://omarsalah26.github.io/RAWI/docs/hub/)** · **[العربية](#راوي-بالعربية)**
+**[Install](#installation)** · **[Quick start](#quick-start)** · **[Models](#models)** · **[API](#use-it-from-your-apps)** · **[Docs](https://omarsalah26.github.io/RAWI-docs/)** · **[Model hub](https://omarsalah26.github.io/RAWI-docs/hub/)** · **[العربية](#راوي-بالعربية)**
 
 </div>
 
@@ -36,7 +36,6 @@ client can call by changing one URL.
 - 🪶 **Light base install**: 10 models run on the CPU with no PyTorch. Heavier models are opt-in
   extras.
 - 💻 **macOS, Windows, Linux and Docker**, plus a ready-made Open WebUI setup.
-- 📌 **Reproducible**: every model is pinned to an exact Hugging Face commit.
 
 ## Installation
 
@@ -56,7 +55,7 @@ rawi version
 ```
 
 `requirements.txt` holds a single line, `rawi-speech==0.1.0`. Activate the environment again in
-every new terminal. [Step-by-step version](https://omarsalah26.github.io/RAWI/docs/getting-started/installation/#pip-a-virtual-environment-and-requirementstxt)
+every new terminal. [Step-by-step version](https://omarsalah26.github.io/RAWI-docs/getting-started/installation/#pip-a-virtual-environment-and-requirementstxt)
 (Windows details, updating, uninstalling).
 
 ### Option B: uv
@@ -98,7 +97,7 @@ Simpler still: `rawi pull <model>` notices a missing extra and offers to install
 | `mlx` | `voxtral-tts`, `higgs-tts-3`, `fish-s2-pro` | Apple Silicon only |
 | `all` | `qwen` + `cohere` + `sirocco` | |
 
-`qwencleo` and `nemo` (`qwencleo-asr`, `egytalk-asr`) arrive with the next release after 0.1.0. More in the [installation guide](https://omarsalah26.github.io/RAWI/docs/getting-started/installation/#optional-extras).
+`qwencleo` and `nemo` (`qwencleo-asr`, `egytalk-asr`) arrive with the next release after 0.1.0. More in the [installation guide](https://omarsalah26.github.io/RAWI-docs/getting-started/installation/#optional-extras).
 
 </details>
 
@@ -130,8 +129,8 @@ Other commands: `rawi models available`, `rawi list`, `rawi show <model>`, `rawi
 | `egytalk-asr` | STT | 460 MB | Small, fast Egyptian Arabic (extra `nemo`) |
 
 All 37, with voices, licenses and hardware notes: the
-[model catalog](https://omarsalah26.github.io/RAWI/docs/reference/models/) and the
-[model hub](https://omarsalah26.github.io/RAWI/docs/hub/). `rawi show <model>` prints a model's license.
+[model catalog](https://omarsalah26.github.io/RAWI-docs/reference/models/) and the
+[model hub](https://omarsalah26.github.io/RAWI-docs/hub/). `rawi show <model>` prints a model's license.
 
 ## Use it from your apps
 
@@ -172,11 +171,11 @@ tts=openai.TTS(
 
 | Guide | |
 | --- | --- |
-| [LiveKit voice agent](https://omarsalah26.github.io/RAWI/docs/guides/livekit/) | Complete `agent.py`, local LLM with Ollama, tips |
-| [Open WebUI](https://omarsalah26.github.io/RAWI/docs/guides/open-webui/) | Voice input and output in Open WebUI |
-| [OpenAI SDKs, curl, JavaScript](https://omarsalah26.github.io/RAWI/docs/guides/clients/) | Model names and differences from OpenAI |
+| [LiveKit voice agent](https://omarsalah26.github.io/RAWI-docs/guides/livekit/) | Complete `agent.py`, local LLM with Ollama, tips |
+| [Open WebUI](https://omarsalah26.github.io/RAWI-docs/guides/open-webui/) | Voice input and output in Open WebUI |
+| [OpenAI SDKs, curl, JavaScript](https://omarsalah26.github.io/RAWI-docs/guides/clients/) | Model names and differences from OpenAI |
 | [HTTP API](https://github.com/OmarSalah26/RAWI/blob/main/docs/API.md) | Every route, field, streaming and error code |
-| [Configuration](https://omarsalah26.github.io/RAWI/docs/reference/configuration/) | `RAWI_API_KEY`, `RAWI_KEEP_ALIVE`, default models and more |
+| [Configuration](https://omarsalah26.github.io/RAWI-docs/reference/configuration/) | `RAWI_API_KEY`, `RAWI_KEEP_ALIVE`, default models and more |
 
 ## Docker
 
@@ -187,11 +186,11 @@ docker compose -f docker/docker-compose.yml --profile webui up -d   # Rawi + Ope
 ```
 
 Images `ghcr.io/omarsalah26/rawi:latest` and `:cohere` (amd64, arm64) are published on each
-release. See the [Docker guide](https://omarsalah26.github.io/RAWI/docs/guides/docker/).
+release. See the [Docker guide](https://omarsalah26.github.io/RAWI-docs/guides/docker/).
 
 ## Documentation
 
-The [documentation website](https://omarsalah26.github.io/RAWI/docs/) has the full guides and
+The [documentation website](https://omarsalah26.github.io/RAWI-docs/) has the full guides and
 reference. In this repository: [INSTALL](https://github.com/OmarSalah26/RAWI/blob/main/docs/INSTALL.md) ·
 [API](https://github.com/OmarSalah26/RAWI/blob/main/docs/API.md) ·
 [Adding a model](https://github.com/OmarSalah26/RAWI/blob/main/docs/MODELS.md) ·
@@ -254,8 +253,8 @@ rawi run whisper-turbo hello.wav
 rawi serve
 ```
 
-قائمة النماذج الكاملة والدليل بالعربية في [موقع التوثيق](https://omarsalah26.github.io/RAWI/docs/ar/)
-و[صفحة النماذج](https://omarsalah26.github.io/RAWI/docs/ar/models/).
+قائمة النماذج الكاملة والدليل بالعربية في [موقع التوثيق](https://omarsalah26.github.io/RAWI-docs/ar/)
+و[صفحة النماذج](https://omarsalah26.github.io/RAWI-docs/ar/models/).
 
 ### تنبيه الصوت الاصطناعي
 

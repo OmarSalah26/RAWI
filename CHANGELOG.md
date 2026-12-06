@@ -9,12 +9,25 @@ All notable changes to this project are documented here. The format follows
 - Every install command now uses the PyPI package directly: `uv tool install rawi-speech`,
   `pipx install rawi-speech`, `uv tool install "rawi-speech[qwen]"`, instead of
   `"rawi-speech @ git+https://github.com/OmarSalah26/RAWI"`. Covers the README, `docs/INSTALL.md`,
-  the website (installation, Arabic quick start, model catalog, troubleshooting) and the model
-  hub (`hub/build.py`, regenerated `website/docs/hub.md`).
+  the Hugging Face org card and the model hub cards (`hub/build.py`). The documentation website
+  now lives in OmarSalah26/RAWI-docs and needs the same change there.
 - Removed the "not on PyPI yet" notes and the Windows Git install that was only needed for
   GitHub installs. `qwencleo` and `nemo` (`qwencleo-asr`, `egytalk-asr`) are marked as arriving
   in the release after 0.1.0. `docs/RELEASING.md`: TestPyPI step uses `rawi-speech==0.1.0rc1`,
   and the finished "After the first release" step is removed.
+
+### Docs site moved to RAWI-docs
+- The MkDocs documentation site moved from `website/` to its own repository,
+  [OmarSalah26/RAWI-docs](https://github.com/OmarSalah26/RAWI-docs), with its git history, and is
+  now served at <https://omarsalah26.github.io/RAWI-docs/>. RAWI-docs regenerates the model hub
+  page from this repo's `models.yaml` on every build and once a day.
+- `website/` and the `docs-site.yml` workflow are removed. `hub.yml` now only publishes
+  `/RAWI/` (redirect to the hub on RAWI-docs), `/RAWI/models.json`, and a `404.html` that sends
+  old `/RAWI/docs/<page>` links to the same page on RAWI-docs.
+- `hub/build.py`: new `--docs-moved-to`; the hub docs page links `../models.json` (site root
+  of RAWI-docs). The test that read `website/docs/hub.md` is gone; the page is checked where it
+  lives now.
+- README, `pyproject.toml` (Documentation URL) and the Hugging Face org card link to the new site.
 
 ### Docs: shorter README
 - README cut from 796 to 266 lines. It keeps the essentials: why Rawi, install (pip with a venv

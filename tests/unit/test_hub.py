@@ -52,18 +52,17 @@ def test_hub_docs_page_and_redirect(tmp_path: Path) -> None:
         assert f'id="{spec.name}"' in text
         assert f"rawi pull {spec.name}" in text
     assert "0.10× real time" in text
-    hub.build(tmp_path / "site", redirect="docs/hub/")
+    assert '<a href="../models.json">' in text  # models.json sits at the docs site root
+    hub.build(tmp_path / "site", redirect="https://example.org/docs/hub/")
     html = (tmp_path / "site" / "index.html").read_text(encoding="utf-8")
-    assert "url=docs/hub/" in html
+    assert "url=https://example.org/docs/hub/" in html
     assert (tmp_path / "site" / "models.json").exists()
+    assert not (tmp_path / "site" / "404.html").exists()
 
 
-def test_committed_docs_page_lists_every_model() -> None:
+def test_hub_sends_old_docs_urls_to_new_site(tmp_path: Path) -> None:
     hub = _hub()
-    text = (Path(__file__).parents[2] / "website" / "docs" / "hub.md").read_text(encoding="utf-8")
-    _, specs = hub._sorted_specs()
-    missing = [s.name for s in specs if f'id="{s.name}"' not in text]
-    assert not missing, (
-        f"website/docs/hub.md is missing {missing}. Regenerate it with: "
-        "uv run python hub/build.py --docs-page website/docs/hub.md"
-    )
+    hub.build(tmp_path, redirect="https://example.org/hub/", docs_moved_to="https://example.org")
+    html = (tmp_path / "404.html").read_text(encoding="utf-8")
+    assert 'location.replace("https://example.org/" + (m ? m[1] : "")' in html
+    assert r"pathname.match(/\/docs\/(.*)$/)" in html

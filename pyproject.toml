@@ -141,7 +141,7 @@ rawi = "rawi.cli:app"
 
 [project.urls]
 Homepage = "https://github.com/OmarSalah26/RAWI"
-Documentation = "https://omarsalah26.github.io/RAWI/docs/"
+Documentation = "https://omarsalah26.github.io/RAWI-docs/"
 Changelog = "https://github.com/OmarSalah26/RAWI/blob/main/CHANGELOG.md"
 Issues = "https://github.com/OmarSalah26/RAWI/issues"
 
@@ -182,7 +182,7 @@ path = "src/rawi/__init__.py"
 [tool.hatch.build.targets.wheel]
 packages = ["src/rawi"]
 
-# Keep the source archive small: code, tests and the files PyPI shows. No lock file, website,
+# Keep the source archive small: code, tests and the files PyPI shows. No lock file,
 # hub, Docker files or local audio.
 [tool.hatch.build.targets.sdist]
 include = [
