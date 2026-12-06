@@ -16,6 +16,7 @@ import typer
 
 from rawi import __version__
 from rawi.errors import RawiError
+from rawi.ui import confirm
 
 if TYPE_CHECKING:
     from rich.console import Console
@@ -141,7 +142,7 @@ def _ensure_extra(spec: Any, yes: bool) -> None:
         "[dim]This installs into the environment Rawi runs in. Some extras pin different "
         "versions of torch or transformers (see the extras table in the README).[/]"
     )
-    if not yes and not typer.confirm("Install them now? This can take a few minutes."):
+    if not yes and not confirm("Install them now? This can take a few minutes."):
         raise MissingExtraError(spec.name, extra)
     extras.install(extra, missing)
     con.print(f"[green]✓[/] Installed the '{extra}' dependencies.")
@@ -171,7 +172,9 @@ def _ensure_pulled(model: str, yes: bool) -> tuple[Any, Any]:
     local = store.get(spec.name)
     if local is None:
         size = _fmt_mb(spec.size_mb)
-        if not yes and not typer.confirm(f"{spec.name} is not downloaded ({size}). Pull it now?"):
+        if not yes and not confirm(
+            f"{spec.name} is not downloaded ({size}). Pull it now?", default=True
+        ):
             from rawi.errors import ModelNotPulledError
 
             raise ModelNotPulledError(spec.name)
@@ -413,7 +416,7 @@ def rm(
     store = _store()
     local = store.require(model)
     if not yes:
-        typer.confirm(f"Delete {local.name} ({_fmt_mb(local.size_mb)})?", abort=True)
+        confirm(f"Delete {local.name} ({_fmt_mb(local.size_mb)})?", abort=True)
     store.remove(model)
     _console().print(f"Deleted {model}")
 

@@ -7,6 +7,7 @@ only inside :func:`print_banner`.
 from __future__ import annotations
 
 from rawi import __version__
+from rawi.ui import ACCENT, ART, RULE
 
 # Figlet "standard" style, drawn by hand.
 LOGO = r"""
@@ -18,11 +19,6 @@ LOGO = r"""
 """.strip("\n")
 
 RULE_WIDTH = 64
-
-# Colors taken from the palette of the reference design.
-RULE = "#1339A2"
-ART = "#8B9CC8"
-ACCENT = "#82C287"
 
 
 def print_banner() -> None:

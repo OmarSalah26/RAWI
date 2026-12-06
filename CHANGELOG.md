@@ -9,6 +9,9 @@ All notable changes to this project are documented here. The format follows
 - Running `rawi` with no command now prints a RAWI ASCII logo between dashed rules, the
   version and a short getting-started line, then the help (new `rawi/banner.py`, no new
   dependency). `rawi --help` and every other command are unchanged.
+- Yes/no questions (pull a missing model, install an extra, delete a model) use the same
+  style: `? Pull tiny-voca-ar now? [Y/n]`, label in blue, default answer in green, on stderr
+  (new `rawi/ui.py`). Enter takes the default; "Pull it now?" now defaults to yes.
 
 ### Install missing extras from the CLI
 - `rawi pull <model>` (and `rawi run` when it runs the model in-process) now notices when the
