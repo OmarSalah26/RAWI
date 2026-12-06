@@ -158,17 +158,62 @@ uv tool install rawi-speech
 ```
 
 <details>
-<summary>Prefer pip or pipx?</summary>
+<summary>Prefer pipx?</summary>
 
 ```bash
 pipx install rawi-speech
 ```
 
-Or with pip, ideally inside a virtual environment:
+</details>
+
+<details>
+<summary><b>Prefer pip?</b> Step by step with a virtual environment</summary>
+
+**1. Python 3.10 or newer** (3.11 is the version CI tests). Check with `python3 --version`
+(Windows: `py --version`). If you need it:
+
+| OS | Install Python 3.11 |
+| --- | --- |
+| macOS | `brew install python@3.11` |
+| Windows | `winget install --id=Python.Python.3.11 -e` |
+| Debian / Ubuntu | `sudo apt-get install -y python3 python3-venv` (Ubuntu 22.04+ ships 3.10 or newer) |
+
+ffmpeg is installed separately, as in Step 1.
+
+**2. Create and activate a virtual environment** (a private folder for Rawi and its
+dependencies, so they don't clash with other Python projects):
 
 ```bash
-pip install rawi-speech
+# macOS / Linux
+python3.11 -m venv ~/.venvs/rawi          # or: python3 -m venv ~/.venvs/rawi
+source ~/.venvs/rawi/bin/activate
 ```
+
+```powershell
+# Windows (PowerShell)
+py -3.11 -m venv $HOME\.venvs\rawi
+& $HOME\.venvs\rawi\Scripts\Activate.ps1
+```
+
+Your prompt now starts with `(rawi)`. If PowerShell refuses to run the script, run
+`Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once and try again.
+
+**3. Install Rawi.** pip downloads every dependency it needs (numpy, ONNX Runtime,
+faster-whisper, FastAPI and the rest) into the environment:
+
+```bash
+python -m pip install --upgrade pip
+pip install rawi-speech
+pip install "rawi-speech[qwen]"            # optional: add an extra for a heavier model
+rawi version
+```
+
+**4. Use it.** Activate the environment again in every new terminal before running `rawi`
+(step 2's `activate` line), or call it directly: `~/.venvs/rawi/bin/rawi`
+(Windows: `$HOME\.venvs\rawi\Scripts\rawi.exe`). Leave the environment with `deactivate`.
+
+Update with `pip install --upgrade rawi-speech`. To remove everything, delete the
+`~/.venvs/rawi` folder (and `~/.rawi` for the downloaded models).
 
 </details>
 

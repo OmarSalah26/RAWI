@@ -11,7 +11,10 @@ brew install uv              # or: curl -LsSf https://astral.sh/uv/install.sh | 
 
 # Rawi is on PyPI as rawi-speech (the command is still `rawi`):
 uv tool install rawi-speech
-# or: pipx install rawi-speech, or pip install rawi-speech in a virtualenv
+# or: pipx install rawi-speech
+# or with pip in a virtual environment (Python 3.10+, 3.11 recommended):
+#   python3.11 -m venv ~/.venvs/rawi && source ~/.venvs/rawi/bin/activate
+#   pip install rawi-speech
 
 rawi pull tiny-voca-ar
 rawi run tiny-voca-ar "مرحبًا بكم في راوي" -o hello.wav --play

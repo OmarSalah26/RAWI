@@ -44,15 +44,17 @@ Models are not bundled: `rawi pull` downloads them on demand into `~/.rawi` (cha
     rawi version
     ```
 
-=== "pip in a virtualenv"
+=== "pip"
 
     ```bash
-    brew install ffmpeg
-    python3 -m venv ~/.venvs/rawi
+    brew install python@3.11 ffmpeg
+    python3.11 -m venv ~/.venvs/rawi
     source ~/.venvs/rawi/bin/activate
     pip install rawi-speech
     rawi version
     ```
+
+    Step by step, with all options: [Install with pip](#install-with-pip-and-a-virtual-environment).
 
 `uv tool install` puts the `rawi` command on your `PATH` (in `~/.local/bin`). If your shell
 can't find it, run `uv tool update-shell` and open a new terminal.
@@ -105,6 +107,98 @@ Models go in `%USERPROFILE%\.rawi`. `--play` only works on macOS, so play a resu
 `start hello.wav`. In PowerShell, call `curl.exe` rather than `curl` (an alias for
 `Invoke-WebRequest`) when you try the API examples. [Docker](../guides/docker.md) and WSL 2 with
 the Linux instructions work too.
+
+## Install with pip and a virtual environment
+
+Use this if you already work with pip. A **virtual environment** ("venv") is a private folder that
+holds Rawi and all of its dependencies, so they never clash with other Python projects or with the
+Python that came with your system.
+
+### 1. Python 3.10 or newer
+
+Rawi needs **Python 3.10 or newer**; **3.11** is the version CI tests and the safest choice. Check
+what you have:
+
+=== "macOS / Linux"
+
+    ```bash
+    python3 --version
+    ```
+
+=== "Windows"
+
+    ```powershell
+    py --list          # lists every installed Python version
+    ```
+
+If it's missing or older than 3.10, install 3.11:
+
+| OS | Command |
+| --- | --- |
+| macOS | `brew install python@3.11` |
+| Windows | `winget install --id=Python.Python.3.11 -e`, then reopen PowerShell |
+| Debian / Ubuntu | `sudo apt-get install -y python3 python3-venv` (Ubuntu 22.04 and newer ship 3.10 or newer) |
+| Fedora | `sudo dnf install python3.11` |
+
+Install ffmpeg too (`brew install ffmpeg`, `winget install --id=Gyan.FFmpeg -e`, or
+`sudo apt-get install ffmpeg`). It isn't a Python package, so pip can't install it.
+
+### 2. Create and activate the environment
+
+=== "macOS / Linux"
+
+    ```bash
+    python3.11 -m venv ~/.venvs/rawi      # or python3 -m venv ~/.venvs/rawi
+    source ~/.venvs/rawi/bin/activate
+    ```
+
+=== "Windows (PowerShell)"
+
+    ```powershell
+    py -3.11 -m venv $HOME\.venvs\rawi
+    & $HOME\.venvs\rawi\Scripts\Activate.ps1
+    ```
+
+    If PowerShell says running scripts is disabled, allow it for your user once and try again:
+    `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
+
+Your prompt now starts with `(rawi)`: `python` and `pip` point inside the environment.
+
+### 3. Install Rawi and its dependencies
+
+```bash
+python -m pip install --upgrade pip
+pip install rawi-speech
+rawi version
+```
+
+pip reads Rawi's dependency list and installs everything it needs into the environment: NumPy,
+ONNX Runtime, faster-whisper, FastAPI, Uvicorn, soundfile and the rest (about 150 MB, no PyTorch).
+For a heavier model, add its extra (it pulls in PyTorch, 1 to 3 GB):
+
+```bash
+pip install "rawi-speech[qwen]"            # or [cohere], [f5], [kokoro] ... see Optional extras
+pip install "rawi-speech[qwen,f5]"         # several at once
+```
+
+### 4. Use it every day
+
+- **Each new terminal:** activate the environment again (the `activate` line from step 2), then
+  run `rawi`.
+- **Without activating:** call the command by its full path, `~/.venvs/rawi/bin/rawi`
+  (Windows: `$HOME\.venvs\rawi\Scripts\rawi.exe`).
+- **Leave the environment:** `deactivate`.
+
+| Task | Command (inside the environment) |
+| --- | --- |
+| Update Rawi | `pip install --upgrade rawi-speech` |
+| See what's installed | `pip show rawi-speech` and `pip list` |
+| Remove Rawi | `deactivate`, then delete the `~/.venvs/rawi` folder |
+| Remove downloaded models | delete `~/.rawi` (Windows: `%USERPROFILE%\.rawi`) |
+
+!!! tip "Prefer a single command?"
+    `uv tool install rawi-speech` (or `pipx install rawi-speech`) creates and manages a virtual
+    environment for you and puts `rawi` on your `PATH`, so you never have to activate anything.
 
 ## Docker
 
