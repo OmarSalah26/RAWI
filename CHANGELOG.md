@@ -5,6 +5,17 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Egyptian Arabic STT models
+- `qwencleo-asr` (mohammedaly22/QwenCleo-ASR, Apache-2.0): Qwen3-ASR-1.7B fine-tuned for
+  Egyptian Arabic and Arabic-English code-switching. New engine `qwen_asr_pkg` (the qwen-asr
+  package, for checkpoints in the original Qwen3-ASR layout) and extra `qwencleo`, which pins
+  transformers 4.57.6 and so conflicts with `qwen`, `cohere`, `sirocco`, `omnivoice`, `mlx`.
+- `egytalk-asr` (NAMAA-Space/EgypTalk-ASR-v2, CC-BY-4.0): FastConformer Hybrid fine-tuned on
+  200+ hours of Egyptian speech. New engine `nemo_asr` (NVIDIA NeMo) and extra `nemo`.
+- Both engines share `engines/stt/torch_base.py` (extra check, CUDA → MPS → CPU fallback,
+  silence trimming, splitting long audio at quiet points).
+- CI job `egyptian-asr` runs a real tiny-voca-ar round trip for each.
+
 ### Packaging for PyPI
 - The PyPI package is named **`rawi-speech`** (`rawi` was not available on PyPI). Only install
   commands change (`pip install rawi-speech`, `"rawi-speech[qwen]"`, `"rawi-speech @ git+..."`),

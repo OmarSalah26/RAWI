@@ -47,6 +47,8 @@ def test_builtin_manifest_is_valid() -> None:
         "qwen3-asr",
         "sirocco-asr",
         "whisper-dialectal",
+        "qwencleo-asr",
+        "egytalk-asr",
     ]
     assert m.default_tts == "tiny-voca-ar"
     assert m.default_stt == "whisper-turbo"

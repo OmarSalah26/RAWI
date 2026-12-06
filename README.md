@@ -207,6 +207,8 @@ uv tool install --force "rawi-speech[qwen] @ git+https://github.com/OmarSalah26/
 | --- | --- | --- |
 | `qwen` | `qwen3-asr` | |
 | `sirocco` | `sirocco-asr` | Non-commercial |
+| `qwencleo` | `qwencleo-asr` | Can't share an install with `qwen`, `cohere`, `sirocco`, `omnivoice`, `mlx` (pins transformers 4.57) |
+| `nemo` | `egytalk-asr` | NVIDIA NeMo; can't share an install with `mlx` |
 | `cohere` | `cohere-ar` | Gated: accept the model's terms and set `HF_TOKEN` |
 | `chatterbox` | `chatterbox-ar`, `lahgtna`, `lahgtna-v0` | Can't share an install with the other extras |
 | `voxcpm` | `voxcpm2` | GPU recommended |
@@ -319,6 +321,8 @@ If you skip `rawi pull`, `rawi run` offers to download the model (`-y` says yes)
 | `qwen3-asr` | 4.1 GB | More accurate than Whisper on Arabic | `qwen` |
 | `sirocco-asr` | 4.3 GB | Top of the Open Universal Arabic ASR Leaderboard (MSA and dialects, punctuated). **Non-commercial** | `sirocco` |
 | `cohere-ar` | 4.1 GB | Best Arabic and dialect accuracy; gated | `cohere` |
+| `qwencleo-asr` | 4.1 GB | Egyptian Arabic and Arabic-English code-switching; English words stay in Latin script | `qwencleo` |
+| `egytalk-asr` | 460 MB | Small, fast Egyptian Arabic model (NeMo FastConformer) | `nemo` |
 
 Licenses and sources are in [NOTICE](https://github.com/OmarSalah26/RAWI/blob/main/NOTICE), and `rawi show <model>` prints each model's
 license. Browse the models on the [model hub](https://omarsalah26.github.io/RAWI/docs/hub/) or
@@ -524,6 +528,8 @@ rawi serve
 | `qwen3-asr` | كلام إلى نص | 4.1 GB | أدق من Whisper في العربية، يتطلب `rawi[qwen]` |
 | `sirocco-asr` | كلام إلى نص | 4.3 GB | أدق نموذج مفتوح للعربية ولهجاتها، يتطلب `rawi[sirocco]`، للاستخدام غير التجاري |
 | `cohere-ar` | كلام إلى نص | 4.1 GB | الأدق في العربية ولهجاتها، يتطلب `rawi[cohere]` وقبول الشروط |
+| `qwencleo-asr` | كلام إلى نص | 4.1 GB | للهجة المصرية والكلام المختلط عربي/إنجليزي، يتطلب `rawi[qwencleo]` |
+| `egytalk-asr` | كلام إلى نص | 460 MB | نموذج صغير وسريع للهجة المصرية، يتطلب `rawi[nemo]` |
 
 ★ النموذج الافتراضي لمهمته. الدليل الكامل في
 [موقع التوثيق](https://omarsalah26.github.io/RAWI/docs/ar/).

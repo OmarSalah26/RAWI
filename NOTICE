@@ -53,3 +53,7 @@ completed as each component lands (see CHANGELOG.md).
 - whisper-large-v3-arabic-dialectal-v2 (oddadmix), CT2 conversion by SohailElsek, Apache-2.0
 - faster-whisper (SYSTRAN/faster-whisper), MIT
 - faster-whisper-large-v3-turbo-ct2 (deepdml), MIT
+- QwenCleo-ASR (mohammedaly22/QwenCleo-ASR), Apache-2.0, fine-tuned from Qwen3-ASR-1.7B.
+  Loaded at runtime with qwen-asr (Apache-2.0, Alibaba Qwen team).
+- EgypTalk-ASR-v2 (NAMAA-Space/EgypTalk-ASR-v2), CC-BY-4.0, by NAMAA, fine-tuned from NVIDIA
+  stt_ar_fastconformer_hybrid_large_pcd_v1.0. Loaded at runtime with NVIDIA NeMo (Apache-2.0).

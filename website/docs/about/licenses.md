@@ -34,6 +34,8 @@ especially commercially.
 | `chatterbox-ar` | [ResembleAI/chatterbox](https://huggingface.co/ResembleAI/chatterbox), Resemble AI | MIT |
 | `lahgtna`, `lahgtna-v0` | [oddadmix/lahgtna-chatterbox-v1](https://huggingface.co/oddadmix/lahgtna-chatterbox-v1), [v0](https://huggingface.co/oddadmix/lahgtna-chatterbox-v0) | MIT |
 | `voxcpm2` | [openbmb/VoxCPM2](https://huggingface.co/openbmb/VoxCPM2), OpenBMB | Apache-2.0 |
+| `qwencleo-asr` | [mohammedaly22/QwenCleo-ASR](https://huggingface.co/mohammedaly22/QwenCleo-ASR), fine-tuned from Qwen3-ASR-1.7B; loaded with [qwen-asr](https://pypi.org/project/qwen-asr/) (Apache-2.0) | Apache-2.0 |
+| `egytalk-asr` | [NAMAA-Space/EgypTalk-ASR-v2](https://huggingface.co/NAMAA-Space/EgypTalk-ASR-v2), fine-tuned from NVIDIA's Arabic FastConformer; loaded with NVIDIA NeMo (Apache-2.0) | CC-BY-4.0 (attribution) |
 | `sirocco-asr` | [AI71ai/Sirocco-ASR-v1](https://huggingface.co/AI71ai/Sirocco-ASR-v1), AI71, fine-tuned from Cohere Transcribe Arabic | **CC-BY-NC-4.0** (non-commercial) |
 | `cohere-ar` | [CohereLabs/cohere-transcribe-arabic-07-2026](https://huggingface.co/CohereLabs/cohere-transcribe-arabic-07-2026) | Apache-2.0 (gated) |
 

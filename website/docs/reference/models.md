@@ -45,6 +45,8 @@ exact Hugging Face commit, so `rawi pull` always downloads the same weights.
 | [`whisper-large-v3`](#whisper-large-v3) | STT | 3.1 GB | MIT | no | | multilingual |
 | [`whisper-dialectal`](#whisper-dialectal) | STT | 3.1 GB | Apache-2.0 | no | | 13 Arabic dialects |
 | [`qwen3-asr`](#qwen3-asr) | STT | 4.1 GB | Apache-2.0 | no | `qwen` | multilingual |
+| [`qwencleo-asr`](#qwencleo-asr) | STT | 4.1 GB | Apache-2.0 | no | `qwencleo` | Egyptian + English |
+| [`egytalk-asr`](#egytalk-asr) | STT | 460 MB | CC-BY-4.0 | no | `nemo` | Egyptian |
 | [`sirocco-asr`](#sirocco-asr) | STT | 4.3 GB | **CC-BY-NC-4.0** | no | `sirocco` | MSA, Gulf, Egyptian, Levantine, Maghrebi, Yemeni, Iraqi |
 | [`cohere-ar`](#cohere-ar) | STT | 4.1 GB | Apache-2.0 | **yes** | `cohere` | MSA, Gulf, Egyptian, Levantine, Maghrebi |
 
@@ -504,6 +506,57 @@ Iraqi speech without being told the dialect, and writes punctuated text without 
 uv tool install --force "rawi-speech[sirocco] @ git+https://github.com/OmarSalah26/RAWI"
 rawi pull sirocco-asr
 rawi run sirocco-asr interview.wav
+```
+
+### qwencleo-asr
+
+<span dir="rtl">QwenCleo: نموذج للهجة المصرية والكلام المختلط عربي/إنجليزي، يكتب الكلمات الإنجليزية بحروف لاتينية</span>
+
+Qwen3-ASR-1.7B fine-tuned on Egyptian podcast audio. Built for Egyptian Arabic and
+Arabic-English code-switching: English words such as `meeting` or `download` stay in Latin
+script instead of being transliterated. Its author reports 19.85% WER on an Egyptian +
+code-switching test set, against 41.51% for the base Qwen3-ASR.
+
+| | |
+| --- | --- |
+| Source | [mohammedaly22/QwenCleo-ASR](https://huggingface.co/mohammedaly22/QwenCleo-ASR) |
+| Engine | `qwen_asr_pkg`, through the [qwen-asr](https://pypi.org/project/qwen-asr/) package (the checkpoint uses the original Qwen3-ASR layout, not the transformers-native one `qwen3-asr` reads) |
+| Extra | `qwencleo`. qwen-asr pins `transformers==4.57.6`, so it can't share an install with `qwen`, `cohere`, `sirocco`, `omnivoice` or `mlx` |
+| Device | CUDA → Apple MPS → CPU, with automatic fallback |
+| Languages | Arabic (Egyptian) with English; `auto` detection |
+| Long audio | Split at quiet points into pieces of at most 60 s |
+
+Streaming through vLLM (as in the model card) needs a server GPU and is not part of Rawi.
+
+```bash
+uv tool install --force "rawi-speech[qwencleo] @ git+https://github.com/OmarSalah26/RAWI"
+rawi pull qwencleo-asr
+rawi run qwencleo-asr podcast.mp3
+```
+
+### egytalk-asr
+
+<span dir="rtl">EgypTalk: نموذج FastConformer صغير وسريع للهجة المصرية (NeMo)</span>
+
+NAMAA's EgypTalk-ASR-v2: NVIDIA's FastConformer Hybrid Large (RNNT + CTC) fine-tuned on over
+200 hours of curated native Egyptian speech (conversation, broadcast, interviews, read speech).
+Small (460 MB) and fast on a CPU.
+
+| | |
+| --- | --- |
+| Source | [NAMAA-Space/EgypTalk-ASR-v2](https://huggingface.co/NAMAA-Space/EgypTalk-ASR-v2) |
+| Based on | [nvidia/stt_ar_fastconformer_hybrid_large_pcd_v1.0](https://huggingface.co/nvidia/stt_ar_fastconformer_hybrid_large_pcd_v1.0) |
+| Engine | `nemo_asr` (NVIDIA NeMo); restores the pulled `.nemo` file, no network at load time |
+| Extra | `nemo` (can't share an install with `mlx`) |
+| Device | CUDA → CPU (NeMo's RNNT decoding does not run on Apple MPS) |
+| Languages | Arabic (Egyptian) |
+| Options | `decoder: ctc` uses the CTC head instead of RNNT (faster, a little less accurate) |
+| License | CC-BY-4.0: credit NAMAA when you use its output |
+
+```bash
+uv tool install --force "rawi-speech[nemo] @ git+https://github.com/OmarSalah26/RAWI"
+rawi pull egytalk-asr
+rawi run egytalk-asr voicenote.ogg
 ```
 
 ### cohere-ar
