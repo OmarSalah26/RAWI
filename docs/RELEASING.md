@@ -54,7 +54,7 @@ uvx twine check --strict dist/*  # must say PASSED for both
 2. Install it from TestPyPI (dependencies come from the real PyPI):
 
    ```bash
-   pip install --index-url https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple/ rawi==0.1.0rc1
+   pip install --index-url https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple/ rawi-speech==0.1.0rc1
    rawi version
    ```
 
@@ -83,13 +83,6 @@ uvx twine check --strict dist/*  # must say PASSED for both
    stops with an error if the tag and `__version__` differ. The same tag also publishes the Docker
    images (`docker.yml`).
 6. A minute later: <https://pypi.org/project/rawi-speech/>, and `pip install rawi-speech` works everywhere.
-
-## After the first release
-
-Replace the `"rawi-speech @ git+https://github.com/OmarSalah26/RAWI"` install commands in `README.md`,
-`docs/INSTALL.md` and the documentation website with plain `rawi` (for example
-`pip install rawi-speech`, `uv tool install rawi-speech`, `pip install "rawi-speech[qwen]"`), and remove the
-"not on PyPI yet" notes.
 
 ## Troubleshooting
 

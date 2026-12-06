@@ -64,7 +64,7 @@ from the terminal or any OpenAI-compatible app. No audio leaves your computer.
     <dt>Source</dt><dd><a href="https://huggingface.co/IbrahimSalah/Arabic-F5-TTS-v2">IbrahimSalah/Arabic-F5-TTS-v2</a> @ <code>9fffcc6</code></dd>
     <dt>Speed</dt><dd>not measured yet</dd>
   </dl>
-  <pre><code>uv tool install &quot;rawi-speech[f5] @ git+https://github.com/OmarSalah26/RAWI&quot;
+  <pre><code>uv tool install &quot;rawi-speech[f5]&quot;
 rawi pull arabic-f5</code></pre>
 </article>
 <article class="card" data-task="tts" data-engine="chatterbox" id="chatterbox-ar">
@@ -84,7 +84,7 @@ rawi pull arabic-f5</code></pre>
     <dt>Source</dt><dd><a href="https://huggingface.co/ResembleAI/chatterbox">ResembleAI/chatterbox</a> @ <code>5bb1f6e</code></dd>
     <dt>Speed</dt><dd>not measured yet</dd>
   </dl>
-  <pre><code>uv tool install &quot;rawi-speech[chatterbox] @ git+https://github.com/OmarSalah26/RAWI&quot;
+  <pre><code>uv tool install &quot;rawi-speech[chatterbox]&quot;
 rawi pull chatterbox-ar</code></pre>
 </article>
 <article class="card" data-task="tts" data-engine="xtts" id="fasih">
@@ -104,7 +104,7 @@ rawi pull chatterbox-ar</code></pre>
     <dt>Source</dt><dd><a href="https://huggingface.co/NightPrince/Fasih-TTS-V1">NightPrince/Fasih-TTS-V1</a> @ <code>348f715</code></dd>
     <dt>Speed</dt><dd>not measured yet</dd>
   </dl>
-  <pre><code>uv tool install &quot;rawi-speech[xtts] @ git+https://github.com/OmarSalah26/RAWI&quot;
+  <pre><code>uv tool install &quot;rawi-speech[xtts]&quot;
 rawi pull fasih</code></pre>
 </article>
 <article class="card" data-task="tts" data-engine="mlx_audio" id="fish-s2-pro">
@@ -124,7 +124,7 @@ rawi pull fasih</code></pre>
     <dt>Source</dt><dd><a href="https://huggingface.co/mlx-community/fish-audio-s2-pro-bf16">mlx-community/fish-audio-s2-pro-bf16</a> @ <code>eccd57b</code></dd>
     <dt>Speed</dt><dd>not measured yet</dd>
   </dl>
-  <pre><code>uv tool install &quot;rawi-speech[mlx] @ git+https://github.com/OmarSalah26/RAWI&quot;
+  <pre><code>uv tool install &quot;rawi-speech[mlx]&quot;
 rawi pull fish-s2-pro</code></pre>
 </article>
 <article class="card" data-task="tts" data-engine="f5_tts" id="habibi">
@@ -144,7 +144,7 @@ rawi pull fish-s2-pro</code></pre>
     <dt>Source</dt><dd><a href="https://huggingface.co/SWivid/Habibi-TTS">SWivid/Habibi-TTS</a> @ <code>3ad11a1</code></dd>
     <dt>Speed</dt><dd>not measured yet</dd>
   </dl>
-  <pre><code>uv tool install &quot;rawi-speech[f5] @ git+https://github.com/OmarSalah26/RAWI&quot;
+  <pre><code>uv tool install &quot;rawi-speech[f5]&quot;
 rawi pull habibi</code></pre>
 </article>
 <article class="card" data-task="tts" data-engine="f5_tts" id="habibi-alg">
@@ -164,7 +164,7 @@ rawi pull habibi</code></pre>
     <dt>Source</dt><dd><a href="https://huggingface.co/SWivid/Habibi-TTS">SWivid/Habibi-TTS</a> @ <code>3ad11a1</code></dd>
     <dt>Speed</dt><dd>not measured yet</dd>
   </dl>
-  <pre><code>uv tool install &quot;rawi-speech[f5] @ git+https://github.com/OmarSalah26/RAWI&quot;
+  <pre><code>uv tool install &quot;rawi-speech[f5]&quot;
 rawi pull habibi-alg</code></pre>
 </article>
 <article class="card" data-task="tts" data-engine="f5_tts" id="habibi-egy">
@@ -184,7 +184,7 @@ rawi pull habibi-alg</code></pre>
     <dt>Source</dt><dd><a href="https://huggingface.co/SWivid/Habibi-TTS">SWivid/Habibi-TTS</a> @ <code>3ad11a1</code></dd>
     <dt>Speed</dt><dd>not measured yet</dd>
   </dl>
-  <pre><code>uv tool install &quot;rawi-speech[f5] @ git+https://github.com/OmarSalah26/RAWI&quot;
+  <pre><code>uv tool install &quot;rawi-speech[f5]&quot;
 rawi pull habibi-egy</code></pre>
 </article>
 <article class="card" data-task="tts" data-engine="f5_tts" id="habibi-irq">
@@ -204,7 +204,7 @@ rawi pull habibi-egy</code></pre>
     <dt>Source</dt><dd><a href="https://huggingface.co/SWivid/Habibi-TTS">SWivid/Habibi-TTS</a> @ <code>3ad11a1</code></dd>
     <dt>Speed</dt><dd>not measured yet</dd>
   </dl>
-  <pre><code>uv tool install &quot;rawi-speech[f5] @ git+https://github.com/OmarSalah26/RAWI&quot;
+  <pre><code>uv tool install &quot;rawi-speech[f5]&quot;
 rawi pull habibi-irq</code></pre>
 </article>
 <article class="card" data-task="tts" data-engine="f5_tts" id="habibi-mar">
@@ -224,7 +224,7 @@ rawi pull habibi-irq</code></pre>
     <dt>Source</dt><dd><a href="https://huggingface.co/SWivid/Habibi-TTS">SWivid/Habibi-TTS</a> @ <code>3ad11a1</code></dd>
     <dt>Speed</dt><dd>not measured yet</dd>
   </dl>
-  <pre><code>uv tool install &quot;rawi-speech[f5] @ git+https://github.com/OmarSalah26/RAWI&quot;
+  <pre><code>uv tool install &quot;rawi-speech[f5]&quot;
 rawi pull habibi-mar</code></pre>
 </article>
 <article class="card" data-task="tts" data-engine="f5_tts" id="habibi-msa">
@@ -244,7 +244,7 @@ rawi pull habibi-mar</code></pre>
     <dt>Source</dt><dd><a href="https://huggingface.co/SWivid/Habibi-TTS">SWivid/Habibi-TTS</a> @ <code>3ad11a1</code></dd>
     <dt>Speed</dt><dd>not measured yet</dd>
   </dl>
-  <pre><code>uv tool install &quot;rawi-speech[f5] @ git+https://github.com/OmarSalah26/RAWI&quot;
+  <pre><code>uv tool install &quot;rawi-speech[f5]&quot;
 rawi pull habibi-msa</code></pre>
 </article>
 <article class="card" data-task="tts" data-engine="f5_tts" id="habibi-sau">
@@ -264,7 +264,7 @@ rawi pull habibi-msa</code></pre>
     <dt>Source</dt><dd><a href="https://huggingface.co/SWivid/Habibi-TTS">SWivid/Habibi-TTS</a> @ <code>3ad11a1</code></dd>
     <dt>Speed</dt><dd>not measured yet</dd>
   </dl>
-  <pre><code>uv tool install &quot;rawi-speech[f5] @ git+https://github.com/OmarSalah26/RAWI&quot;
+  <pre><code>uv tool install &quot;rawi-speech[f5]&quot;
 rawi pull habibi-sau</code></pre>
 </article>
 <article class="card" data-task="tts" data-engine="f5_tts" id="habibi-uae">
@@ -284,7 +284,7 @@ rawi pull habibi-sau</code></pre>
     <dt>Source</dt><dd><a href="https://huggingface.co/SWivid/Habibi-TTS">SWivid/Habibi-TTS</a> @ <code>3ad11a1</code></dd>
     <dt>Speed</dt><dd>not measured yet</dd>
   </dl>
-  <pre><code>uv tool install &quot;rawi-speech[f5] @ git+https://github.com/OmarSalah26/RAWI&quot;
+  <pre><code>uv tool install &quot;rawi-speech[f5]&quot;
 rawi pull habibi-uae</code></pre>
 </article>
 <article class="card" data-task="tts" data-engine="mlx_audio" id="higgs-tts-3">
@@ -304,7 +304,7 @@ rawi pull habibi-uae</code></pre>
     <dt>Source</dt><dd><a href="https://huggingface.co/bosonai/higgs-tts-3-4b">bosonai/higgs-tts-3-4b</a> @ <code>239f63f</code></dd>
     <dt>Speed</dt><dd>not measured yet</dd>
   </dl>
-  <pre><code>uv tool install &quot;rawi-speech[mlx] @ git+https://github.com/OmarSalah26/RAWI&quot;
+  <pre><code>uv tool install &quot;rawi-speech[mlx]&quot;
 rawi pull higgs-tts-3</code></pre>
 </article>
 <article class="card" data-task="tts" data-engine="chatterbox" id="lahgtna">
@@ -324,7 +324,7 @@ rawi pull higgs-tts-3</code></pre>
     <dt>Source</dt><dd><a href="https://huggingface.co/oddadmix/lahgtna-chatterbox-v1">oddadmix/lahgtna-chatterbox-v1</a> @ <code>6b37e50</code></dd>
     <dt>Speed</dt><dd>not measured yet</dd>
   </dl>
-  <pre><code>uv tool install &quot;rawi-speech[chatterbox] @ git+https://github.com/OmarSalah26/RAWI&quot;
+  <pre><code>uv tool install &quot;rawi-speech[chatterbox]&quot;
 rawi pull lahgtna</code></pre>
 </article>
 <article class="card" data-task="tts" data-engine="chatterbox" id="lahgtna-v0">
@@ -344,7 +344,7 @@ rawi pull lahgtna</code></pre>
     <dt>Source</dt><dd><a href="https://huggingface.co/oddadmix/lahgtna-chatterbox-v0">oddadmix/lahgtna-chatterbox-v0</a> @ <code>828f6fd</code></dd>
     <dt>Speed</dt><dd>not measured yet</dd>
   </dl>
-  <pre><code>uv tool install &quot;rawi-speech[chatterbox] @ git+https://github.com/OmarSalah26/RAWI&quot;
+  <pre><code>uv tool install &quot;rawi-speech[chatterbox]&quot;
 rawi pull lahgtna-v0</code></pre>
 </article>
 <article class="card" data-task="tts" data-engine="kokoro" id="nabra">
@@ -364,7 +364,7 @@ rawi pull lahgtna-v0</code></pre>
     <dt>Source</dt><dd><a href="https://huggingface.co/oddadmix/Nabra-82M-v0.1">oddadmix/Nabra-82M-v0.1</a> @ <code>adf6abf</code></dd>
     <dt>Speed</dt><dd>not measured yet</dd>
   </dl>
-  <pre><code>uv tool install &quot;rawi-speech[kokoro] @ git+https://github.com/OmarSalah26/RAWI&quot;
+  <pre><code>uv tool install &quot;rawi-speech[kokoro]&quot;
 rawi pull nabra</code></pre>
 </article>
 <article class="card" data-task="tts" data-engine="omnivoice" id="omnivoice">
@@ -384,7 +384,7 @@ rawi pull nabra</code></pre>
     <dt>Source</dt><dd><a href="https://huggingface.co/k2-fsa/OmniVoice">k2-fsa/OmniVoice</a> @ <code>3fc979d</code></dd>
     <dt>Speed</dt><dd>not measured yet</dd>
   </dl>
-  <pre><code>uv tool install &quot;rawi-speech[omnivoice] @ git+https://github.com/OmarSalah26/RAWI&quot;
+  <pre><code>uv tool install &quot;rawi-speech[omnivoice]&quot;
 rawi pull omnivoice</code></pre>
 </article>
 <article class="card" data-task="tts" data-engine="f5_tts" id="silma-tts">
@@ -404,7 +404,7 @@ rawi pull omnivoice</code></pre>
     <dt>Source</dt><dd><a href="https://huggingface.co/silma-ai/silma-tts">silma-ai/silma-tts</a> @ <code>226dd7a</code></dd>
     <dt>Speed</dt><dd>not measured yet</dd>
   </dl>
-  <pre><code>uv tool install &quot;rawi-speech[f5] @ git+https://github.com/OmarSalah26/RAWI&quot;
+  <pre><code>uv tool install &quot;rawi-speech[f5]&quot;
 rawi pull silma-tts</code></pre>
 </article>
 <article class="card" data-task="tts" data-engine="speecht5" id="speecht5-ar">
@@ -424,7 +424,7 @@ rawi pull silma-tts</code></pre>
     <dt>Source</dt><dd><a href="https://huggingface.co/MBZUAI/speecht5_tts_clartts_ar">MBZUAI/speecht5_tts_clartts_ar</a> @ <code>7343bf8</code></dd>
     <dt>Speed</dt><dd>not measured yet</dd>
   </dl>
-  <pre><code>uv tool install &quot;rawi-speech[speecht5] @ git+https://github.com/OmarSalah26/RAWI&quot;
+  <pre><code>uv tool install &quot;rawi-speech[speecht5]&quot;
 rawi pull speecht5-ar</code></pre>
 </article>
 <article class="card" data-task="tts" data-engine="supertonic_onnx" id="supertonic-3">
@@ -539,7 +539,7 @@ rawi pull speecht5-ar</code></pre>
     <dt>Source</dt><dd><a href="https://huggingface.co/openbmb/VoxCPM2">openbmb/VoxCPM2</a> @ <code>7936080</code></dd>
     <dt>Speed</dt><dd>not measured yet</dd>
   </dl>
-  <pre><code>uv tool install &quot;rawi-speech[voxcpm] @ git+https://github.com/OmarSalah26/RAWI&quot;
+  <pre><code>uv tool install &quot;rawi-speech[voxcpm]&quot;
 rawi pull voxcpm2</code></pre>
 </article>
 <article class="card" data-task="tts" data-engine="mlx_audio" id="voxtral-tts">
@@ -559,7 +559,7 @@ rawi pull voxcpm2</code></pre>
     <dt>Source</dt><dd><a href="https://huggingface.co/mlx-community/Voxtral-4B-TTS-2603-mlx-4bit">mlx-community/Voxtral-4B-TTS-2603-mlx-4bit</a> @ <code>f98fc91</code></dd>
     <dt>Speed</dt><dd>not measured yet</dd>
   </dl>
-  <pre><code>uv tool install &quot;rawi-speech[mlx] @ git+https://github.com/OmarSalah26/RAWI&quot;
+  <pre><code>uv tool install &quot;rawi-speech[mlx]&quot;
 rawi pull voxtral-tts</code></pre>
 </article>
 <article class="card" data-task="tts" data-engine="xtts" id="xtts-v2">
@@ -579,7 +579,7 @@ rawi pull voxtral-tts</code></pre>
     <dt>Source</dt><dd><a href="https://huggingface.co/coqui/XTTS-v2">coqui/XTTS-v2</a> @ <code>6c2b0d7</code></dd>
     <dt>Speed</dt><dd>not measured yet</dd>
   </dl>
-  <pre><code>uv tool install &quot;rawi-speech[xtts] @ git+https://github.com/OmarSalah26/RAWI&quot;
+  <pre><code>uv tool install &quot;rawi-speech[xtts]&quot;
 rawi pull xtts-v2</code></pre>
 </article>
 <article class="card" data-task="stt" data-engine="cohere_asr" id="cohere-ar">
@@ -599,7 +599,7 @@ rawi pull xtts-v2</code></pre>
     <dt>Source</dt><dd><a href="https://huggingface.co/CohereLabs/cohere-transcribe-arabic-07-2026">CohereLabs/cohere-transcribe-arabic-07-2026</a> @ <code>c3e911b</code></dd>
     <dt>Speed</dt><dd>not measured yet</dd>
   </dl>
-  <pre><code>uv tool install &quot;rawi-speech[cohere] @ git+https://github.com/OmarSalah26/RAWI&quot;
+  <pre><code>uv tool install &quot;rawi-speech[cohere]&quot;
 export HF_TOKEN=hf_...   # after accepting the model terms
 rawi pull cohere-ar</code></pre>
 </article>
@@ -617,10 +617,10 @@ rawi pull cohere-ar</code></pre>
     <dt>Languages</dt><dd>ar</dd>
     <dt>Size · <bdi lang="ar">الحجم</bdi></dt><dd>460 MB</dd>
     <dt>License · <bdi lang="ar">الترخيص</bdi></dt><dd>CC-BY-4.0</dd>
-    <dt>Source</dt><dd><a href="https://huggingface.co/NAMAA-Space/EgypTalk-ASR-v2">NAMAA-Space/EgypTalk-ASR-v2</a> @ <code>bbbbbbb</code></dd>
+    <dt>Source</dt><dd><a href="https://huggingface.co/NAMAA-Space/EgypTalk-ASR-v2">NAMAA-Space/EgypTalk-ASR-v2</a> @ <code>d23895c</code></dd>
     <dt>Speed</dt><dd>not measured yet</dd>
   </dl>
-  <pre><code>uv tool install &quot;rawi-speech[nemo] @ git+https://github.com/OmarSalah26/RAWI&quot;
+  <pre><code>uv tool install &quot;rawi-speech[nemo]&quot;
 rawi pull egytalk-asr</code></pre>
 </article>
 <article class="card" data-task="stt" data-engine="qwen3_asr" id="qwen3-asr">
@@ -640,7 +640,7 @@ rawi pull egytalk-asr</code></pre>
     <dt>Source</dt><dd><a href="https://huggingface.co/Qwen/Qwen3-ASR-1.7B-hf">Qwen/Qwen3-ASR-1.7B-hf</a> @ <code>bcd2b5b</code></dd>
     <dt>Speed</dt><dd>not measured yet</dd>
   </dl>
-  <pre><code>uv tool install &quot;rawi-speech[qwen] @ git+https://github.com/OmarSalah26/RAWI&quot;
+  <pre><code>uv tool install &quot;rawi-speech[qwen]&quot;
 rawi pull qwen3-asr</code></pre>
 </article>
 <article class="card" data-task="stt" data-engine="qwen_asr_pkg" id="qwencleo-asr">
@@ -657,10 +657,10 @@ rawi pull qwen3-asr</code></pre>
     <dt>Languages</dt><dd>ar, en</dd>
     <dt>Size · <bdi lang="ar">الحجم</bdi></dt><dd>4.1 GB</dd>
     <dt>License · <bdi lang="ar">الترخيص</bdi></dt><dd>Apache-2.0</dd>
-    <dt>Source</dt><dd><a href="https://huggingface.co/mohammedaly22/QwenCleo-ASR">mohammedaly22/QwenCleo-ASR</a> @ <code>aaaaaaa</code></dd>
+    <dt>Source</dt><dd><a href="https://huggingface.co/mohammedaly22/QwenCleo-ASR">mohammedaly22/QwenCleo-ASR</a> @ <code>50f6b90</code></dd>
     <dt>Speed</dt><dd>not measured yet</dd>
   </dl>
-  <pre><code>uv tool install &quot;rawi-speech[qwencleo] @ git+https://github.com/OmarSalah26/RAWI&quot;
+  <pre><code>uv tool install &quot;rawi-speech[qwencleo]&quot;
 rawi pull qwencleo-asr</code></pre>
 </article>
 <article class="card" data-task="stt" data-engine="sirocco_asr" id="sirocco-asr">
@@ -680,7 +680,7 @@ rawi pull qwencleo-asr</code></pre>
     <dt>Source</dt><dd><a href="https://huggingface.co/AI71ai/Sirocco-ASR-v1">AI71ai/Sirocco-ASR-v1</a> @ <code>9a34ecf</code></dd>
     <dt>Speed</dt><dd>not measured yet</dd>
   </dl>
-  <pre><code>uv tool install &quot;rawi-speech[sirocco] @ git+https://github.com/OmarSalah26/RAWI&quot;
+  <pre><code>uv tool install &quot;rawi-speech[sirocco]&quot;
 rawi pull sirocco-asr</code></pre>
 </article>
 <article class="card" data-task="stt" data-engine="faster_whisper" id="whisper-dialectal">

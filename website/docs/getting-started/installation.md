@@ -6,9 +6,9 @@ Models are not bundled: `rawi pull` downloads them on demand into `~/.rawi` (cha
 [`RAWI_HOME`](../reference/configuration.md)).
 
 !!! info "On PyPI as `rawi-speech`"
-    Rawi 0.1.0 is on PyPI as [`rawi-speech`](https://pypi.org/project/rawi-speech/): see
-    [pip, a virtual environment and requirements.txt](#pip-a-virtual-environment-and-requirementstxt).
-    The uv and pipx commands below install the latest `main` from GitHub.
+    Rawi 0.1.0 is on PyPI as [`rawi-speech`](https://pypi.org/project/rawi-speech/). Install it
+    with uv, pipx, or [pip in a virtual environment](#pip-a-virtual-environment-and-requirementstxt);
+    the command it installs is `rawi`.
 
 ## Requirements
 
@@ -29,7 +29,7 @@ Models are not bundled: `rawi pull` downloads them on demand into `~/.rawi` (cha
     #    no Homebrew? curl -LsSf https://astral.sh/uv/install.sh | sh
 
     # 2. Rawi
-    uv tool install "rawi-speech @ git+https://github.com/OmarSalah26/RAWI"
+    uv tool install rawi-speech
 
     # 3. Check it works
     rawi version
@@ -40,7 +40,7 @@ Models are not bundled: `rawi pull` downloads them on demand into `~/.rawi` (cha
     ```bash
     brew install pipx ffmpeg
     pipx ensurepath
-    pipx install "git+https://github.com/OmarSalah26/RAWI"
+    pipx install rawi-speech
     rawi version
     ```
 
@@ -50,7 +50,7 @@ Models are not bundled: `rawi pull` downloads them on demand into `~/.rawi` (cha
     brew install ffmpeg
     python3 -m venv ~/.venvs/rawi
     source ~/.venvs/rawi/bin/activate
-    pip install "rawi-speech @ git+https://github.com/OmarSalah26/RAWI"
+    pip install rawi-speech
     rawi version
     ```
 
@@ -68,7 +68,7 @@ The same commands work; install ffmpeg with your package manager:
 sudo apt-get install ffmpeg          # Debian / Ubuntu
 # sudo dnf install ffmpeg            # Fedora (RPM Fusion)
 curl -LsSf https://astral.sh/uv/install.sh | sh
-uv tool install "rawi-speech @ git+https://github.com/OmarSalah26/RAWI"
+uv tool install rawi-speech
 ```
 
 ## Windows
@@ -78,14 +78,13 @@ Windows installs the same way as macOS: install uv and ffmpeg, then Rawi. In **P
 === "uv (recommended)"
 
     ```powershell
-    # 1. Tools: uv, ffmpeg, and Git (uv needs Git to install from GitHub)
+    # 1. Tools: uv and ffmpeg
     winget install --id=astral-sh.uv -e
     winget install --id=Gyan.FFmpeg -e
-    winget install --id=Git.Git -e
     #    no winget? powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
 
     # 2. Close and reopen PowerShell, then install Rawi
-    uv tool install "rawi-speech @ git+https://github.com/OmarSalah26/RAWI"
+    uv tool install rawi-speech
 
     # 3. Check it works
     rawi version
@@ -95,11 +94,10 @@ Windows installs the same way as macOS: install uv and ffmpeg, then Rawi. In **P
 
     ```powershell
     winget install --id=Gyan.FFmpeg -e
-    winget install --id=Git.Git -e
     py -m pip install --user pipx
     py -m pipx ensurepath
     # close and reopen PowerShell
-    pipx install "git+https://github.com/OmarSalah26/RAWI"
+    pipx install rawi-speech
     rawi version
     ```
 
@@ -188,23 +186,23 @@ need an extra set of dependencies that includes PyTorch (roughly 1 to 3 GB each)
 
 | Extra | Unlocks | Install |
 | --- | --- | --- |
-| `qwen` | `qwen3-asr` | `uv tool install --force "rawi-speech[qwen] @ git+https://github.com/OmarSalah26/RAWI"` |
-| `sirocco` | `sirocco-asr` (non-commercial) | `uv tool install --force "rawi-speech[sirocco] @ git+https://github.com/OmarSalah26/RAWI"` |
-| `qwencleo` | `qwencleo-asr` (pins transformers 4.57, so not with `qwen`, `cohere`, `sirocco`, `omnivoice`, `mlx`) | `uv tool install --force "rawi-speech[qwencleo] @ git+https://github.com/OmarSalah26/RAWI"` |
-| `nemo` | `egytalk-asr` (NVIDIA NeMo; not with `mlx`) | `uv tool install --force "rawi-speech[nemo] @ git+https://github.com/OmarSalah26/RAWI"` |
-| `cohere` | `cohere-ar` (gated, also needs `HF_TOKEN`) | `uv tool install --force "rawi-speech[cohere] @ git+https://github.com/OmarSalah26/RAWI"` |
-| `f5` | `silma-tts`, `habibi-msa`, `habibi-egy`, `habibi-irq`, `habibi-mar`, `habibi-alg`, and the non-commercial `habibi`, `habibi-sau`, `habibi-uae`, `arabic-f5` | `uv tool install --force "rawi-speech[f5] @ git+https://github.com/OmarSalah26/RAWI"` |
-| `kokoro` | `nabra` (bundles espeak-ng, GPL-3.0) | `uv tool install --force "rawi-speech[kokoro] @ git+https://github.com/OmarSalah26/RAWI"` |
-| `voxcpm` | `voxcpm2` | `uv tool install --force "rawi-speech[voxcpm] @ git+https://github.com/OmarSalah26/RAWI"` |
+| `qwen` | `qwen3-asr` | `uv tool install --force "rawi-speech[qwen]"` |
+| `sirocco` | `sirocco-asr` (non-commercial) | `uv tool install --force "rawi-speech[sirocco]"` |
+| `qwencleo` | `qwencleo-asr` (pins transformers 4.57, so not with `qwen`, `cohere`, `sirocco`, `omnivoice`, `mlx`; release after 0.1.0) | `uv tool install --force "rawi-speech[qwencleo]"` |
+| `nemo` | `egytalk-asr` (NVIDIA NeMo; not with `mlx`; release after 0.1.0) | `uv tool install --force "rawi-speech[nemo]"` |
+| `cohere` | `cohere-ar` (gated, also needs `HF_TOKEN`) | `uv tool install --force "rawi-speech[cohere]"` |
+| `f5` | `silma-tts`, `habibi-msa`, `habibi-egy`, `habibi-irq`, `habibi-mar`, `habibi-alg`, and the non-commercial `habibi`, `habibi-sau`, `habibi-uae`, `arabic-f5` | `uv tool install --force "rawi-speech[f5]"` |
+| `kokoro` | `nabra` (bundles espeak-ng, GPL-3.0) | `uv tool install --force "rawi-speech[kokoro]"` |
+| `voxcpm` | `voxcpm2` | `uv tool install --force "rawi-speech[voxcpm]"` |
 | `chatterbox` | `chatterbox-ar`, `lahgtna`, `lahgtna-v0` | see below: install it on its own |
-| `xtts` | `xtts-v2`, `fasih` (non-commercial) | `uv tool install --force "rawi-speech[xtts] @ git+https://github.com/OmarSalah26/RAWI"` |
-| `speecht5` | `speecht5-ar` (non-commercial) | `uv tool install --force "rawi-speech[speecht5] @ git+https://github.com/OmarSalah26/RAWI"` |
-| `omnivoice` | `omnivoice` (non-commercial) | `uv tool install --force "rawi-speech[omnivoice] @ git+https://github.com/OmarSalah26/RAWI"` |
-| `mlx` | `voxtral-tts`, `higgs-tts-3`, `fish-s2-pro` (Mac with Apple Silicon only) | `uv tool install --force "rawi-speech[mlx] @ git+https://github.com/OmarSalah26/RAWI"` |
-| `all` | `cohere` + `qwen` | `uv tool install --force "rawi-speech[all] @ git+https://github.com/OmarSalah26/RAWI"` |
+| `xtts` | `xtts-v2`, `fasih` (non-commercial) | `uv tool install --force "rawi-speech[xtts]"` |
+| `speecht5` | `speecht5-ar` (non-commercial) | `uv tool install --force "rawi-speech[speecht5]"` |
+| `omnivoice` | `omnivoice` (non-commercial) | `uv tool install --force "rawi-speech[omnivoice]"` |
+| `mlx` | `voxtral-tts`, `higgs-tts-3`, `fish-s2-pro` (Mac with Apple Silicon only) | `uv tool install --force "rawi-speech[mlx]"` |
+| `all` | `cohere` + `qwen` | `uv tool install --force "rawi-speech[all]"` |
 
-Combine extras with commas, for example `"rawi-speech[qwen,f5,kokoro] @ git+https://github.com/OmarSalah26/RAWI"`. With pip or pipx the
-same names work: `pipx install "rawi-speech[f5] @ git+https://github.com/OmarSalah26/RAWI"`.
+Combine extras with commas, for example `"rawi-speech[qwen,f5,kokoro]"`. With pip or pipx the
+same names work: `pipx install "rawi-speech[f5]"`.
 
 If you try a model whose extra is missing, Rawi stops and prints the exact install command.
 
@@ -220,11 +218,11 @@ because both use the same `~/.rawi`:
 
 ```bash
 # one-off runs, no install needed
-uvx --from "rawi-speech[chatterbox] @ git+https://github.com/OmarSalah26/RAWI" rawi run chatterbox-ar "مرحبا بكم" -o hi.wav -y
+uvx --from "rawi-speech[chatterbox]" rawi run chatterbox-ar "مرحبا بكم" -o hi.wav -y
 
 # or a dedicated virtualenv with its own `rawi serve`
 uv venv ~/.venvs/rawi-chatterbox
-uv pip install --python ~/.venvs/rawi-chatterbox "rawi-speech[chatterbox] @ git+https://github.com/OmarSalah26/RAWI"
+uv pip install --python ~/.venvs/rawi-chatterbox "rawi-speech[chatterbox]"
 ~/.venvs/rawi-chatterbox/bin/rawi serve --port 11436
 ```
 
@@ -248,7 +246,7 @@ The token is only used to download. Transcription itself runs offline.
 ## Upgrading and uninstalling
 
 ```bash
-uv tool upgrade rawi-speech                 # or: uv tool install --force "rawi-speech @ git+https://github.com/OmarSalah26/RAWI"
+uv tool upgrade rawi-speech                 # or: uv tool install --force rawi-speech
 uv tool uninstall rawi-speech               # or: pipx uninstall rawi-speech
 rm -rf ~/.rawi                       # also delete downloaded models and settings
 ```

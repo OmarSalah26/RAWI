@@ -59,13 +59,13 @@ rawi version
 every new terminal. [Step-by-step version](https://omarsalah26.github.io/RAWI/docs/getting-started/installation/#pip-a-virtual-environment-and-requirementstxt)
 (Windows details, updating, uninstalling).
 
-### Option B: uv (latest `main` from GitHub)
+### Option B: uv
 
 ```bash
 brew install uv ffmpeg                                # macOS
 # curl -LsSf https://astral.sh/uv/install.sh | sh     # Linux (and apt-get install ffmpeg)
-# winget install --id=astral-sh.uv -e                 # Windows (also Gyan.FFmpeg and Git.Git)
-uv tool install "rawi-speech @ git+https://github.com/OmarSalah26/RAWI"
+# winget install --id=astral-sh.uv -e                 # Windows (and Gyan.FFmpeg)
+uv tool install rawi-speech
 rawi version
 ```
 
@@ -75,7 +75,7 @@ If `rawi` isn't found, run `uv tool update-shell` and open a new terminal.
 
 Bigger, more accurate models need an extra, which pulls in PyTorch. Add it in brackets:
 `rawi-speech[qwen]==0.1.0` in `requirements.txt`, or
-`uv tool install --force "rawi-speech[qwen] @ git+https://github.com/OmarSalah26/RAWI"`.
+`uv tool install --force "rawi-speech[qwen]"`.
 Simpler still: `rawi pull <model>` notices a missing extra and offers to install it.
 
 <details>
@@ -98,8 +98,7 @@ Simpler still: `rawi pull <model>` notices a missing extra and offers to install
 | `mlx` | `voxtral-tts`, `higgs-tts-3`, `fish-s2-pro` | Apple Silicon only |
 | `all` | `qwen` + `cohere` + `sirocco` | |
 
-`qwencleo` and `nemo` are newer than 0.1.0: install them from GitHub (Option B) until the next
-release. More in the [installation guide](https://omarsalah26.github.io/RAWI/docs/getting-started/installation/#optional-extras).
+`qwencleo` and `nemo` (`qwencleo-asr`, `egytalk-asr`) arrive with the next release after 0.1.0. More in the [installation guide](https://omarsalah26.github.io/RAWI/docs/getting-started/installation/#optional-extras).
 
 </details>
 

@@ -5,6 +5,17 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Docs: install from PyPI
+- Every install command now uses the PyPI package directly: `uv tool install rawi-speech`,
+  `pipx install rawi-speech`, `uv tool install "rawi-speech[qwen]"`, instead of
+  `"rawi-speech @ git+https://github.com/OmarSalah26/RAWI"`. Covers the README, `docs/INSTALL.md`,
+  the website (installation, Arabic quick start, model catalog, troubleshooting) and the model
+  hub (`hub/build.py`, regenerated `website/docs/hub.md`).
+- Removed the "not on PyPI yet" notes and the Windows Git install that was only needed for
+  GitHub installs. `qwencleo` and `nemo` (`qwencleo-asr`, `egytalk-asr`) are marked as arriving
+  in the release after 0.1.0. `docs/RELEASING.md`: TestPyPI step uses `rawi-speech==0.1.0rc1`,
+  and the finished "After the first release" step is removed.
+
 ### Docs: shorter README
 - README cut from 796 to 266 lines. It keeps the essentials: why Rawi, install (pip with a venv
   and requirements.txt, or uv), the extras table, quick start, 8 highlighted models, the OpenAI

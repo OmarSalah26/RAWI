@@ -402,7 +402,7 @@ Sources: [mlx-community/Voxtral-4B-TTS-2603-mlx-4bit](https://huggingface.co/mlx
 The MLX models ignore speed (with a warning).
 
 ```bash
-uv tool install --force "rawi-speech[mlx] @ git+https://github.com/OmarSalah26/RAWI"
+uv tool install --force "rawi-speech[mlx]"
 rawi run voxtral-tts "مرحبا بكم في راوي" -o voxtral.wav -y
 ```
 
@@ -474,7 +474,7 @@ Arabic ASR Leaderboard), open and ungated. Needs the `qwen` extra.
 | Long audio | Split at quiet points into pieces of at most 60 s |
 
 ```bash
-uv tool install --force "rawi-speech[qwen] @ git+https://github.com/OmarSalah26/RAWI"
+uv tool install --force "rawi-speech[qwen]"
 rawi pull qwen3-asr
 rawi run qwen3-asr interview.wav
 ```
@@ -503,7 +503,7 @@ Iraqi speech without being told the dialect, and writes punctuated text without 
 | Options | `digits: true` writes numbers as digits; `latin: true` keeps more foreign words in Latin letters. Set them under `options:` in a `models.local.yaml` entry |
 
 ```bash
-uv tool install --force "rawi-speech[sirocco] @ git+https://github.com/OmarSalah26/RAWI"
+uv tool install --force "rawi-speech[sirocco]"
 rawi pull sirocco-asr
 rawi run sirocco-asr interview.wav
 ```
@@ -528,8 +528,10 @@ code-switching test set, against 41.51% for the base Qwen3-ASR.
 
 Streaming through vLLM (as in the model card) needs a server GPU and is not part of Rawi.
 
+Available from the release after 0.1.0.
+
 ```bash
-uv tool install --force "rawi-speech[qwencleo] @ git+https://github.com/OmarSalah26/RAWI"
+uv tool install --force "rawi-speech[qwencleo]"
 rawi pull qwencleo-asr
 rawi run qwencleo-asr podcast.mp3
 ```
@@ -553,8 +555,10 @@ Small (460 MB) and fast on a CPU.
 | Options | `decoder: ctc` uses the CTC head instead of RNNT (faster, a little less accurate) |
 | License | CC-BY-4.0: credit NAMAA when you use its output |
 
+Available from the release after 0.1.0.
+
 ```bash
-uv tool install --force "rawi-speech[nemo] @ git+https://github.com/OmarSalah26/RAWI"
+uv tool install --force "rawi-speech[nemo]"
 rawi pull egytalk-asr
 rawi run egytalk-asr voicenote.ogg
 ```
@@ -574,7 +578,7 @@ on Hugging Face (accept the terms and set `HF_TOKEN`) and needs the `cohere` ext
 | Languages | Arabic, English (no `auto` detection) |
 
 ```bash
-uv tool install --force "rawi-speech[cohere] @ git+https://github.com/OmarSalah26/RAWI"
+uv tool install --force "rawi-speech[cohere]"
 export HF_TOKEN=hf_...
 rawi pull cohere-ar
 rawi run cohere-ar meeting.wav
