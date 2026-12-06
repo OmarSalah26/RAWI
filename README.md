@@ -63,8 +63,7 @@ If `rawi` isn't found, run `uv tool update-shell` and open a new terminal.
 mkdir rawi-app && cd rawi-app
 python3.11 -m venv .venv                      # Windows: py -3.11 -m venv .venv
 source .venv/bin/activate                     # Windows: .venv\Scripts\Activate.ps1
-echo "rawi-speech==0.1.0" > requirements.txt
-pip install -r requirements.txt
+pip install rawi-speech
 rawi version
 ```
 
