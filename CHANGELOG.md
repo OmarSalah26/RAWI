@@ -5,6 +5,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-06
+
 ### Docs: install from PyPI
 - Every install command now uses the PyPI package directly: `uv tool install rawi-speech`,
   `pipx install rawi-speech`, `uv tool install "rawi-speech[qwen]"`, instead of
@@ -84,6 +86,8 @@ All notable changes to this project are documented here. The format follows
 - CI job `egyptian-asr` runs a real tiny-voca-ar round trip for each.
 - Docker: the `cohere` image no longer copies its venv over the base image's. The new lock
   gives the base install an older `tokenizers`, and its leftover metadata broke `transformers`.
+
+## [0.1.0] - 2026-12-05
 
 ### Packaging for PyPI
 - The PyPI package is named **`rawi-speech`** (`rawi` was not available on PyPI). Only install
