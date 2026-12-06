@@ -16,10 +16,7 @@ htmlcov/
 *.pt
 /models/
 .DS_Store
-<<<<<<< HEAD
 
-# generated model hub
+# generated model hub and documentation website
 hub/_site/
-=======
 website/site/
->>>>>>> origin/rawi-documentation

@@ -63,10 +63,10 @@ rawi serve                                               # API on http://127.0.0
     The base install runs on the CPU with ONNX Runtime and CTranslate2, with no PyTorch. Larger
     models (Qwen3-ASR, Cohere, Chatterbox, VoxCPM, F5, Kokoro) are optional extras.
 
--   **Mac and Docker ready**
+-   **Mac, Windows and Docker ready**
 
-    Native on macOS (Apple Silicon and Intel) and Linux, plus multi-arch Docker images with a
-    ready-made Open WebUI setup.
+    Native on macOS (Apple Silicon and Intel), Windows and Linux, plus multi-arch Docker images
+    with a ready-made Open WebUI setup.
 
 -   **Pinned and reproducible**
 

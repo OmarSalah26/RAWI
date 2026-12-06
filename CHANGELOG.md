@@ -5,6 +5,18 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Packaging for PyPI
+- Version 0.1.0, ready for the first PyPI release. The version now lives only in
+  `src/rawi/__init__.py`; `pyproject.toml` reads it from there.
+- New workflow `.github/workflows/publish.yml`: a `v*` tag builds and uploads to PyPI with
+  Trusted Publishing (no tokens); running it by hand uploads to TestPyPI. It refuses a tag that
+  doesn't match `__version__`.
+- New `docs/RELEASING.md`: one-time PyPI setup, practice run, release steps, troubleshooting.
+- The sdist now holds only code, tests and the files PyPI shows (no lock file, website, hub or
+  local audio). Added project links (docs, changelog, issues) and classifiers.
+- README links and the poster use full URLs, so they also work on the PyPI page.
+- `.gitignore`: removed leftover merge-conflict markers.
+
 ### README
 - New poster banner (`docs/assets/rawi-poster.svg`) in the docs-site palette, with badges and
   quick links.
@@ -12,6 +24,10 @@ All notable changes to this project are documented here. The format follows
   uninstall), a "How it works" diagram, and the Arabic section now has install steps too.
 - Model table split into base-install TTS, optional-extra TTS and STT; removed rows that were
   listed twice.
+- Windows install steps: uv, ffmpeg and Git with winget, then the same `uv tool install` as
+  macOS and Linux, in English and Arabic.
+- Docs site and `docs/INSTALL.md`: the same native Windows steps (installation page with uv and
+  pipx tabs, Arabic quickstart, FAQ, home page), replacing "not tested, use Docker or WSL 2".
 
 ### Streaming TTS for every model
 - `/v1/audio/speech` streams on request for every TTS model; non-streaming stays the default.

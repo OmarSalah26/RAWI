@@ -1,6 +1,7 @@
 [project]
 name = "rawi"
-version = "0.0.1"
+# The version lives in src/rawi/__init__.py (__version__); change it there for a release.
+dynamic = ["version"]
 description = "Ollama-style local runtime for Arabic speech models (TTS + STT) with an OpenAI-compatible API."
 readme = "README.md"
 license = "Apache-2.0"
@@ -9,6 +10,12 @@ requires-python = ">=3.10"
 authors = [{ name = "Rawi contributors" }]
 keywords = ["arabic", "tts", "stt", "speech", "asr", "openai", "local"]
 classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.11",
     "Natural Language :: Arabic",
@@ -120,6 +127,9 @@ rawi = "rawi.cli:app"
 
 [project.urls]
 Homepage = "https://github.com/OmarSalah26/RAWI"
+Documentation = "https://omarsalah26.github.io/RAWI/docs/"
+Changelog = "https://github.com/OmarSalah26/RAWI/blob/main/CHANGELOG.md"
+Issues = "https://github.com/OmarSalah26/RAWI/issues"
 
 [tool.uv]
 # These extras pin incompatible versions of torch/transformers/numpy; uv resolves each separately.
@@ -143,8 +153,23 @@ conflicts = [
 requires = ["hatchling>=1.26"]
 build-backend = "hatchling.build"
 
+[tool.hatch.version]
+path = "src/rawi/__init__.py"
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/rawi"]
+
+# Keep the source archive small: code, tests and the files PyPI shows. No lock file, website,
+# hub, Docker files or local audio.
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src/rawi",
+    "/tests",
+    "/README.md",
+    "/CHANGELOG.md",
+    "/LICENSE",
+    "/NOTICE",
+]
 
 [tool.ruff]
 line-length = 100

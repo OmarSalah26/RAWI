@@ -4,7 +4,7 @@
 
 ## المتطلبات
 
-- macOS أو Linux (أو Docker على أي نظام).
+- macOS أو Windows أو Linux (أو Docker على أي نظام).
 - Python 3.10 أو أحدث (تنزّله أداة uv تلقائيًا).
 - مساحة للنماذج: من 110 MB إلى 4 GB لكل نموذج.
 - ffmpeg (اختياري ومستحسن) لصيغ mp3 وm4a وwebm.
@@ -21,6 +21,21 @@ rawi version
 
 على Linux استخدم `sudo apt-get install ffmpeg` وثبّت uv بالأمر
 `curl -LsSf https://astral.sh/uv/install.sh | sh`.
+
+## التثبيت على Windows
+
+الخطوات نفسها: ثبّت uv و ffmpeg (و Git الذي تحتاجه uv للتثبيت من GitHub) في PowerShell، ثم أعد
+فتح PowerShell وثبّت راوي:
+
+```powershell
+winget install --id=astral-sh.uv -e
+winget install --id=Gyan.FFmpeg -e
+winget install --id=Git.Git -e
+uv tool install "rawi @ git+https://github.com/OmarSalah26/RAWI"
+rawi version
+```
+
+الخيار `--play` يعمل على macOS فقط؛ على Windows شغّل الملف بالأمر `start hello.wav`.
 
 ### الإضافات الاختيارية
 
