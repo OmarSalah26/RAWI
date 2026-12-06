@@ -983,7 +983,7 @@ models:
     task: stt
     engine: qwen_asr_pkg
     repo: mohammedaly22/QwenCleo-ASR
-    revision: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    revision: 50f6b901a3b882bdf28e71efd91f9f561510fc6f   # verified 2026-12-06
     files: ["*.json", "merges.txt", "model.safetensors"]
     dialects: [egyptian]
     languages: [ar, en]
@@ -1000,7 +1000,7 @@ models:
     task: stt
     engine: nemo_asr
     repo: NAMAA-Space/EgypTalk-ASR-v2
-    revision: "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    revision: d23895cf2512efc62b5a34eafa8672b26c530953   # verified 2026-12-06
     files: ["asr-egyptian-nemo-v2.0.nemo"]
     dialects: [egyptian]
     languages: [ar]
