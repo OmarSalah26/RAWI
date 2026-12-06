@@ -11,11 +11,11 @@
 
 ## التثبيت على macOS
 
-راوي غير منشور على PyPI بعد، لذا نثبّته مباشرة من GitHub:
+راوي منشور على PyPI باسم `rawi-speech` (هذا الاسم للتثبيت فقط، أما الأمر فهو `rawi`):
 
 ```bash
 brew install uv ffmpeg
-uv tool install "rawi-speech @ git+https://github.com/OmarSalah26/RAWI"
+uv tool install rawi-speech
 rawi version
 ```
 
@@ -24,14 +24,13 @@ rawi version
 
 ## التثبيت على Windows
 
-الخطوات نفسها: ثبّت uv و ffmpeg (و Git الذي تحتاجه uv للتثبيت من GitHub) في PowerShell، ثم أعد
+الخطوات نفسها: ثبّت uv و ffmpeg في PowerShell، ثم أعد
 فتح PowerShell وثبّت راوي:
 
 ```powershell
 winget install --id=astral-sh.uv -e
 winget install --id=Gyan.FFmpeg -e
-winget install --id=Git.Git -e
-uv tool install "rawi-speech @ git+https://github.com/OmarSalah26/RAWI"
+uv tool install rawi-speech
 rawi version
 ```
 
@@ -41,9 +40,9 @@ rawi version
 
 | الإضافة | ما تتيحه | أمر التثبيت |
 | --- | --- | --- |
-| `qwen` | النموذج `qwen3-asr` | `uv tool install --force "rawi-speech[qwen] @ git+https://github.com/OmarSalah26/RAWI"` |
-| `sirocco` | النموذج `sirocco-asr` (غير تجاري) | `uv tool install --force "rawi-speech[sirocco] @ git+https://github.com/OmarSalah26/RAWI"` |
-| `cohere` | النموذج `cohere-ar` | `uv tool install --force "rawi-speech[cohere] @ git+https://github.com/OmarSalah26/RAWI"` |
+| `qwen` | النموذج `qwen3-asr` | `uv tool install --force "rawi-speech[qwen]"` |
+| `sirocco` | النموذج `sirocco-asr` (غير تجاري) | `uv tool install --force "rawi-speech[sirocco]"` |
+| `cohere` | النموذج `cohere-ar` | `uv tool install --force "rawi-speech[cohere]"` |
 
 النموذج `cohere-ar` محمي: اقبل شروطه على
 [صفحته في Hugging Face](https://huggingface.co/CohereLabs/cohere-transcribe-arabic-07-2026)،

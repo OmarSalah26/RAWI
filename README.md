@@ -4,6 +4,7 @@
 
 <br>
 
+[![PyPI](https://img.shields.io/pypi/v/rawi-speech?style=flat&color=a8784f&label=PyPI)](https://pypi.org/project/rawi-speech/)
 [![CI](https://github.com/OmarSalah26/RAWI/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/OmarSalah26/RAWI/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-a8784f?style=flat)](https://github.com/OmarSalah26/RAWI/blob/main/LICENSE)
 [![Python 3.11](https://img.shields.io/badge/python-3.11-3a3a3c?style=flat&logo=python&logoColor=white)](https://www.python.org/)
@@ -96,9 +97,9 @@ same weights tomorrow as today.
 
 ## Installation
 
-> [!IMPORTANT]
-> Rawi is a **v0.1.0 pre-release** and isn't on PyPI yet, so you install it straight from
-> GitHub. The CLI and the OpenAI-compatible API work today; options may still grow.
+> [!NOTE]
+> Rawi is on PyPI as **[`rawi-speech`](https://pypi.org/project/rawi-speech/)**. It's an early
+> release (v0.1.0): the CLI and the OpenAI-compatible API work today, and options may still grow.
 
 ### Requirements
 
@@ -139,7 +140,6 @@ Other distributions: install `ffmpeg` with your package manager.
 ```powershell
 winget install --id=astral-sh.uv -e
 winget install --id=Gyan.FFmpeg -e
-winget install --id=Git.Git -e        # uv needs Git to install from GitHub
 ```
 
 Close and reopen PowerShell afterwards so the new commands are on your `PATH`. No winget? Install
@@ -154,14 +154,31 @@ On PyPI the package is named `rawi-speech`; everything else, including the `rawi
 The same command on macOS, Windows and Linux:
 
 ```bash
-uv tool install "rawi-speech @ git+https://github.com/OmarSalah26/RAWI"
+uv tool install rawi-speech
 ```
 
 <details>
-<summary>Prefer pipx?</summary>
+<summary>Prefer pip or pipx?</summary>
 
 ```bash
-pipx install "git+https://github.com/OmarSalah26/RAWI"
+pipx install rawi-speech
+```
+
+Or with pip, ideally inside a virtual environment:
+
+```bash
+pip install rawi-speech
+```
+
+</details>
+
+<details>
+<summary>Want the latest development version?</summary>
+
+Install straight from the `main` branch on GitHub (needs Git):
+
+```bash
+uv tool install --force "rawi-speech @ git+https://github.com/OmarSalah26/RAWI"
 ```
 
 </details>
@@ -197,7 +214,7 @@ which pulls in PyTorch, so install only the ones you use. Re-run the install wit
 the extra's name:
 
 ```bash
-uv tool install --force "rawi-speech[qwen] @ git+https://github.com/OmarSalah26/RAWI"
+uv tool install --force "rawi-speech[qwen]"
 ```
 
 <details>
@@ -221,7 +238,7 @@ uv tool install --force "rawi-speech[qwen] @ git+https://github.com/OmarSalah26/
 For the gated Cohere model:
 
 ```bash
-uv tool install --force "rawi-speech[cohere] @ git+https://github.com/OmarSalah26/RAWI"
+uv tool install --force "rawi-speech[cohere]"
 export HF_TOKEN=hf_...          # https://huggingface.co/settings/tokens
 rawi pull cohere-ar
 ```
@@ -233,9 +250,9 @@ PyTorch models use the Apple GPU (MPS) or CUDA when available and fall back to t
 ### Update or uninstall
 
 ```bash
-uv tool install --force "rawi-speech @ git+https://github.com/OmarSalah26/RAWI"   # update to the latest main
-uv tool uninstall rawi-speech                                                     # remove the CLI
-rm -rf ~/.rawi                                                             # also delete downloaded models
+uv tool upgrade rawi-speech      # update to the latest release
+uv tool uninstall rawi-speech    # remove the CLI
+rm -rf ~/.rawi                   # also delete downloaded models
 ```
 
 On Windows, delete the models with `Remove-Item -Recurse -Force $HOME\.rawi` in PowerShell.
@@ -442,7 +459,7 @@ their own licenses; see [NOTICE](https://github.com/OmarSalah26/RAWI/blob/main/N
 أو شغّل خادمًا متوافقًا مع واجهة OpenAI بالأمر `rawi serve` لتستخدمه تطبيقات مثل Open WebUI.
 كل شيء يعمل محليًا ولا يغادر أي نص أو صوت جهازك.
 
-> **الحالة:** إصدار تجريبي مبكر (0.1.0)، غير منشور على PyPI بعد، لذا يُثبَّت من GitHub.
+> **الحالة:** إصدار مبكر (0.1.0)، منشور على PyPI باسم [`rawi-speech`](https://pypi.org/project/rawi-speech/).
 
 ### التثبيت
 
@@ -459,7 +476,6 @@ brew install uv ffmpeg
 ```powershell
 winget install --id=astral-sh.uv -e
 winget install --id=Gyan.FFmpeg -e
-winget install --id=Git.Git -e
 ```
 
 على Linux (Debian / Ubuntu):
@@ -472,7 +488,7 @@ sudo apt-get install -y ffmpeg
 **الخطوة 2: ثبّت راوي** (الأمر نفسه على كل الأنظمة)
 
 ```bash
-uv tool install "rawi-speech @ git+https://github.com/OmarSalah26/RAWI"
+uv tool install rawi-speech
 ```
 
 **الخطوة 3: تحقّق من التثبيت**
@@ -491,7 +507,7 @@ rawi serve
 ```
 
 النماذج الأثقل تحتاج إلى إضافة (extra)، مثل:
-`uv tool install --force "rawi-speech[qwen] @ git+https://github.com/OmarSalah26/RAWI"`.
+`uv tool install --force "rawi-speech[qwen]"`.
 القائمة الكاملة في قسم [Installation](#installation).
 
 ### النماذج

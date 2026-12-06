@@ -9,22 +9,23 @@ demand into `RAWI_HOME` (default `~/.rawi`), never bundled.
 brew install ffmpeg          # needed for mp3/opus/aac output and for decoding most uploads
 brew install uv              # or: curl -LsSf https://astral.sh/uv/install.sh | sh
 
-# Rawi is not on PyPI yet; install the CLI straight from GitHub:
-uv tool install "rawi-speech @ git+https://github.com/OmarSalah26/RAWI"
-# or: pipx install "git+https://github.com/OmarSalah26/RAWI"
+# Rawi is on PyPI as rawi-speech (the command is still `rawi`):
+uv tool install rawi-speech
+# or: pipx install rawi-speech, or pip install rawi-speech in a virtualenv
 
 rawi pull tiny-voca-ar
 rawi run tiny-voca-ar "مرحبًا بكم في راوي" -o hello.wav --play
 rawi serve                   # http://127.0.0.1:11435/v1
 ```
 
-Once Rawi is published to PyPI this becomes `uv tool install rawi-speech` (or `pipx install rawi-speech`).
+For the latest development version from GitHub (needs Git):
+`uv tool install --force "rawi-speech @ git+https://github.com/OmarSalah26/RAWI"`.
 
 **Cohere STT on a Mac.** The gated `cohere-ar` model needs the `cohere` extra and a Hugging Face
 token with the model's terms accepted:
 
 ```bash
-uv tool install "rawi-speech[cohere] @ git+https://github.com/OmarSalah26/RAWI"
+uv tool install "rawi-speech[cohere]"
 export HF_TOKEN=hf_...       # https://huggingface.co/settings/tokens
 rawi pull cohere-ar
 rawi run cohere-ar hello.wav
@@ -39,10 +40,10 @@ each need their own extra. They pin different versions of torch and transformers
 `chatterbox` on its own (uv refuses to combine it with the others):
 
 ```bash
-uv tool install --force "rawi-speech[f5] @ git+https://github.com/OmarSalah26/RAWI"       # silma-tts, habibi-*
-uv tool install --force "rawi-speech[voxcpm] @ git+https://github.com/OmarSalah26/RAWI"   # voxcpm2
-uv tool install --force "rawi-speech[kokoro] @ git+https://github.com/OmarSalah26/RAWI"   # nabra
-uv tool install --force "rawi-speech[chatterbox] @ git+https://github.com/OmarSalah26/RAWI"  # chatterbox-ar, lahgtna*
+uv tool install --force "rawi-speech[f5]"       # silma-tts, habibi-*
+uv tool install --force "rawi-speech[voxcpm]"   # voxcpm2
+uv tool install --force "rawi-speech[kokoro]"   # nabra
+uv tool install --force "rawi-speech[chatterbox]"  # chatterbox-ar, lahgtna*
 ```
 
 They use the Apple GPU (MPS) or CUDA when available and fall back to the CPU. `voxcpm2` (2B) is
@@ -53,9 +54,9 @@ gives each license. The `f5` extra also runs `habibi`, `habibi-sau`, `habibi-uae
 and `arabic-f5` (fair non-commercial research license). The others need their own extra:
 
 ```bash
-uv tool install --force "rawi-speech[xtts] @ git+https://github.com/OmarSalah26/RAWI"       # fasih, xtts-v2 (CPML)
-uv tool install --force "rawi-speech[speecht5] @ git+https://github.com/OmarSalah26/RAWI"   # speecht5-ar (CC-BY-NC)
-uv tool install --force "rawi-speech[omnivoice] @ git+https://github.com/OmarSalah26/RAWI"  # omnivoice (CC-BY-NC)
+uv tool install --force "rawi-speech[xtts]"       # fasih, xtts-v2 (CPML)
+uv tool install --force "rawi-speech[speecht5]"   # speecht5-ar (CC-BY-NC)
+uv tool install --force "rawi-speech[omnivoice]"  # omnivoice (CC-BY-NC)
 ```
 
 **Apple Silicon only.** `voxtral-tts` (CC-BY-NC), `higgs-tts-3` (Boson research license),
@@ -63,7 +64,7 @@ and `fish-s2-pro` (Fish Audio research license) run through
 mlx-audio on a Mac with an M-series chip; they have no CPU path Rawi can use:
 
 ```bash
-uv tool install --force "rawi-speech[mlx] @ git+https://github.com/OmarSalah26/RAWI"
+uv tool install --force "rawi-speech[mlx]"
 ```
 
 ## Linux
@@ -72,15 +73,13 @@ Same as macOS, with `sudo apt-get install ffmpeg` (Debian/Ubuntu) or your distri
 
 ## Windows
 
-Same as macOS: install uv and ffmpeg, then Rawi. uv also needs Git to install from GitHub. In
-PowerShell:
+Same as macOS: install uv and ffmpeg, then Rawi. In PowerShell:
 
 ```powershell
 winget install --id=astral-sh.uv -e
 winget install --id=Gyan.FFmpeg -e
-winget install --id=Git.Git -e
 # close and reopen PowerShell so the new commands are on PATH
-uv tool install "rawi-speech @ git+https://github.com/OmarSalah26/RAWI"
+uv tool install rawi-speech
 rawi version
 ```
 
