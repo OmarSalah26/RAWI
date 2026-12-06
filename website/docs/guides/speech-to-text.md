@@ -13,15 +13,6 @@ Rawi transcribes Arabic audio, from formal MSA to everyday dialects, with seven 
 | `whisper-dialectal` | Gulf, Egyptian, Levantine, Iraqi, Maghrebi, Sudanese, Yemeni speech | 3.1 GB | | CPU |
 | `qwen3-asr` | Higher accuracy on Arabic, ungated | 4.1 GB | `rawi[qwen]` | CUDA, MPS or CPU |
 | `cohere-ar` | Best Arabic accuracy, MSA and dialects | 4.1 GB | `rawi[cohere]` + `HF_TOKEN` | CUDA, MPS or CPU |
-| `sygma-ar` | cohere-ar with Sygma's 8-best decoding: more accurate, slower | 4.1 GB | `rawi[cohere]` + `HF_TOKEN` | CUDA, MPS or CPU |
-| `audar-turbo` | Top-tier dialect accuracy (custom license) | 4.7 GB | `rawi[audar]` | CUDA, MPS or CPU |
-| `audar-flash` | Small and fast Audar model (custom license) | 1.6 GB | `rawi[audar]` | CUDA, MPS or CPU |
-| `cohere-transcribe` | 14 languages including Arabic | 4.1 GB | `rawi[cohere]` + `HF_TOKEN` | CUDA, MPS or CPU |
-| `qwen3-asr-0.6b` | Smaller, faster Qwen3-ASR | 1.6 GB | `rawi[qwen]` | CUDA, MPS or CPU |
-| `whisper-large-v2`, `whisper-large-v1` | Older Whisper large versions | 3.1 GB | | CPU |
-| `hubert-ar`, `speechbrain-ar` | Arabic CTC (SpeechBrain), no language model | 1.3 GB | `rawi[speechbrain]` | CUDA or CPU |
-| `w2v-bert-ar`, `wav2vec2-xlsr-ar` | Arabic CTC, no language model | 1.3-2.4 GB | `rawi[ctc]` | CUDA, MPS or CPU |
-| `mms-1b-all` | Meta MMS, Arabic adapter (non-commercial) | 3.9 GB | `rawi[ctc]` | CUDA, MPS or CPU |
 
 How to pick:
 

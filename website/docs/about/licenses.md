@@ -36,16 +36,6 @@ especially commercially.
 | `lahgtna`, `lahgtna-v0` | [oddadmix/lahgtna-chatterbox-v1](https://huggingface.co/oddadmix/lahgtna-chatterbox-v1), [v0](https://huggingface.co/oddadmix/lahgtna-chatterbox-v0) | MIT |
 | `voxcpm2` | [openbmb/VoxCPM2](https://huggingface.co/openbmb/VoxCPM2), OpenBMB | Apache-2.0 |
 | `cohere-ar` | [CohereLabs/cohere-transcribe-arabic-07-2026](https://huggingface.co/CohereLabs/cohere-transcribe-arabic-07-2026) | Apache-2.0 (gated) |
-| `sygma-ar` | Cohere's weights (above) with decoding from [abedbanna/Sygma-ASR-Arabic](https://huggingface.co/abedbanna/Sygma-ASR-Arabic) | Apache-2.0 (gated) |
-| `cohere-transcribe` | [CohereLabs/cohere-transcribe-03-2026](https://huggingface.co/CohereLabs/cohere-transcribe-03-2026) | Apache-2.0 (gated) |
-| `audar-turbo`, `audar-flash` | [audarai](https://huggingface.co/audarai) Audar ASR V1 | AudarAI Open License v1.0 (custom: read before commercial use) |
-| `qwen3-asr-0.6b` | [Qwen/Qwen3-ASR-0.6B-hf](https://huggingface.co/Qwen/Qwen3-ASR-0.6B-hf) | Apache-2.0 |
-| `whisper-large-v2`, `whisper-large-v1` | [Systran](https://huggingface.co/Systran) faster-whisper conversions of OpenAI Whisper | MIT |
-| `hubert-ar` | [asafaya/hubert-large-arabic-transcribe](https://huggingface.co/asafaya/hubert-large-arabic-transcribe) | MIT |
-| `speechbrain-ar` | [speechbrain/asr-wav2vec2-commonvoice-14-ar](https://huggingface.co/speechbrain/asr-wav2vec2-commonvoice-14-ar) | Apache-2.0 |
-| `w2v-bert-ar` | [whitefox123/w2v-bert-2.0-arabic-4](https://huggingface.co/whitefox123/w2v-bert-2.0-arabic-4) | MIT |
-| `wav2vec2-xlsr-ar` | [jonatasgrosman/wav2vec2-large-xlsr-53-arabic](https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-arabic) | Apache-2.0 |
-| `mms-1b-all` | [facebook/mms-1b-all](https://huggingface.co/facebook/mms-1b-all), Meta | CC-BY-NC-4.0, non-commercial |
 
 ## Bundled third-party code
 

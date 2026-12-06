@@ -7,22 +7,6 @@ import pytest
 from rawi.errors import ManifestError, ModelNotFoundError
 from rawi.registry.manifest import ModelRef, Registry, builtin_manifest
 
-# Open Universal Arabic ASR Leaderboard additions (2026-12-04), in manifest order.
-LEADERBOARD_ASR = [
-    "whisper-large-v2",
-    "whisper-large-v1",
-    "qwen3-asr-0.6b",
-    "cohere-transcribe",
-    "sygma-ar",
-    "audar-turbo",
-    "audar-flash",
-    "hubert-ar",
-    "speechbrain-ar",
-    "w2v-bert-ar",
-    "wav2vec2-xlsr-ar",
-    "mms-1b-all",
-]
-
 
 def test_builtin_manifest_is_valid() -> None:
     m = builtin_manifest()
@@ -63,7 +47,6 @@ def test_builtin_manifest_is_valid() -> None:
         "cohere-ar",
         "qwen3-asr",
         "whisper-dialectal",
-        *LEADERBOARD_ASR,
     ]
     assert m.default_tts == "tiny-voca-ar"
     assert m.default_stt == "whisper-turbo"

@@ -47,18 +47,6 @@ exact Hugging Face commit, so `rawi pull` always downloads the same weights.
 | [`whisper-dialectal`](#whisper-dialectal) | STT | 3.1 GB | Apache-2.0 | no | | 13 Arabic dialects |
 | [`qwen3-asr`](#qwen3-asr) | STT | 4.1 GB | Apache-2.0 | no | `qwen` | multilingual |
 | [`cohere-ar`](#cohere-ar) | STT | 4.1 GB | Apache-2.0 | **yes** | `cohere` | MSA, Gulf, Egyptian, Levantine, Maghrebi |
-| [`sygma-ar`](#leaderboard-asr-models) | STT | 4.1 GB | Apache-2.0 | **yes** | `cohere` | MSA, Gulf, Egyptian, Levantine, Maghrebi |
-| [`audar-turbo`](#leaderboard-asr-models) | STT | 4.7 GB | AudarAI-Open-1.0 § | no | `audar` | MSA + dialects, multilingual |
-| [`audar-flash`](#leaderboard-asr-models) | STT | 1.6 GB | AudarAI-Open-1.0 § | no | `audar` | MSA + dialects, multilingual |
-| [`cohere-transcribe`](#leaderboard-asr-models) | STT | 4.1 GB | Apache-2.0 | **yes** | `cohere` | 14 languages |
-| [`qwen3-asr-0.6b`](#leaderboard-asr-models) | STT | 1.6 GB | Apache-2.0 | no | `qwen` | multilingual |
-| [`whisper-large-v2`](#leaderboard-asr-models) | STT | 3.1 GB | MIT | no | | multilingual |
-| [`whisper-large-v1`](#leaderboard-asr-models) | STT | 3.1 GB | MIT | no | | multilingual |
-| [`hubert-ar`](#leaderboard-asr-models) | STT | 1.3 GB | MIT | no | `speechbrain` | MSA |
-| [`speechbrain-ar`](#leaderboard-asr-models) | STT | 1.3 GB | Apache-2.0 | no | `speechbrain` | MSA |
-| [`w2v-bert-ar`](#leaderboard-asr-models) | STT | 2.4 GB | MIT | no | `ctc` | MSA |
-| [`wav2vec2-xlsr-ar`](#leaderboard-asr-models) | STT | 1.3 GB | Apache-2.0 | no | `ctc` | MSA |
-| [`mms-1b-all`](#leaderboard-asr-models) | STT | 3.9 GB | CC-BY-NC-4.0 † | no | `ctc` | MSA |
 
 † non-commercial or research-only weights: fine for trying and personal use, not for a
 commercial product. ‡ Mac with Apple Silicon only.
@@ -522,34 +510,3 @@ for example `rawi pull tiny-voca-ar:main`. Results may differ from the tested ve
 
 You can add models without changing Rawi's code if an existing engine can run them: write an
 entry in `~/.rawi/models.local.yaml`. See [Adding a model](../contributing/adding-a-model.md).
-
-### Leaderboard ASR models
-
-The remaining open models from the
-[Open Universal Arabic ASR Leaderboard](https://huggingface.co/spaces/elmresearchcenter/open_universal_arabic_asr_leaderboard).
-Average WER across its six test sets is in brackets (lower is better; `whisper-turbo` is 40.05).
-§ AudarAI Open License v1.0 is a custom license: read it before commercial use.
-
-| Model | Avg WER | Source | Engine |
-| --- | --- | --- | --- |
-| `sygma-ar` | 23.01 | [abedbanna/Sygma-ASR-Arabic](https://huggingface.co/abedbanna/Sygma-ASR-Arabic): `cohere-ar`'s weights, 8-best beam search re-ranked with a word-count bonus | `cohere_asr` (`decoding: sygma`) |
-| `audar-turbo` | 23.17 | [audarai/Audar-ASR-V1-Turbo](https://huggingface.co/audarai/Audar-ASR-V1-Turbo) @ `371428b` | `audar` (remote code) |
-| `cohere-transcribe` | 30.67 | [CohereLabs/cohere-transcribe-03-2026](https://huggingface.co/CohereLabs/cohere-transcribe-03-2026) @ `d552dad` | `cohere_asr` |
-| `audar-flash` | 32.04 | [audarai/Audar-ASR-V1-Flash](https://huggingface.co/audarai/Audar-ASR-V1-Flash) @ `54274d3` | `audar` (remote code) |
-| `whisper-large-v2` | 40.20 | [Systran/faster-whisper-large-v2](https://huggingface.co/Systran/faster-whisper-large-v2) @ `f0fe815` | `faster_whisper` |
-| `qwen3-asr-0.6b` | 42.19 | [Qwen/Qwen3-ASR-0.6B-hf](https://huggingface.co/Qwen/Qwen3-ASR-0.6B-hf) @ `7f1569a` | `qwen3_asr` |
-| `whisper-large-v1` | 42.57 | [Systran/faster-whisper-large-v1](https://huggingface.co/Systran/faster-whisper-large-v1) @ `b07c8d4` | `faster_whisper` |
-| `hubert-ar` | 45.50 | [asafaya/hubert-large-arabic-transcribe](https://huggingface.co/asafaya/hubert-large-arabic-transcribe) @ `80ae584` | `speechbrain` |
-| `mms-1b-all` | 54.54 | [facebook/mms-1b-all](https://huggingface.co/facebook/mms-1b-all) @ `3d33597`, Arabic adapter only | `hf_ctc` |
-| `w2v-bert-ar` | 58.13 | [whitefox123/w2v-bert-2.0-arabic-4](https://huggingface.co/whitefox123/w2v-bert-2.0-arabic-4) @ `6a0c9be` | `hf_ctc` |
-| `wav2vec2-xlsr-ar` | 60.98 | [jonatasgrosman/wav2vec2-large-xlsr-53-arabic](https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-arabic) @ `af46c2d` | `hf_ctc` |
-| `speechbrain-ar` | 65.74 | [speechbrain/asr-wav2vec2-commonvoice-14-ar](https://huggingface.co/speechbrain/asr-wav2vec2-commonvoice-14-ar) @ `9598daf` | `speechbrain` |
-
-The torch engines share `engines/stt/torch_base.py`: CUDA → Apple MPS → CPU with fallback,
-silence trimming, and long recordings cut at quiet points into pieces of at most 20-30 s.
-
-```bash
-uv tool install --force "rawi[audar] @ git+https://github.com/OmarSalah26/RAWI"
-rawi pull audar-flash
-rawi run audar-flash voicenote.ogg
-```

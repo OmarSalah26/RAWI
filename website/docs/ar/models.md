@@ -63,15 +63,6 @@
 | `whisper-dialectal` | مدرَّب على 13 لهجة عربية، الأدق في اللهجات | 3.1 GB | |
 | `qwen3-asr` | أدق من Whisper في العربية، مفتوح | 4.1 GB | `rawi[qwen]` |
 | `cohere-ar` | الأدق في العربية ولهجاتها | 4.1 GB | `rawi[cohere]` و`HF_TOKEN` |
-| `sygma-ar` | نموذج Cohere العربي مع فك ترميز Sygma، أدق وأبطأ | 4.1 GB | `rawi[cohere]` و`HF_TOKEN` |
-| `audar-turbo` | Audar ASR Turbo، من الأدق في اللهجات (رخصة خاصة) | 4.7 GB | `rawi[audar]` |
-| `audar-flash` | Audar ASR Flash، صغير وسريع (رخصة خاصة) | 1.6 GB | `rawi[audar]` |
-| `cohere-transcribe` | Cohere متعدد اللغات (14 لغة) | 4.1 GB | `rawi[cohere]` و`HF_TOKEN` |
-| `qwen3-asr-0.6b` | Qwen3-ASR الصغير | 1.6 GB | `rawi[qwen]` |
-| `whisper-large-v2`، `whisper-large-v1` | إصدارات Whisper large الأقدم | 3.1 GB | |
-| `hubert-ar`، `speechbrain-ar` | نماذج CTC عربية من SpeechBrain | 1.3 GB | `rawi[speechbrain]` |
-| `w2v-bert-ar`، `wav2vec2-xlsr-ar` | نماذج CTC عربية | 1.3-2.4 GB | `rawi[ctc]` |
-| `mms-1b-all` | MMS من Meta مع محوّل العربية (غير تجاري) | 3.9 GB | `rawi[ctc]` |
 
 ★ النموذج الافتراضي لمهمته.
 

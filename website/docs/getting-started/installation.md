@@ -95,11 +95,8 @@ need an extra set of dependencies that includes PyTorch (roughly 1 to 3 GB each)
 
 | Extra | Unlocks | Install |
 | --- | --- | --- |
-| `qwen` | `qwen3-asr`, `qwen3-asr-0.6b` | `uv tool install --force "rawi[qwen] @ git+https://github.com/OmarSalah26/RAWI"` |
-| `cohere` | `cohere-ar`, `cohere-transcribe`, `sygma-ar` (gated, also needs `HF_TOKEN`) | `uv tool install --force "rawi[cohere] @ git+https://github.com/OmarSalah26/RAWI"` |
-| `audar` | `audar-turbo`, `audar-flash` (custom AudarAI license; can't share an install with `qwen`/`cohere`) | `uv tool install --force "rawi[audar] @ git+https://github.com/OmarSalah26/RAWI"` |
-| `ctc` | `w2v-bert-ar`, `wav2vec2-xlsr-ar`; non-commercial: `mms-1b-all` | `uv tool install --force "rawi[ctc] @ git+https://github.com/OmarSalah26/RAWI"` |
-| `speechbrain` | `hubert-ar`, `speechbrain-ar` | `uv tool install --force "rawi[speechbrain] @ git+https://github.com/OmarSalah26/RAWI"` |
+| `qwen` | `qwen3-asr` | `uv tool install --force "rawi[qwen] @ git+https://github.com/OmarSalah26/RAWI"` |
+| `cohere` | `cohere-ar` (gated, also needs `HF_TOKEN`) | `uv tool install --force "rawi[cohere] @ git+https://github.com/OmarSalah26/RAWI"` |
 | `f5` | `silma-tts`, `habibi-msa`, `habibi-egy`, `habibi-irq`, `habibi-mar`, `habibi-alg`, and the non-commercial `habibi`, `habibi-sau`, `habibi-uae`, `arabic-f5` | `uv tool install --force "rawi[f5] @ git+https://github.com/OmarSalah26/RAWI"` |
 | `kokoro` | `nabra` (bundles espeak-ng, GPL-3.0) | `uv tool install --force "rawi[kokoro] @ git+https://github.com/OmarSalah26/RAWI"` |
 | `voxcpm` | `voxcpm2` | `uv tool install --force "rawi[voxcpm] @ git+https://github.com/OmarSalah26/RAWI"` |
