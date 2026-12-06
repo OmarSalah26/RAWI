@@ -5,6 +5,18 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Install from PyPI
+- README, `docs/INSTALL.md`, the documentation website and the model hub now install from PyPI:
+  `uv tool install rawi-speech`, `pip install rawi-speech`, `"rawi-speech[qwen]"`. Removed the
+  "not on PyPI yet" notes and added a PyPI badge.
+- Windows no longer needs Git for the normal install. Installing the development version from
+  GitHub is documented separately.
+- `uv tool upgrade rawi-speech` for updates.
+- Step-by-step pip install with a virtual environment (Python 3.10+, 3.11 recommended): installing
+  Python, creating and activating the venv on macOS, Linux and Windows, installing dependencies and
+  extras, daily use, updating and removing. In the README, the installation page, the Arabic
+  quickstart and `docs/INSTALL.md`.
+
 ### Packaging for PyPI
 - The PyPI package is named **`rawi-speech`** (`rawi` was not available on PyPI). Only install
   commands change (`pip install rawi-speech`, `"rawi-speech[qwen]"`, `"rawi-speech @ git+..."`),

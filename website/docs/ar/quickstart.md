@@ -11,11 +11,11 @@
 
 ## التثبيت على macOS
 
-راوي غير منشور على PyPI بعد، لذا نثبّته مباشرة من GitHub:
+راوي منشور على PyPI باسم `rawi-speech` (هذا الاسم للتثبيت فقط، أما الأمر فهو `rawi`):
 
 ```bash
 brew install uv ffmpeg
-uv tool install "rawi-speech @ git+https://github.com/OmarSalah26/RAWI"
+uv tool install rawi-speech
 rawi version
 ```
 
@@ -24,26 +24,63 @@ rawi version
 
 ## التثبيت على Windows
 
-الخطوات نفسها: ثبّت uv و ffmpeg (و Git الذي تحتاجه uv للتثبيت من GitHub) في PowerShell، ثم أعد
+الخطوات نفسها: ثبّت uv و ffmpeg في PowerShell، ثم أعد
 فتح PowerShell وثبّت راوي:
 
 ```powershell
 winget install --id=astral-sh.uv -e
 winget install --id=Gyan.FFmpeg -e
-winget install --id=Git.Git -e
-uv tool install "rawi-speech @ git+https://github.com/OmarSalah26/RAWI"
+uv tool install rawi-speech
 rawi version
 ```
 
 الخيار `--play` يعمل على macOS فقط؛ على Windows شغّل الملف بالأمر `start hello.wav`.
 
+## التثبيت باستخدام pip وبيئة افتراضية
+
+إن كنت معتادًا على pip فثبّت راوي داخل بيئة افتراضية (venv)، وهي مجلد خاص يحوي راوي وكل اعتمادياته
+فلا تتعارض مع مشاريع Python الأخرى.
+
+1. **Python 3.10 أو أحدث** (الإصدار 3.11 هو المختبَر). تحقّق بالأمر `python3 --version`
+   (على Windows: `py --list`). للتثبيت: `brew install python@3.11` على macOS، أو
+   `winget install --id=Python.Python.3.11 -e` على Windows، أو
+   `sudo apt-get install -y python3 python3-venv` على Ubuntu. وثبّت ffmpeg كما في الأعلى.
+2. **أنشئ البيئة وفعّلها:**
+
+    على macOS و Linux:
+
+    ```bash
+    python3.11 -m venv ~/.venvs/rawi
+    source ~/.venvs/rawi/bin/activate
+    ```
+
+    على Windows (PowerShell):
+
+    ```powershell
+    py -3.11 -m venv $HOME\.venvs\rawi
+    & $HOME\.venvs\rawi\Scripts\Activate.ps1
+    ```
+
+3. **ثبّت راوي واعتمادياته** (يثبّت pip تلقائيًا NumPy و ONNX Runtime و faster-whisper وغيرها):
+
+    ```bash
+    python -m pip install --upgrade pip
+    pip install rawi-speech
+    rawi version
+    ```
+
+    لإضافة نموذج أثقل: `pip install "rawi-speech[qwen]"`.
+
+فعّل البيئة في كل نافذة طرفية جديدة قبل تشغيل `rawi`، واخرج منها بالأمر `deactivate`. للتحديث:
+`pip install --upgrade rawi-speech`.
+
 ### الإضافات الاختيارية
 
 | الإضافة | ما تتيحه | أمر التثبيت |
 | --- | --- | --- |
-| `qwen` | النموذج `qwen3-asr` | `uv tool install --force "rawi-speech[qwen] @ git+https://github.com/OmarSalah26/RAWI"` |
-| `sirocco` | النموذج `sirocco-asr` (غير تجاري) | `uv tool install --force "rawi-speech[sirocco] @ git+https://github.com/OmarSalah26/RAWI"` |
-| `cohere` | النموذج `cohere-ar` | `uv tool install --force "rawi-speech[cohere] @ git+https://github.com/OmarSalah26/RAWI"` |
+| `qwen` | النموذج `qwen3-asr` | `uv tool install --force "rawi-speech[qwen]"` |
+| `sirocco` | النموذج `sirocco-asr` (غير تجاري) | `uv tool install --force "rawi-speech[sirocco]"` |
+| `cohere` | النموذج `cohere-ar` | `uv tool install --force "rawi-speech[cohere]"` |
 
 النموذج `cohere-ar` محمي: اقبل شروطه على
 [صفحته في Hugging Face](https://huggingface.co/CohereLabs/cohere-transcribe-arabic-07-2026)،
