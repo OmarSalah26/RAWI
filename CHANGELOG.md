@@ -5,6 +5,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Docs: install with pip
+- README: new "Install with pip, a venv and requirements.txt" section (English and Arabic):
+  create a virtual environment, activate it (macOS/Linux, PowerShell, Command Prompt), put
+  `rawi-speech==0.1.0` in `requirements.txt` and `pip install -r requirements.txt`, plus extras,
+  updating and uninstalling. The status notes now say Rawi is on PyPI as `rawi-speech`.
+
 ### CLI banner
 - Running `rawi` or `rawi --help` now prints a RAWI ASCII logo between dashed rules, the
   version and a short getting-started line, then the help (new `rawi/banner.py`, no new
