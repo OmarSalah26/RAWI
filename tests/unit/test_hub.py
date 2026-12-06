@@ -25,7 +25,7 @@ def test_hub_renders_every_model(tmp_path: Path) -> None:
         assert f"rawi pull {spec.name}" in html
     assert specs[0].task == "tts"  # TTS first
     assert "0.10× real time (test)" in html
-    assert "rawi-speech[cohere]" in html  # extra install line for cohere-ar
+    assert "rawi-speech[cohere] @ git+" in html  # extra install line for cohere-ar
     data = json.loads((tmp_path / "models.json").read_text(encoding="utf-8"))
     assert {m["name"] for m in data["models"]} == {s.name for s in specs}
     assert (tmp_path / ".nojekyll").exists()

@@ -112,9 +112,8 @@ Read more in [Architecture](concepts/architecture.md).
 
 ## Status
 
-Rawi is in early development (v0.1.0) and is published on PyPI as
-[`rawi-speech`](https://pypi.org/project/rawi-speech/): `uv tool install rawi-speech` or
-`pip install rawi-speech`. See [Installation](getting-started/installation.md). The API follows OpenAI's audio endpoints, and
+Rawi is in early development (v0.0.x). It is not on PyPI yet, so you install it from GitHub; see
+[Installation](getting-started/installation.md). The API follows OpenAI's audio endpoints, and
 the CLI commands are stable in shape but may gain options.
 
 !!! note "Synthetic voice"
