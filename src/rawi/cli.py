@@ -13,9 +13,11 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Annotated, Any, TypeVar
 
 import typer
+from typer.core import TyperGroup
 
 from rawi import __version__
 from rawi.errors import RawiError
+from rawi.ui import confirm
 
 if TYPE_CHECKING:
     from rich.console import Console
@@ -23,10 +25,22 @@ if TYPE_CHECKING:
     from rawi.registry.manifest import Registry
     from rawi.registry.store import ProgressFn, Store
 
+
+class _BannerGroup(TyperGroup):
+    """The top-level group: prints the RAWI banner above its help (bare ``rawi`` and ``--help``)."""
+
+    # Any: Typer 0.29 ships its own click (typer._click), a private module.
+    def format_help(self, ctx: Any, formatter: Any) -> None:
+        from rawi.banner import print_banner
+
+        print_banner()
+        super().format_help(ctx, formatter)
+
+
 app = typer.Typer(
     name="rawi",
+    cls=_BannerGroup,
     help="Rawi (راوي): run Arabic speech models locally. TTS + STT with an OpenAI-compatible API.",
-    no_args_is_help=True,
     add_completion=False,
 )
 models_app = typer.Typer(help="Browse the model library.", no_args_is_help=True)
@@ -142,15 +156,18 @@ def _ensure_extra(spec: Any, yes: bool) -> None:
         "[dim]This installs into the environment Rawi runs in. Some extras pin different "
         "versions of torch or transformers (see the extras table in the README).[/]"
     )
-    if not yes and not typer.confirm("Install them now? This can take a few minutes."):
+    if not yes and not confirm("Install them now? This can take a few minutes."):
         raise MissingExtraError(spec.name, extra)
     extras.install(extra, missing)
     con.print(f"[green]✓[/] Installed the '{extra}' dependencies.")
 
 
-@app.callback()
-def main() -> None:
+@app.callback(invoke_without_command=True)
+def main(ctx: typer.Context) -> None:
     """Rawi (راوي): run Arabic speech models locally."""
+    if ctx.invoked_subcommand is None:
+        typer.echo(ctx.get_help())  # _BannerGroup adds the banner
+        raise typer.Exit(0)
 
 
 @app.command()
@@ -166,7 +183,9 @@ def _ensure_pulled(model: str, yes: bool) -> tuple[Any, Any]:
     local = store.get(spec.name)
     if local is None:
         size = _fmt_mb(spec.size_mb)
-        if not yes and not typer.confirm(f"{spec.name} is not downloaded ({size}). Pull it now?"):
+        if not yes and not confirm(
+            f"{spec.name} is not downloaded ({size}). Pull it now?", default=True
+        ):
             from rawi.errors import ModelNotPulledError
 
             raise ModelNotPulledError(spec.name)
@@ -408,7 +427,7 @@ def rm(
     store = _store()
     local = store.require(model)
     if not yes:
-        typer.confirm(f"Delete {local.name} ({_fmt_mb(local.size_mb)})?", abort=True)
+        confirm(f"Delete {local.name} ({_fmt_mb(local.size_mb)})?", abort=True)
     store.remove(model)
     _console().print(f"Deleted {model}")
 
