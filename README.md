@@ -200,6 +200,11 @@ the extra's name:
 uv tool install --force "rawi-speech[qwen] @ git+https://github.com/OmarSalah26/RAWI"
 ```
 
+Or let Rawi do it: `rawi pull qwen3-asr` (or `rawi run`) notices the missing extra, shows the
+exact `uv pip install` command (pip if uv isn't installed) and runs it after you say yes
+(`--yes` skips the question). It installs into the environment Rawi runs in, so a later
+`uv tool install --force`, `uv tool upgrade` or `uv sync` can remove those packages again.
+
 <details>
 <summary><b>All extras</b> (click to expand)</summary>
 

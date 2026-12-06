@@ -5,6 +5,19 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Install missing extras from the CLI
+- `rawi pull <model>` (and `rawi run` when it runs the model in-process) now notices when the
+  model needs an extra that isn't installed, or is installed in a version that's too old. It
+  prints the packages and the exact command, `uv pip install --python <this python> ...` (or
+  `python -m pip install ...` without uv), and runs it after you say yes. `--yes` skips the
+  question; saying no gives the old error with the manual `pip install "rawi-speech[extra]"`.
+- The requirements are read from Rawi's own package metadata (new `rawi/extras.py`), so new
+  extras need no code change. Only the extra's packages are installed, never `rawi-speech`
+  itself, so a development (editable) install stays editable. The server never installs.
+- New error `InstallError` (code `install_failed`) when the install fails or isn't possible.
+- Fix: error messages whose fix contained brackets lost them, because Rich read them as markup
+  (`pip install "rawi-speech[qwen]"` was shown as `pip install "rawi-speech"`).
+
 ### Egyptian Arabic STT models
 - `qwencleo-asr` (mohammedaly22/QwenCleo-ASR, Apache-2.0): Qwen3-ASR-1.7B fine-tuned for
   Egyptian Arabic and Arabic-English code-switching. New engine `qwen_asr_pkg` (the qwen-asr
