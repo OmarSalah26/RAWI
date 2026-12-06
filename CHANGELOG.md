@@ -5,6 +5,19 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Docs site moved to RAWI-docs
+- The MkDocs documentation site moved from `website/` to its own repository,
+  [OmarSalah26/RAWI-docs](https://github.com/OmarSalah26/RAWI-docs), with its git history, and is
+  now served at <https://omarsalah26.github.io/RAWI-docs/>. RAWI-docs regenerates the model hub
+  page from this repo's `models.yaml` on every build and once a day.
+- `website/` and the `docs-site.yml` workflow are removed. `hub.yml` now only publishes
+  `/RAWI/` (redirect to the hub on RAWI-docs), `/RAWI/models.json`, and a `404.html` that sends
+  old `/RAWI/docs/<page>` links to the same page on RAWI-docs.
+- `hub/build.py`: new `--docs-moved-to`; the hub docs page links `../models.json` (site root
+  of RAWI-docs). The test that read `website/docs/hub.md` is gone; the page is checked where it
+  lives now.
+- README, `pyproject.toml` (Documentation URL) and the Hugging Face org card link to the new site.
+
 ### Docs: shorter README
 - README cut from 796 to 266 lines. It keeps the essentials: why Rawi, install (pip with a venv
   and requirements.txt, or uv), the extras table, quick start, 8 highlighted models, the OpenAI

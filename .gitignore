@@ -17,6 +17,5 @@ htmlcov/
 /models/
 .DS_Store
 
-# generated model hub and documentation website
+# generated model hub
 hub/_site/
-website/site/

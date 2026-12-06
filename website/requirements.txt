@@ -1,3 +1,0 @@
-# Build the Rawi documentation website: mkdocs build -f website/mkdocs.yml --strict
-mkdocs>=1.6,<2
-mkdocs-material>=9.5,<10
