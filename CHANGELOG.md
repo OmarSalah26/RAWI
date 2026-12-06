@@ -5,6 +5,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Docs: LiveKit voice agent
+- README, "Use it from your apps": new "LiveKit voice agent" part. It shows Rawi as the `stt`
+  (`whisper-turbo`) and `tts` (`tiny-voca-ar`, raw `pcm`) of LiveKit Agents' OpenAI plugin, a
+  complete `agent.py` (`console` and `dev` modes), and notes on the separate LLM (or Ollama),
+  why the VAD is needed, the pcm sample rate, and reaching Rawi from Docker. Checked against
+  `livekit-agents` 1.9.1: TTS to STT through `rawi serve` returns the spoken sentence.
+
 ### Docs: install with pip
 - README: new "Install with pip, a venv and requirements.txt" section (English and Arabic):
   create a virtual environment, activate it (macOS/Linux, PowerShell, Command Prompt), put
