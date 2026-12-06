@@ -14,6 +14,8 @@ Rawi transcribes Arabic audio, from formal MSA to everyday dialects, with seven 
 | `qwen3-asr` | Higher accuracy on Arabic, ungated | 4.1 GB | `rawi[qwen]` | CUDA, MPS or CPU |
 | `sirocco-asr` | Highest open accuracy on Arabic and dialects, punctuated; **non-commercial** | 4.3 GB | `rawi[sirocco]` | CUDA, MPS or CPU (slow) |
 | `cohere-ar` | Best Arabic accuracy, MSA and dialects | 4.1 GB | `rawi[cohere]` + `HF_TOKEN` | CUDA, MPS or CPU |
+| `qwencleo-asr` | Egyptian Arabic and Arabic-English code-switching (English stays in Latin script) | 4.1 GB | `rawi[qwencleo]` | CUDA, MPS or CPU |
+| `egytalk-asr` | Egyptian Arabic, small and fast | 460 MB | `rawi[nemo]` | CUDA or CPU |
 
 How to pick:
 
@@ -26,6 +28,8 @@ How to pick:
 - **Best accuracy for non-commercial use?** `sirocco-asr` is first on the same leaderboard
   (average WER 19.4) and writes punctuation. Its license (CC-BY-NC-4.0) forbids commercial use,
   and on a CPU it transcribes only a few seconds of audio per second, so a GPU or Apple MPS helps.
+- **Egyptian speech?** `qwencleo-asr`, especially when English words are mixed in, or the much
+  smaller `egytalk-asr`.
 - **Old laptop?** `whisper-small`.
 
 ## Transcribing from the command line
@@ -62,6 +66,8 @@ goes to standard error.
 | `qwen3-asr` | 30 languages including Arabic and English | yes |
 | `sirocco-asr` | Arabic (MSA and dialects, with English and French words) | `auto` means `ar` |
 | `cohere-ar` | Arabic, English | no |
+| `qwencleo-asr` | Egyptian Arabic with English words | yes |
+| `egytalk-asr` | Egyptian Arabic | `auto` means `ar` |
 
 Rawi transcribes in the spoken language. It does not translate (`/v1/audio/translations`
 returns 501).

@@ -67,6 +67,18 @@ sirocco = [
     "julius>=0.2",
     "librosa>=0.10",
 ]
+# QwenCleo-ASR (Egyptian Arabic + code-switching, Apache-2.0): a Qwen3-ASR fine-tune in the
+# original qwen-asr layout, loaded through the qwen-asr package, which pins transformers==4.57.6
+# (so it can't share an install with qwen, cohere or sirocco).
+qwencleo = [
+    "qwen-asr>=0.0.6",
+    "torch>=2.4",
+]
+# NVIDIA NeMo ASR models: EgypTalk-ASR-v2 (Egyptian Arabic FastConformer, CC-BY-4.0).
+nemo = [
+    "nemo_toolkit[asr]>=2.4",
+    "torch>=2.6",
+]
 # TTS engines from the Arabic TTS Arena. Each pulls in torch; they are separate extras because
 # their pins clash (see [tool.uv] conflicts below), so install only the ones you need.
 # Chatterbox Multilingual V3 and Lahgtna (MIT).
@@ -149,6 +161,15 @@ conflicts = [
     [{ extra = "chatterbox" }, { extra = "mlx" }],
     [{ extra = "f5" }, { extra = "mlx" }],
     [{ extra = "mlx" }, { extra = "voxcpm" }],
+    [{ extra = "qwencleo" }, { extra = "qwen" }],
+    [{ extra = "qwencleo" }, { extra = "cohere" }],
+    [{ extra = "qwencleo" }, { extra = "sirocco" }],
+    [{ extra = "qwencleo" }, { extra = "all" }],
+    [{ extra = "qwencleo" }, { extra = "chatterbox" }],
+    [{ extra = "qwencleo" }, { extra = "omnivoice" }],
+    [{ extra = "qwencleo" }, { extra = "mlx" }],
+    [{ extra = "chatterbox" }, { extra = "nemo" }],
+    [{ extra = "mlx" }, { extra = "nemo" }],
 ]
 
 [build-system]
@@ -209,7 +230,7 @@ ignore_errors = true
 follow_imports = "skip"
 
 [[tool.mypy.overrides]]
-module = ["onnxruntime", "onnxruntime.*", "faster_whisper", "faster_whisper.*", "soxr", "soundfile", "torch", "torch.*", "transformers", "transformers.*", "chatterbox.*", "voxcpm", "voxcpm.*", "f5_tts.*", "kokoro", "kokoro.*", "misaki.*", "safetensors.*", "TTS.*", "pyarrow", "pyarrow.*", "omnivoice", "omnivoice.*", "mlx", "mlx.*", "mlx_audio", "mlx_audio.*"]
+module = ["onnxruntime", "onnxruntime.*", "faster_whisper", "faster_whisper.*", "soxr", "soundfile", "torch", "torch.*", "transformers", "transformers.*", "chatterbox.*", "voxcpm", "voxcpm.*", "f5_tts.*", "kokoro", "kokoro.*", "misaki.*", "safetensors.*", "TTS.*", "pyarrow", "pyarrow.*", "omnivoice", "omnivoice.*", "mlx", "mlx.*", "mlx_audio", "mlx_audio.*", "qwen_asr", "qwen_asr.*", "nemo", "nemo.*"]
 ignore_missing_imports = true
 
 [[tool.mypy.overrides]]

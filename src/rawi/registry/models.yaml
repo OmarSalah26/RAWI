@@ -975,3 +975,40 @@ models:
     gated: false
     description_ar: "Whisper large-v3 مدرب على 13 لهجة عربية، الأدق في اللهجات (وأضعف قليلًا في الفصحى)"
     description_en: "Whisper large-v3 fine-tuned on 13 Arabic dialects (best for dialects, weaker on MSA)."
+
+  # Egyptian Arabic models (requested 2026-12-06).
+  # Qwen3-ASR-1.7B fine-tuned on Egyptian podcast audio; keeps English words in Latin script.
+  # The author reports 19.85% WER on an Egyptian + code-switching test set (base model: 41.51%).
+  - name: qwencleo-asr
+    task: stt
+    engine: qwen_asr_pkg
+    repo: mohammedaly22/QwenCleo-ASR
+    revision: 50f6b901a3b882bdf28e71efd91f9f561510fc6f   # verified 2026-12-06
+    files: ["*.json", "merges.txt", "model.safetensors"]
+    dialects: [egyptian]
+    languages: [ar, en]
+    sample_rate: 16000
+    size_mb: 4100
+    license: Apache-2.0
+    gated: false
+    requires_extra: qwencleo
+    description_ar: "QwenCleo: نموذج للهجة المصرية والكلام المختلط عربي/إنجليزي، يكتب الكلمات الإنجليزية بحروف لاتينية"
+    description_en: "QwenCleo-ASR: Egyptian Arabic and Arabic-English code-switching; keeps English words in Latin script. Needs rawi[qwencleo]."
+
+  # NVIDIA FastConformer Hybrid Large fine-tuned on 200+ hours of Egyptian speech (NeMo).
+  - name: egytalk-asr
+    task: stt
+    engine: nemo_asr
+    repo: NAMAA-Space/EgypTalk-ASR-v2
+    revision: d23895cf2512efc62b5a34eafa8672b26c530953   # verified 2026-12-06
+    files: ["asr-egyptian-nemo-v2.0.nemo"]
+    dialects: [egyptian]
+    languages: [ar]
+    sample_rate: 16000
+    size_mb: 460
+    license: CC-BY-4.0
+    gated: false
+    requires_extra: nemo
+    description_ar: "EgypTalk: نموذج FastConformer صغير وسريع للهجة المصرية (NeMo)"
+    description_en: "EgypTalk-ASR-v2: small, fast FastConformer for Egyptian Arabic (NVIDIA NeMo). Needs rawi[nemo]."
+

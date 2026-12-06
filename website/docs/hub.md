@@ -20,9 +20,9 @@ from the terminal or any OpenAI-compatible app. No audio leaves your computer.
 <div class="rawi-hub">
 <nav class="filters" data-group="task" aria-label="Filter by task">
   <span class="label">Task · <bdi lang="ar">المهمة</bdi></span>
-  <button type="button" data-task="all" aria-pressed="true">All · الكل (35)</button>
+  <button type="button" data-task="all" aria-pressed="true">All · الكل (37)</button>
   <button type="button" data-task="tts" aria-pressed="false">Text to speech · نص إلى كلام (27)</button>
-  <button type="button" data-task="stt" aria-pressed="false">Speech to text · كلام إلى نص (8)</button>
+  <button type="button" data-task="stt" aria-pressed="false">Speech to text · كلام إلى نص (10)</button>
 </nav>
 <nav class="filters" data-group="engine" aria-label="Filter by engine">
   <span class="label">Engine · <bdi lang="ar">المحرك</bdi></span>
@@ -40,7 +40,9 @@ from the terminal or any OpenAI-compatible app. No audio leaves your computer.
   <button type="button" data-engine="xtts" data-task="tts" aria-pressed="false">XTTS (2)</button>
   <button type="button" data-engine="cohere_asr" data-task="stt" aria-pressed="false">Cohere ASR (1)</button>
   <button type="button" data-engine="faster_whisper" data-task="stt" aria-pressed="false">faster-whisper (5)</button>
+  <button type="button" data-engine="nemo_asr" data-task="stt" aria-pressed="false">nemo_asr (1)</button>
   <button type="button" data-engine="qwen3_asr" data-task="stt" aria-pressed="false">Qwen3-ASR (1)</button>
+  <button type="button" data-engine="qwen_asr_pkg" data-task="stt" aria-pressed="false">qwen_asr_pkg (1)</button>
   <button type="button" data-engine="sirocco_asr" data-task="stt" aria-pressed="false">sirocco_asr (1)</button>
 </nav>
 <p class="hub-empty" hidden>No model matches these filters.</p>
@@ -601,6 +603,26 @@ rawi pull xtts-v2</code></pre>
 export HF_TOKEN=hf_...   # after accepting the model terms
 rawi pull cohere-ar</code></pre>
 </article>
+<article class="card" data-task="stt" data-engine="nemo_asr" id="egytalk-asr">
+  <header>
+    <h2><a href="#egytalk-asr">egytalk-asr</a></h2>
+    <div class="badges"><span class="badge stt">Speech to text</span><span class="badge extra">rawi[nemo]</span></div>
+  </header>
+  <p class="desc">EgypTalk-ASR-v2: small, fast FastConformer for Egyptian Arabic (NVIDIA NeMo). Needs rawi[nemo].</p>
+  <p class="desc" lang="ar" dir="rtl">EgypTalk: نموذج FastConformer صغير وسريع للهجة المصرية (NeMo)</p>
+  <div class="chips"><span class="chip">Egyptian · <bdi lang="ar">المصرية</bdi></span></div>
+  <dl>
+    <dt>Task · <bdi lang="ar">المهمة</bdi></dt><dd>Speech to text · <bdi lang="ar">تحويل الكلام إلى نص</bdi></dd>
+    <dt>Engine</dt><dd>nemo_asr <code>nemo_asr</code></dd>
+    <dt>Languages</dt><dd>ar</dd>
+    <dt>Size · <bdi lang="ar">الحجم</bdi></dt><dd>460 MB</dd>
+    <dt>License · <bdi lang="ar">الترخيص</bdi></dt><dd>CC-BY-4.0</dd>
+    <dt>Source</dt><dd><a href="https://huggingface.co/NAMAA-Space/EgypTalk-ASR-v2">NAMAA-Space/EgypTalk-ASR-v2</a> @ <code>bbbbbbb</code></dd>
+    <dt>Speed</dt><dd>not measured yet</dd>
+  </dl>
+  <pre><code>uv tool install &quot;rawi-speech[nemo] @ git+https://github.com/OmarSalah26/RAWI&quot;
+rawi pull egytalk-asr</code></pre>
+</article>
 <article class="card" data-task="stt" data-engine="qwen3_asr" id="qwen3-asr">
   <header>
     <h2><a href="#qwen3-asr">qwen3-asr</a></h2>
@@ -620,6 +642,26 @@ rawi pull cohere-ar</code></pre>
   </dl>
   <pre><code>uv tool install &quot;rawi-speech[qwen] @ git+https://github.com/OmarSalah26/RAWI&quot;
 rawi pull qwen3-asr</code></pre>
+</article>
+<article class="card" data-task="stt" data-engine="qwen_asr_pkg" id="qwencleo-asr">
+  <header>
+    <h2><a href="#qwencleo-asr">qwencleo-asr</a></h2>
+    <div class="badges"><span class="badge stt">Speech to text</span><span class="badge extra">rawi[qwencleo]</span></div>
+  </header>
+  <p class="desc">QwenCleo-ASR: Egyptian Arabic and Arabic-English code-switching; keeps English words in Latin script. Needs rawi[qwencleo].</p>
+  <p class="desc" lang="ar" dir="rtl">QwenCleo: نموذج للهجة المصرية والكلام المختلط عربي/إنجليزي، يكتب الكلمات الإنجليزية بحروف لاتينية</p>
+  <div class="chips"><span class="chip">Egyptian · <bdi lang="ar">المصرية</bdi></span></div>
+  <dl>
+    <dt>Task · <bdi lang="ar">المهمة</bdi></dt><dd>Speech to text · <bdi lang="ar">تحويل الكلام إلى نص</bdi></dd>
+    <dt>Engine</dt><dd>qwen_asr_pkg <code>qwen_asr_pkg</code></dd>
+    <dt>Languages</dt><dd>ar, en</dd>
+    <dt>Size · <bdi lang="ar">الحجم</bdi></dt><dd>4.1 GB</dd>
+    <dt>License · <bdi lang="ar">الترخيص</bdi></dt><dd>Apache-2.0</dd>
+    <dt>Source</dt><dd><a href="https://huggingface.co/mohammedaly22/QwenCleo-ASR">mohammedaly22/QwenCleo-ASR</a> @ <code>aaaaaaa</code></dd>
+    <dt>Speed</dt><dd>not measured yet</dd>
+  </dl>
+  <pre><code>uv tool install &quot;rawi-speech[qwencleo] @ git+https://github.com/OmarSalah26/RAWI&quot;
+rawi pull qwencleo-asr</code></pre>
 </article>
 <article class="card" data-task="stt" data-engine="sirocco_asr" id="sirocco-asr">
   <header>
@@ -737,8 +779,8 @@ rawi pull sirocco-asr</code></pre>
   <pre><code>rawi pull whisper-turbo</code></pre>
 </article>
 </div>
-<p class="hub-footer">35 models · generated from
-<a href="https://github.com/OmarSalah26/RAWI/blob/main/src/rawi/registry/models.yaml">models.yaml</a> by Rawi 0.0.1 ·
+<p class="hub-footer">37 models · generated from
+<a href="https://github.com/OmarSalah26/RAWI/blob/main/src/rawi/registry/models.yaml">models.yaml</a> by Rawi 0.1.0 ·
 <a href="../../models.json">models.json</a> · <a href="../contributing/adding-a-model/">Add a model</a><br>
 Audio generated by text-to-speech models is synthetic; tell your listeners.</p>
 </div>

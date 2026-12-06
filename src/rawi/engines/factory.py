@@ -26,6 +26,8 @@ ENGINES: dict[str, str] = {
     "cohere_asr": "rawi.engines.stt.cohere:CohereAsrEngine",
     "qwen3_asr": "rawi.engines.stt.qwen3:Qwen3AsrEngine",
     "sirocco_asr": "rawi.engines.stt.sirocco:SiroccoAsrEngine",
+    "qwen_asr_pkg": "rawi.engines.stt.qwen_asr_pkg:QwenAsrPackageEngine",
+    "nemo_asr": "rawi.engines.stt.nemo_asr:NemoAsrEngine",
 }
 
 

@@ -130,6 +130,8 @@ need an extra set of dependencies that includes PyTorch (roughly 1 to 3 GB each)
 | --- | --- | --- |
 | `qwen` | `qwen3-asr` | `uv tool install --force "rawi-speech[qwen] @ git+https://github.com/OmarSalah26/RAWI"` |
 | `sirocco` | `sirocco-asr` (non-commercial) | `uv tool install --force "rawi-speech[sirocco] @ git+https://github.com/OmarSalah26/RAWI"` |
+| `qwencleo` | `qwencleo-asr` (pins transformers 4.57, so not with `qwen`, `cohere`, `sirocco`, `omnivoice`, `mlx`) | `uv tool install --force "rawi-speech[qwencleo] @ git+https://github.com/OmarSalah26/RAWI"` |
+| `nemo` | `egytalk-asr` (NVIDIA NeMo; not with `mlx`) | `uv tool install --force "rawi-speech[nemo] @ git+https://github.com/OmarSalah26/RAWI"` |
 | `cohere` | `cohere-ar` (gated, also needs `HF_TOKEN`) | `uv tool install --force "rawi-speech[cohere] @ git+https://github.com/OmarSalah26/RAWI"` |
 | `f5` | `silma-tts`, `habibi-msa`, `habibi-egy`, `habibi-irq`, `habibi-mar`, `habibi-alg`, and the non-commercial `habibi`, `habibi-sau`, `habibi-uae`, `arabic-f5` | `uv tool install --force "rawi-speech[f5] @ git+https://github.com/OmarSalah26/RAWI"` |
 | `kokoro` | `nabra` (bundles espeak-ng, GPL-3.0) | `uv tool install --force "rawi-speech[kokoro] @ git+https://github.com/OmarSalah26/RAWI"` |
