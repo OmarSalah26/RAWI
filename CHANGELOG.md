@@ -5,6 +5,18 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Packaging for PyPI
+- Version 0.1.0, ready for the first PyPI release. The version now lives only in
+  `src/rawi/__init__.py`; `pyproject.toml` reads it from there.
+- New workflow `.github/workflows/publish.yml`: a `v*` tag builds and uploads to PyPI with
+  Trusted Publishing (no tokens); running it by hand uploads to TestPyPI. It refuses a tag that
+  doesn't match `__version__`.
+- New `docs/RELEASING.md`: one-time PyPI setup, practice run, release steps, troubleshooting.
+- The sdist now holds only code, tests and the files PyPI shows (no lock file, website, hub or
+  local audio). Added project links (docs, changelog, issues) and classifiers.
+- README links and the poster use full URLs, so they also work on the PyPI page.
+- `.gitignore`: removed leftover merge-conflict markers.
+
 ### README
 - New poster banner (`docs/assets/rawi-poster.svg`) in the docs-site palette, with badges and
   quick links.

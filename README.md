@@ -1,15 +1,15 @@
 <div align="center">
 
-<img src="docs/assets/rawi-poster.svg" alt="Rawi (راوي): Arabic speech models running on your own machine. Text-to-speech and speech-to-text with an OpenAI-compatible API." width="100%">
+<img src="https://raw.githubusercontent.com/OmarSalah26/RAWI/main/docs/assets/rawi-poster.svg" alt="Rawi (راوي): Arabic speech models running on your own machine. Text-to-speech and speech-to-text with an OpenAI-compatible API." width="100%">
 
 <br>
 
 [![CI](https://github.com/OmarSalah26/RAWI/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/OmarSalah26/RAWI/actions/workflows/ci.yml)
-[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-a8784f?style=flat)](LICENSE)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-a8784f?style=flat)](https://github.com/OmarSalah26/RAWI/blob/main/LICENSE)
 [![Python 3.11](https://img.shields.io/badge/python-3.11-3a3a3c?style=flat&logo=python&logoColor=white)](https://www.python.org/)
-[![Platforms](https://img.shields.io/badge/macOS%20%C2%B7%20Linux%20%C2%B7%20Windows%20%C2%B7%20Docker-3a3a3c?style=flat)](docs/INSTALL.md)
-[![OpenAI-compatible](https://img.shields.io/badge/API-OpenAI--compatible-a8784f?style=flat)](docs/API.md)
-[![Status](https://img.shields.io/badge/status-v0.0.1%20pre--release-87847f?style=flat)](CHANGELOG.md)
+[![Platforms](https://img.shields.io/badge/macOS%20%C2%B7%20Linux%20%C2%B7%20Windows%20%C2%B7%20Docker-3a3a3c?style=flat)](https://github.com/OmarSalah26/RAWI/blob/main/docs/INSTALL.md)
+[![OpenAI-compatible](https://img.shields.io/badge/API-OpenAI--compatible-a8784f?style=flat)](https://github.com/OmarSalah26/RAWI/blob/main/docs/API.md)
+[![Status](https://img.shields.io/badge/status-v0.1.0%20pre--release-87847f?style=flat)](https://github.com/OmarSalah26/RAWI/blob/main/CHANGELOG.md)
 
 **[Installation](#installation)** · **[Quick start](#quick-start)** · **[Models](#models)** · **[API](#use-it-from-your-apps)** · **[Docs](https://omarsalah26.github.io/RAWI/docs/)** · **[Model hub](https://omarsalah26.github.io/RAWI/docs/hub/)** · **[العربية](#راوي-بالعربية)**
 
@@ -97,7 +97,7 @@ same weights tomorrow as today.
 ## Installation
 
 > [!IMPORTANT]
-> Rawi is a **v0.0.1 pre-release** and isn't on PyPI yet, so you install it straight from
+> Rawi is a **v0.1.0 pre-release** and isn't on PyPI yet, so you install it straight from
 > GitHub. The CLI and the OpenAI-compatible API work today; options may still grow.
 
 ### Requirements
@@ -239,7 +239,7 @@ rm -rf ~/.rawi                                                             # als
 On Windows, delete the models with `Remove-Item -Recurse -Force $HOME\.rawi` in PowerShell.
 
 More options (Docker images, GPU notes, every environment variable) are in
-[docs/INSTALL.md](docs/INSTALL.md).
+[docs/INSTALL.md](https://github.com/OmarSalah26/RAWI/blob/main/docs/INSTALL.md).
 
 ## Quick start
 
@@ -318,9 +318,9 @@ If you skip `rawi pull`, `rawi run` offers to download the model (`-y` says yes)
 | `sirocco-asr` | 4.3 GB | Top of the Open Universal Arabic ASR Leaderboard (MSA and dialects, punctuated). **Non-commercial** | `sirocco` |
 | `cohere-ar` | 4.1 GB | Best Arabic and dialect accuracy; gated | `cohere` |
 
-Licenses and sources are in [NOTICE](NOTICE), and `rawi show <model>` prints each model's
+Licenses and sources are in [NOTICE](https://github.com/OmarSalah26/RAWI/blob/main/NOTICE), and `rawi show <model>` prints each model's
 license. Browse the models on the [model hub](https://omarsalah26.github.io/RAWI/docs/hub/) or
-add your own with [docs/MODELS.md](docs/MODELS.md).
+add your own with [docs/MODELS.md](https://github.com/OmarSalah26/RAWI/blob/main/docs/MODELS.md).
 
 ## Use it from your apps
 
@@ -354,7 +354,7 @@ curl http://127.0.0.1:11435/v1/audio/transcriptions -F file=@salam.wav -F model=
 | `RAWI_API_KEY` | *(unset)* | Require `Authorization: Bearer <key>` |
 
 The full API, with streaming, errors and the `/api` management routes, is in
-[docs/API.md](docs/API.md).
+[docs/API.md](https://github.com/OmarSalah26/RAWI/blob/main/docs/API.md).
 
 <details>
 <summary><b>Open WebUI setup</b></summary>
@@ -378,7 +378,7 @@ docker compose -f docker/docker-compose.yml --profile webui up -d
 ```
 
 Images `ghcr.io/omarsalah26/rawi:latest` and `:cohere` are published for `linux/amd64` and
-`linux/arm64` when a release is tagged. Details in [docs/INSTALL.md](docs/INSTALL.md#docker).
+`linux/arm64` when a release is tagged. Details in [docs/INSTALL.md](https://github.com/OmarSalah26/RAWI/blob/main/docs/INSTALL.md#docker).
 
 ## How it works
 
@@ -394,18 +394,18 @@ flowchart LR
 
 Arabic text is normalized, numbers spelled out and tashkeel added before synthesis; long text
 is split into sentences, and with `"stream": true` each piece is sent as soon as it's ready. See
-[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the details.
+[docs/ARCHITECTURE.md](https://github.com/OmarSalah26/RAWI/blob/main/docs/ARCHITECTURE.md) for the details.
 
 ## Documentation
 
 | | |
 | --- | --- |
 | 📚 [Documentation website](https://omarsalah26.github.io/RAWI/docs/) | Full guides and reference (source in `website/`) |
-| 🧰 [docs/INSTALL.md](docs/INSTALL.md) | macOS, Linux, Docker, extras |
-| 🔌 [docs/API.md](docs/API.md) | HTTP API: every route, field and error code |
-| ➕ [docs/MODELS.md](docs/MODELS.md) | Adding a model |
-| 🏗️ [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | How Rawi is built |
-| 📝 [CHANGELOG.md](CHANGELOG.md) | What changed |
+| 🧰 [docs/INSTALL.md](https://github.com/OmarSalah26/RAWI/blob/main/docs/INSTALL.md) | macOS, Linux, Docker, extras |
+| 🔌 [docs/API.md](https://github.com/OmarSalah26/RAWI/blob/main/docs/API.md) | HTTP API: every route, field and error code |
+| ➕ [docs/MODELS.md](https://github.com/OmarSalah26/RAWI/blob/main/docs/MODELS.md) | Adding a model |
+| 🏗️ [docs/ARCHITECTURE.md](https://github.com/OmarSalah26/RAWI/blob/main/docs/ARCHITECTURE.md) | How Rawi is built |
+| 📝 [CHANGELOG.md](https://github.com/OmarSalah26/RAWI/blob/main/CHANGELOG.md) | What changed |
 
 ## Development
 
@@ -426,8 +426,8 @@ they hear was generated, and don't use it to impersonate anyone. API responses c
 
 ## License
 
-Apache-2.0. See [LICENSE](LICENSE). Model weights are downloaded from their publishers and keep
-their own licenses; see [NOTICE](NOTICE) for model and code attributions.
+Apache-2.0. See [LICENSE](https://github.com/OmarSalah26/RAWI/blob/main/LICENSE). Model weights are downloaded from their publishers and keep
+their own licenses; see [NOTICE](https://github.com/OmarSalah26/RAWI/blob/main/NOTICE) for model and code attributions.
 
 ---
 
@@ -440,7 +440,7 @@ their own licenses; see [NOTICE](NOTICE) for model and code attributions.
 أو شغّل خادمًا متوافقًا مع واجهة OpenAI بالأمر `rawi serve` لتستخدمه تطبيقات مثل Open WebUI.
 كل شيء يعمل محليًا ولا يغادر أي نص أو صوت جهازك.
 
-> **الحالة:** إصدار تجريبي مبكر (0.0.1)، غير منشور على PyPI بعد، لذا يُثبَّت من GitHub.
+> **الحالة:** إصدار تجريبي مبكر (0.1.0)، غير منشور على PyPI بعد، لذا يُثبَّت من GitHub.
 
 ### التثبيت
 
