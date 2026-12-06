@@ -5,10 +5,10 @@ Docker runs.
 Models are not bundled: `rawi pull` downloads them on demand into `~/.rawi` (change this with
 [`RAWI_HOME`](../reference/configuration.md)).
 
-!!! info "Not on PyPI yet"
-    Rawi is in early development and not yet published to PyPI, so these instructions install it
-    straight from GitHub. Once it is published, `uv tool install rawi-speech` (or `pipx install rawi-speech`)
-    will be enough.
+!!! info "On PyPI as `rawi-speech`"
+    Rawi 0.1.0 is on PyPI as [`rawi-speech`](https://pypi.org/project/rawi-speech/): see
+    [pip, a virtual environment and requirements.txt](#pip-a-virtual-environment-and-requirementstxt).
+    The uv and pipx commands below install the latest `main` from GitHub.
 
 ## Requirements
 
@@ -119,6 +119,66 @@ docker exec rawi rawi pull tiny-voca-ar
 Prebuilt images (`ghcr.io/omarsalah26/rawi:latest` and `:cohere`) are published when a release
 is tagged. See the [Docker guide](../guides/docker.md) for Compose, Open WebUI, and the Cohere
 image.
+
+## pip, a virtual environment and requirements.txt
+
+Plain Python, no extra tools. Rawi goes into a **virtual environment** (a private folder of Python
+packages, so nothing touches your system Python), and the version is written in a
+**`requirements.txt`** file, so you can reinstall or share the same setup later. You need
+**Python 3.11** ([python.org/downloads](https://www.python.org/downloads/)).
+
+**1. Make a folder and go into it**
+
+```bash
+mkdir rawi-app
+cd rawi-app
+```
+
+**2. Create the virtual environment** (once)
+
+| macOS / Linux | Windows (PowerShell) |
+| --- | --- |
+| `python3.11 -m venv .venv` | `py -3.11 -m venv .venv` |
+
+**3. Activate it** (in every new terminal)
+
+| macOS / Linux | Windows (PowerShell) | Windows (Command Prompt) |
+| --- | --- | --- |
+| `source .venv/bin/activate` | `.venv\Scripts\Activate.ps1` | `.venv\Scripts\activate.bat` |
+
+Your prompt now starts with `(.venv)`. If PowerShell refuses to run the script, run
+`Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once and try again.
+
+**4. Create `requirements.txt`** with this line:
+
+```text
+rawi-speech==0.1.0
+```
+
+From the terminal: `echo "rawi-speech==0.1.0" > requirements.txt` (macOS / Linux) or
+`Set-Content requirements.txt "rawi-speech==0.1.0"` (PowerShell).
+
+**5. Install**
+
+```bash
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+**6. Check it and try a model**
+
+```bash
+rawi version
+rawi pull tiny-voca-ar
+rawi run tiny-voca-ar "مرحبًا بكم في راوي" -o hello.wav
+```
+
+| To | Do this |
+| --- | --- |
+| Add an extra | Write it in brackets, `rawi-speech[qwen]==0.1.0` (several: `rawi-speech[qwen,f5]==0.1.0`), and run `pip install -r requirements.txt` again. `qwencleo` and `nemo` come with the next release. |
+| Update | Change the version in `requirements.txt` and run `pip install -r requirements.txt` |
+| Leave the environment | `deactivate` |
+| Uninstall | Delete the `.venv` folder (models stay in `~/.rawi`) |
 
 ## Optional extras
 

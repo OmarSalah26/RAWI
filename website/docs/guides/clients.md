@@ -112,7 +112,7 @@ curl http://127.0.0.1:11435/v1/models -H "Authorization: Bearer $RAWI_API_KEY"
 
 Any app with an "OpenAI-compatible" speech setting works the same way: base URL
 `http://<host>:11435/v1`, any key, and a Rawi model name. See [Open WebUI](open-webui.md) for a
-step-by-step example.
+step-by-step example, and [LiveKit voice agent](livekit.md) for a real-time voice agent.
 
 ## Differences from OpenAI
 

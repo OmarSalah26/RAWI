@@ -93,6 +93,7 @@ nav:
       - Docker: guides/docker.md
       - Open WebUI: guides/open-webui.md
       - OpenAI SDKs and other clients: guides/clients.md
+      - LiveKit voice agent: guides/livekit.md
   - Reference:
       - CLI: reference/cli.md
       - HTTP API: reference/api.md
