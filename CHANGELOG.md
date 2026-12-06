@@ -5,6 +5,15 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Docs: shorter README
+- README cut from 796 to 266 lines. It keeps the essentials: why Rawi, install (pip with a venv
+  and requirements.txt, or uv), the extras table, quick start, 8 highlighted models, the OpenAI
+  SDK and LiveKit snippets, Docker, development, the synthetic-voice note and a short Arabic
+  section. Details now live on the documentation website and are linked.
+- Website: new guide `guides/livekit.md` (complete agent and tips), and a "pip, a virtual
+  environment and requirements.txt" section on the installation page, which also now says
+  Rawi is on PyPI. Model count corrected to 37 (27 TTS, 10 STT).
+
 ### Docs: LiveKit voice agent
 - README, "Use it from your apps": new "LiveKit voice agent" part. It shows Rawi as the `stt`
   (`whisper-turbo`) and `tts` (`tiny-voca-ar`, raw `pcm`) of LiveKit Agents' OpenAI plugin, a
