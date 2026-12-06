@@ -97,8 +97,15 @@ same weights tomorrow as today.
 ## Installation
 
 > [!IMPORTANT]
-> Rawi is a **v0.1.0 pre-release** and isn't on PyPI yet, so you install it straight from
-> GitHub. The CLI and the OpenAI-compatible API work today; options may still grow.
+> Rawi is a **v0.1.0 pre-release**, published on PyPI as
+> **[`rawi-speech`](https://pypi.org/project/rawi-speech/)**. The CLI and the OpenAI-compatible
+> API work today; options may still grow.
+
+There are two ways to install it:
+
+- **uv** (Steps 1–4 below): one command installs the `rawi` CLI from the latest `main` on GitHub.
+- **pip with a virtual environment and a `requirements.txt` file**: plain Python, no extra
+  tools. See [Install with pip, a venv and requirements.txt](#install-with-pip-a-venv-and-requirementstxt).
 
 ### Requirements
 
@@ -189,6 +196,99 @@ Linux open `hello.wav` in any player. That's it: continue with the [Quick start]
 > On Windows, [WSL 2](https://learn.microsoft.com/windows/wsl/install) with the Linux steps, or
 > [Docker Desktop](#docker), work too. In PowerShell, call `curl.exe` rather than `curl`, which
 > is an alias for `Invoke-WebRequest`.
+
+### Install with pip, a venv and requirements.txt
+
+Use this if you prefer plain `pip`. Rawi goes into a **virtual environment** (a private folder
+of Python packages, so nothing touches your system Python), and the version you want is written
+in a **`requirements.txt`** file, so you can reinstall or share the exact same setup later.
+
+You need **Python 3.11** ([python.org/downloads](https://www.python.org/downloads/)) and,
+optionally, ffmpeg (see [Step 1](#step-1-install-uv-and-ffmpeg); you can skip uv).
+
+**1. Make a folder for Rawi and open a terminal in it**
+
+```bash
+mkdir rawi-app
+cd rawi-app
+```
+
+**2. Create the virtual environment**
+
+| macOS / Linux | Windows (PowerShell) |
+| --- | --- |
+| `python3.11 -m venv .venv` | `py -3.11 -m venv .venv` |
+
+This creates a `.venv` folder inside `rawi-app`. You only do this once.
+
+**3. Activate it**
+
+| macOS / Linux | Windows (PowerShell) | Windows (Command Prompt) |
+| --- | --- | --- |
+| `source .venv/bin/activate` | `.venv\Scripts\Activate.ps1` | `.venv\Scripts\activate.bat` |
+
+Your prompt now starts with `(.venv)`. **Activate again every time you open a new terminal**
+before using `rawi`. If PowerShell refuses to run the script, run
+`Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once and try again.
+
+**4. Create `requirements.txt`**
+
+Make a file named `requirements.txt` in the `rawi-app` folder with this line:
+
+```text
+rawi-speech==0.1.0
+```
+
+Or create it from the terminal:
+
+| macOS / Linux | Windows (PowerShell) |
+| --- | --- |
+| `echo "rawi-speech==0.1.0" > requirements.txt` | `Set-Content requirements.txt "rawi-speech==0.1.0"` |
+
+On PyPI the package is called `rawi-speech`; the command it installs is still `rawi`.
+
+**5. Install**
+
+```bash
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+**6. Check it and try a model**
+
+```bash
+rawi version
+rawi pull tiny-voca-ar
+rawi run tiny-voca-ar "مرحبًا بكم في راوي" -o hello.wav
+```
+
+<details>
+<summary><b>Heavier models (extras) with pip</b></summary>
+
+Put the extra's name in square brackets in `requirements.txt`, then run
+`pip install -r requirements.txt` again. For example, for `qwen3-asr`:
+
+```text
+rawi-speech[qwen]==0.1.0
+```
+
+Several extras go in one pair of brackets, separated by commas: `rawi-speech[qwen,f5]==0.1.0`.
+The extras are listed under [Optional extras for heavier models](#optional-extras-for-heavier-models);
+`chatterbox` must be the only extra in its environment. The `qwencleo` and `nemo` extras are
+newer than 0.1.0 and arrive with the next release.
+
+</details>
+
+<details>
+<summary><b>Update, leave or uninstall</b></summary>
+
+| To | Do this |
+| --- | --- |
+| Update | Change the version in `requirements.txt` (for example `rawi-speech==0.1.1`) and run `pip install -r requirements.txt` |
+| Leave the environment | `deactivate` |
+| Uninstall | Delete the `.venv` folder (models stay in `~/.rawi`; delete that too to free the space) |
+
+</details>
 
 ### Optional extras for heavier models
 
@@ -451,7 +551,7 @@ their own licenses; see [NOTICE](https://github.com/OmarSalah26/RAWI/blob/main/N
 أو شغّل خادمًا متوافقًا مع واجهة OpenAI بالأمر `rawi serve` لتستخدمه تطبيقات مثل Open WebUI.
 كل شيء يعمل محليًا ولا يغادر أي نص أو صوت جهازك.
 
-> **الحالة:** إصدار تجريبي مبكر (0.1.0)، غير منشور على PyPI بعد، لذا يُثبَّت من GitHub.
+> **الحالة:** إصدار تجريبي مبكر (0.1.0)، منشور على PyPI باسم `rawi-speech`.
 
 ### التثبيت
 
@@ -502,6 +602,51 @@ rawi serve
 النماذج الأثقل تحتاج إلى إضافة (extra)، مثل:
 `uv tool install --force "rawi-speech[qwen] @ git+https://github.com/OmarSalah26/RAWI"`.
 القائمة الكاملة في قسم [Installation](#installation).
+
+### التثبيت باستخدام pip وبيئة افتراضية (venv) وملف requirements.txt
+
+تحتاج إلى **Python 3.11**. نفّذ الخطوات التالية بالترتيب:
+
+**1. أنشئ مجلدًا وادخل إليه**
+
+```bash
+mkdir rawi-app
+cd rawi-app
+```
+
+**2. أنشئ البيئة الافتراضية** (مرة واحدة فقط)
+
+- على macOS و Linux: `python3.11 -m venv .venv`
+- على Windows: `py -3.11 -m venv .venv`
+
+**3. فعّل البيئة** (في كل مرة تفتح فيها طرفية جديدة)
+
+- على macOS و Linux: `source .venv/bin/activate`
+- على Windows (PowerShell): `.venv\Scripts\Activate.ps1`
+
+**4. أنشئ ملفًا باسم `requirements.txt`** يحتوي على هذا السطر:
+
+```text
+rawi-speech==0.1.0
+```
+
+**5. ثبّت راوي**
+
+```bash
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+**6. تحقّق وجرّب**
+
+```bash
+rawi version
+rawi pull tiny-voca-ar
+rawi run tiny-voca-ar "مرحبًا بكم في راوي" -o hello.wav
+```
+
+للنماذج الأثقل اكتب اسم الإضافة بين قوسين في الملف، مثل `rawi-speech[qwen]==0.1.0`، ثم أعد تنفيذ
+`pip install -r requirements.txt`. للخروج من البيئة: `deactivate`.
 
 ### النماذج
 
