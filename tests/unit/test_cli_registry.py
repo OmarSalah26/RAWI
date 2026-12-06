@@ -68,7 +68,7 @@ def test_unknown_model_error_has_fix() -> None:
     r = runner.invoke(app, ["pull", "tiny-voca"])
     assert r.exit_code == 1
     assert "Did you mean: tiny-voca-ar," in r.output
-    assert "rawi models available" in r.output
+    assert "rawi models" in r.output
 
 
 def test_rm_not_pulled() -> None:
@@ -188,3 +188,32 @@ def test_pull_model_without_extra_skips_the_check(
     r = runner.invoke(app, ["pull", "tiny-voca-ar"])
     assert r.exit_code == 0, r.output
     assert "optional" not in r.output and fake_extras == []
+
+
+def test_bare_models_lists_the_library() -> None:
+    r = runner.invoke(app, ["models"])
+    assert r.exit_code == 0, r.output
+    assert "tiny-voca-ar" in r.output and "whisper-turbo" in r.output
+    assert "rawi pull <name>" in r.output and "rawi list" in r.output
+
+
+def test_models_task_filter() -> None:
+    r = runner.invoke(app, ["models", "--task", "stt"])
+    assert r.exit_code == 0, r.output
+    assert "whisper-turbo" in r.output and "tiny-voca-ar " not in r.output
+    r = runner.invoke(app, ["models", "available", "-t", "tts"])
+    assert r.exit_code == 0 and "tiny-voca-ar" in r.output and "whisper-turbo" not in r.output
+
+
+def test_unknown_task_has_fix() -> None:
+    r = runner.invoke(app, ["models", "--task", "music"])
+    assert r.exit_code == 1
+    assert "--task tts or --task stt" in r.output
+
+
+def test_list_task_filter_and_hints(fake_pull: list[str]) -> None:
+    runner.invoke(app, ["pull", "tiny-voca-ar"])
+    r = runner.invoke(app, ["list", "--task", "tts"])
+    assert "tiny-voca-ar" in r.output and "rawi models" in r.output
+    r = runner.invoke(app, ["list", "--task", "stt"])
+    assert "No STT models downloaded yet." in r.output and "rawi models" in r.output

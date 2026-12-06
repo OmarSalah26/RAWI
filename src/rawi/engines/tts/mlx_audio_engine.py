@@ -67,7 +67,7 @@ class MLXAudioEngine(TorchTTSEngine):
             raise RawiError(
                 f"{self.spec.name} runs only on a Mac with Apple Silicon (M1 or newer), "
                 "through mlx-audio.",
-                fix="rawi models available  (pick a model that runs on this machine)",
+                fix="rawi models  (pick a model that runs on this machine)",
             )
         super().load()
 

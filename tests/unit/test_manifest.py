@@ -102,7 +102,7 @@ def test_unknown_name_suggests_close_matches() -> None:
     with pytest.raises(ModelNotFoundError) as info:
         Registry.load().get("whisper-trbo")
     assert "whisper-turbo" in info.value.suggestions
-    assert info.value.fix == "rawi models available"
+    assert info.value.fix == "rawi models"
 
 
 def test_local_manifest_overrides_and_extends(tmp_path: Path) -> None:

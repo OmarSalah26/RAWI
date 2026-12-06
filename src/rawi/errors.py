@@ -44,7 +44,7 @@ class ModelNotFoundError(RawiError):
         hint = f" Did you mean: {', '.join(suggestions)}?" if suggestions else ""
         super().__init__(
             f"Unknown model '{name}'.{hint}",
-            fix="rawi models available",
+            fix="rawi models",
         )
         self.name = name
         self.suggestions = suggestions or []
@@ -159,7 +159,7 @@ class EngineUnavailableError(RawiError):
     def __init__(self, engine: str, reason: str) -> None:
         super().__init__(
             f"Engine '{engine}' is unavailable: {reason}.",
-            fix="pip install --upgrade rawi-speech  (or pick another model: rawi models available)",
+            fix="pip install --upgrade rawi-speech  (or pick another model: rawi models)",
         )
         self.engine = engine
 

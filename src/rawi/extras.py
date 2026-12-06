@@ -60,7 +60,7 @@ def extra_requirements(extra: str) -> list[str]:
         raise InstallError(
             f"The '{extra}' dependencies are not available on this platform "
             f"({sys.platform}, Python {sys.version_info.major}.{sys.version_info.minor}).",
-            fix="Pick another model: rawi models available",
+            fix="Pick another model: rawi models",
         )
     return found
 
