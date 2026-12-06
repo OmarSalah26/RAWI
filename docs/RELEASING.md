@@ -87,7 +87,7 @@ uvx twine check --strict dist/*  # must say PASSED for both
 ## After the first release
 
 Replace the `"rawi-speech @ git+https://github.com/OmarSalah26/RAWI"` install commands in `README.md`,
-`docs/INSTALL.md` and the documentation website with plain `rawi` (for example
+`docs/INSTALL.md` and the documentation website (OmarSalah26/RAWI-docs) with plain `rawi` (for example
 `pip install rawi-speech`, `uv tool install rawi-speech`, `pip install "rawi-speech[qwen]"`), and remove the
 "not on PyPI yet" notes.
 
