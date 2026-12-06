@@ -69,7 +69,7 @@ def _size(mb: int | None) -> str:
 def _install(spec: ModelSpec) -> str:
     lines = []
     if spec.requires_extra:
-        lines.append(f'uv tool install "rawi-speech[{spec.requires_extra}]"')
+        lines.append(f'uv tool install "rawi-speech[{spec.requires_extra}] @ git+{REPO_URL}"')
     if spec.gated:
         lines.append("export HF_TOKEN=hf_...   # after accepting the model terms")
     lines.append(f"rawi pull {spec.name}")

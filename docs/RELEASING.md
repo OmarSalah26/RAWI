@@ -84,11 +84,12 @@ uvx twine check --strict dist/*  # must say PASSED for both
    images (`docker.yml`).
 6. A minute later: <https://pypi.org/project/rawi-speech/>, and `pip install rawi-speech` works everywhere.
 
-## After a release
+## After the first release
 
-The install docs already point at PyPI (`uv tool install rawi-speech`, `pip install rawi-speech`),
-so a new release needs no doc changes: `uv tool upgrade rawi-speech` picks it up. Check the new
-version at <https://pypi.org/project/rawi-speech/>.
+Replace the `"rawi-speech @ git+https://github.com/OmarSalah26/RAWI"` install commands in `README.md`,
+`docs/INSTALL.md` and the documentation website with plain `rawi` (for example
+`pip install rawi-speech`, `uv tool install rawi-speech`, `pip install "rawi-speech[qwen]"`), and remove the
+"not on PyPI yet" notes.
 
 ## Troubleshooting
 

@@ -20,7 +20,7 @@ text-to-speech and speech-to-text, with an OpenAI-compatible API, so apps like O
 OpenAI SDKs work unchanged. No audio leaves your computer.
 
 ```bash
-uv tool install rawi-speech
+uv tool install "rawi-speech @ git+https://github.com/OmarSalah26/RAWI"
 rawi pull tiny-voca-ar
 rawi run tiny-voca-ar "مرحبًا بكم في راوي" -o hello.wav
 rawi serve        # OpenAI base URL: http://127.0.0.1:11435/v1
