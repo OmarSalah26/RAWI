@@ -25,6 +25,19 @@ def test_help_lists_version_command() -> None:
     assert "version" in result.output
 
 
+def test_bare_rawi_prints_banner_and_help() -> None:
+    result = runner.invoke(app, [])
+    assert result.exit_code == 0
+    assert "|_| \\_\\" in result.output  # the R of the logo
+    assert __version__ in result.output
+    assert "pull" in result.output and "serve" in result.output
+
+
+def test_help_has_no_banner() -> None:
+    result = runner.invoke(app, ["--help"])
+    assert "|_| \\_\\" not in result.output
+
+
 def test_help_imports_no_heavy_libraries() -> None:
     code = (
         "import sys\n"

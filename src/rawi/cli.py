@@ -26,7 +26,6 @@ if TYPE_CHECKING:
 app = typer.Typer(
     name="rawi",
     help="Rawi (راوي): run Arabic speech models locally. TTS + STT with an OpenAI-compatible API.",
-    no_args_is_help=True,
     add_completion=False,
 )
 models_app = typer.Typer(help="Browse the model library.", no_args_is_help=True)
@@ -148,9 +147,15 @@ def _ensure_extra(spec: Any, yes: bool) -> None:
     con.print(f"[green]✓[/] Installed the '{extra}' dependencies.")
 
 
-@app.callback()
-def main() -> None:
+@app.callback(invoke_without_command=True)
+def main(ctx: typer.Context) -> None:
     """Rawi (راوي): run Arabic speech models locally."""
+    if ctx.invoked_subcommand is None:
+        from rawi.banner import print_banner
+
+        print_banner()
+        typer.echo(ctx.get_help())
+        raise typer.Exit(0)
 
 
 @app.command()

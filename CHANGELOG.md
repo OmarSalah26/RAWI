@@ -5,6 +5,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### CLI banner
+- Running `rawi` with no command now prints a RAWI ASCII logo between dashed rules, the
+  version and a short getting-started line, then the help (new `rawi/banner.py`, no new
+  dependency). `rawi --help` and every other command are unchanged.
+
 ### Install missing extras from the CLI
 - `rawi pull <model>` (and `rawi run` when it runs the model in-process) now notices when the
   model needs an extra that isn't installed, or is installed in a version that's too old. It
