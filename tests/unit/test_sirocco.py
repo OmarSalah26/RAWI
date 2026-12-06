@@ -36,7 +36,7 @@ def test_missing_extra(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(sirocco, "extra_installed", lambda extra: False)
     with pytest.raises(MissingExtraError) as info:
         SiroccoAsrEngine(SPEC, tmp_path).load()
-    assert info.value.fix == 'pip install "rawi[sirocco]"'
+    assert info.value.fix == 'pip install "rawi-speech[sirocco]"'
 
 
 def test_old_transformers_counts_as_missing_extra(

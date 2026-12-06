@@ -78,7 +78,7 @@ def stt(store: Store) -> Iterator[STTEngine]:
 def test_round_trip(name: str, store: Store, request: pytest.FixtureRequest) -> None:
     spec = Registry.load().get(name)
     if spec.requires_extra and not extra_installed(spec.requires_extra):
-        pytest.skip(f'needs pip install "rawi[{spec.requires_extra}]"')
+        pytest.skip(f'needs pip install "rawi-speech[{spec.requires_extra}]"')
     stt: STTEngine = request.getfixturevalue("stt")  # pulled only when a model runs
     local = store.pull(spec)
     tts = create_engine(local.spec, local.path, "cpu")

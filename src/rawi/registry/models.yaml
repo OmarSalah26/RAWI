@@ -135,7 +135,7 @@ models:
     description_en: "MSA with English words mixed in (code-switching), male and female voices."
 
   # ---- From the Arabic TTS Arena (huggingface.co/spaces/Navid-AI/Arabic-TTS-Arena, 2026-12-04) ----
-  # PyTorch engines behind optional extras. Each model needs its extra: pip install "rawi[<extra>]".
+  # PyTorch engines behind optional extras. Each model needs its extra: pip install "rawi-speech[<extra>]".
 
   # Arena rank 13 (Chatterbox Multilingual V3). Built-in voice; 23 languages.
   - name: chatterbox-ar

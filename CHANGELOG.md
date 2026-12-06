@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 ## [Unreleased]
 
 ### Packaging for PyPI
+- The PyPI package is named **`rawi-speech`** (`rawi` was not available on PyPI). Only install
+  commands change (`pip install rawi-speech`, `"rawi-speech[qwen]"`, `"rawi-speech @ git+..."`),
+  including the fix commands in error messages. The project, the `rawi` command and
+  `import rawi` keep the name Rawi.
 - Version 0.1.0, ready for the first PyPI release. The version now lives only in
   `src/rawi/__init__.py`; `pyproject.toml` reads it from there.
 - New workflow `.github/workflows/publish.yml`: a `v*` tag builds and uploads to PyPI with

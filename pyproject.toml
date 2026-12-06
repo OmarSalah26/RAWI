@@ -1,5 +1,7 @@
 [project]
-name = "rawi"
+# PyPI name (the name "rawi" was not available on PyPI). Only `pip install` uses it: the
+# project, the `rawi` command and `import rawi` keep the name Rawi.
+name = "rawi-speech"
 # The version lives in src/rawi/__init__.py (__version__); change it there for a release.
 dynamic = ["version"]
 description = "Ollama-style local runtime for Arabic speech models (TTS + STT) with an OpenAI-compatible API."
@@ -120,7 +122,7 @@ dev = [
     "types-PyYAML",
     "openai>=1.50",
 ]
-all = ["rawi[cohere]", "rawi[qwen]", "rawi[sirocco]"]
+all = ["rawi-speech[cohere]", "rawi-speech[qwen]", "rawi-speech[sirocco]"]
 
 [project.scripts]
 rawi = "rawi.cli:app"

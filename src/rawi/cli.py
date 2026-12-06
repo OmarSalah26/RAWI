@@ -375,7 +375,10 @@ def show(model: Annotated[str, typer.Argument(help="Model name.")]) -> None:
         ("size", _fmt_mb(spec.size_mb)),
         ("license", spec.license or "-"),
         ("gated", "yes (needs HF_TOKEN + accepted terms)" if spec.gated else "no"),
-        ("requires", f'pip install "rawi[{spec.requires_extra}]"' if spec.requires_extra else "-"),
+        (
+            "requires",
+            f'pip install "rawi-speech[{spec.requires_extra}]"' if spec.requires_extra else "-",
+        ),
         ("description", spec.description_en or "-"),
         ("الوصف", spec.description_ar or "-"),
         (

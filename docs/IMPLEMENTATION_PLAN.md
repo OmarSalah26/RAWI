@@ -124,7 +124,7 @@
 - `rawi[dev]`: test/lint tools.
 - `rawi[all]`.
 
-If a user pulls/runs `cohere-ar` without the extra installed, fail with a clear message: `pip install "rawi[cohere]"`.
+If a user pulls/runs `cohere-ar` without the extra installed, fail with a clear message: `pip install "rawi-speech[cohere]"`.
 
 ---
 
@@ -376,9 +376,9 @@ Each milestone ends with: tests green (`uv run pytest -m "not slow"`), `ruff che
 - Second target/tag `:cohere` that adds `rawi[cohere]` (CPU torch wheels from the PyTorch CPU index to keep size down).
 - `docker-compose.yml` with volume + optional `HF_TOKEN`, and an example pairing with Open WebUI.
 - GitHub Action building multi-arch (amd64, arm64) images to GHCR on tags.
-- macOS: document `uv tool install rawi` / `pipx install rawi` and `brew install ffmpeg`; verify on Apple Silicon (MPS path for Cohere). Homebrew formula = later.
+- macOS: document `uv tool install rawi-speech` / `pipx install rawi-speech` and `brew install ffmpeg`; verify on Apple Silicon (MPS path for Cohere). Homebrew formula = later.
 - **Accept:** `docker compose up` → `curl localhost:11435/health` ok; `docker exec ... rawi pull tiny-voca-ar` then a `/v1/audio/speech` curl returns audio; same flow works natively on macOS.
-- *Implemented notes:* not on PyPI yet, so macOS docs install from GitHub (`uv tool install "rawi @ git+https://github.com/OmarSalah26/RAWI"`); compose builds `rawi:local` until a GHCR release exists; the acceptance flow is automated in `.github/workflows/docker.yml` (smoke job) and the `macos-latest` integration job. See `docs/INSTALL.md`.
+- *Implemented notes:* not on PyPI yet, so macOS docs install from GitHub (`uv tool install "rawi-speech @ git+https://github.com/OmarSalah26/RAWI"`); compose builds `rawi:local` until a GHCR release exists; the acceptance flow is automated in `.github/workflows/docker.yml` (smoke job) and the `macos-latest` integration job. See `docs/INSTALL.md`.
 
 ### M6 — Hub, docs & community (1–2 days)
 - `docs/API.md` (curl + Python examples, Arabic examples), `docs/MODELS.md` (how to add a model: manifest entry + engine class + tests), `docs/ARCHITECTURE.md`.
@@ -421,6 +421,6 @@ Each milestone ends with: tests green (`uv run pytest -m "not slow"`), `ruff che
 | Licensing of vendored code | Apache-2.0 notices in NOTICE + headers; track source commits |
 
 ## 9. Definition of done for v1
-- `uv tool install rawi` (or Docker) → `rawi pull tiny-voca-ar` → `rawi run tiny-voca-ar "..."` produces Arabic speech on a Mac in under 2 minutes from a clean machine.
+- `uv tool install rawi-speech` (or Docker) → `rawi pull tiny-voca-ar` → `rawi run tiny-voca-ar "..."` produces Arabic speech on a Mac in under 2 minutes from a clean machine.
 - `rawi serve` works as a drop-in OpenAI audio backend for Open WebUI (TTS + STT).
 - CI green on Ubuntu + macOS; multi-arch Docker image published; docs in English and Arabic; static model hub page live.

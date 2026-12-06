@@ -2,10 +2,10 @@
 #
 #   Real release:  bump __version__ in src/rawi/__init__.py, merge to main, then
 #                    git tag v0.1.0 && git push origin v0.1.0
-#                  -> builds and uploads to https://pypi.org/project/rawi/
+#                  -> builds and uploads to https://pypi.org/project/rawi-speech/
 #
 #   Practice run:  Actions tab -> "Publish to PyPI" -> "Run workflow"
-#                  -> builds and uploads to https://test.pypi.org/project/rawi/
+#                  -> builds and uploads to https://test.pypi.org/project/rawi-speech/
 #
 # One-time setup (see docs/RELEASING.md): add a "pending publisher" on pypi.org and on
 # test.pypi.org for this repository and workflow, and create the GitHub environments
@@ -57,7 +57,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: pypi
-      url: https://pypi.org/project/rawi/
+      url: https://pypi.org/project/rawi-speech/
     permissions:
       id-token: write   # lets PyPI verify this workflow; replaces a password
     steps:
@@ -74,7 +74,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: testpypi
-      url: https://test.pypi.org/project/rawi/
+      url: https://test.pypi.org/project/rawi-speech/
     permissions:
       id-token: write
     steps:

@@ -72,7 +72,7 @@ class MissingExtraError(RawiError):
     def __init__(self, name: str, extra: str) -> None:
         super().__init__(
             f"Model '{name}' needs the optional '{extra}' dependencies, which are not installed.",
-            fix=f'pip install "rawi[{extra}]"',
+            fix=f'pip install "rawi-speech[{extra}]"',
         )
         self.name = name
         self.extra = extra
@@ -151,7 +151,7 @@ class EngineUnavailableError(RawiError):
     def __init__(self, engine: str, reason: str) -> None:
         super().__init__(
             f"Engine '{engine}' is unavailable: {reason}.",
-            fix="pip install --upgrade rawi  (or pick another model: rawi models available)",
+            fix="pip install --upgrade rawi-speech  (or pick another model: rawi models available)",
         )
         self.engine = engine
 

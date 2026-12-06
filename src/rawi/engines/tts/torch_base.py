@@ -46,7 +46,7 @@ class TorchTTSEngine(TTSEngine):
     Per call: ``seed`` (int, repeatable output), ``silence_ms`` between sentences.
     """
 
-    #: Optional dependency group (``pip install "rawi[<extra>]"``).
+    #: Optional dependency group (``pip install "rawi-speech[<extra>]"``).
     EXTRA: ClassVar[str] = ""
     #: Largest piece of text passed to the model in one call (as measured by ``measure``).
     MAX_PIECE: ClassVar[int] = 300
