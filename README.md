@@ -36,7 +36,6 @@ client can call by changing one URL.
 - 🪶 **Light base install**: 10 models run on the CPU with no PyTorch. Heavier models are opt-in
   extras.
 - 💻 **macOS, Windows, Linux and Docker**, plus a ready-made Open WebUI setup.
-- 📌 **Reproducible**: every model is pinned to an exact Hugging Face commit.
 
 ## Installation
 
