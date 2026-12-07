@@ -110,8 +110,17 @@ rawi run whisper-turbo hello.wav                                 # transcribe
 rawi serve                                                       # API at http://127.0.0.1:11435/v1
 ```
 
-Other commands: `rawi models available`, `rawi list`, `rawi show <model>`, `rawi ps`,
-`rawi rm <model>`. If you skip `rawi pull`, `rawi run` offers to download the model.
+See the models:
+
+```bash
+rawi models            # every model you can download (* = default, ✓ = downloaded)
+rawi models -t tts     # only voices (tts) or only transcription (stt)
+rawi list              # the models you already have
+rawi show <model>      # details and voice names
+```
+
+Other commands: `rawi rm <model>`, `rawi ps`, `rawi --help`. If you skip `rawi pull`, `rawi run`
+offers to download the model. Every command is explained in [docs/CLI.md](docs/CLI.md).
 
 ## Models
 
@@ -191,7 +200,8 @@ release. See the [Docker guide](https://omarsalah26.github.io/RAWI-docs/guides/d
 ## Documentation
 
 The [documentation website](https://omarsalah26.github.io/RAWI-docs/) has the full guides and
-reference. In this repository: [INSTALL](https://github.com/OmarSalah26/RAWI/blob/main/docs/INSTALL.md) ·
+reference. In this repository: [CLI](https://github.com/OmarSalah26/RAWI/blob/main/docs/CLI.md) ·
+[INSTALL](https://github.com/OmarSalah26/RAWI/blob/main/docs/INSTALL.md) ·
 [API](https://github.com/OmarSalah26/RAWI/blob/main/docs/API.md) ·
 [Adding a model](https://github.com/OmarSalah26/RAWI/blob/main/docs/MODELS.md) ·
 [Architecture](https://github.com/OmarSalah26/RAWI/blob/main/docs/ARCHITECTURE.md) ·

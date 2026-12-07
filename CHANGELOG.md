@@ -5,6 +5,16 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Easier model lists and a CLI guide
+- `rawi models` on its own now lists every model you can download (it used to print help).
+  `rawi models available` still works. Both take `--task tts` or `--task stt` (`-t`).
+- `rawi list` takes the same `--task` filter. Both tables end with hints: `rawi models` points to
+  `rawi pull <name>`, `rawi show <name>` and `rawi list`; `rawi list` points back to `rawi models`.
+- The banner names both: `rawi models` (all you can download) and `rawi list` (the ones you have).
+- Error fixes that said `rawi models available` now say `rawi models`.
+- New `docs/CLI.md`: every command, task first ("I want to…"), with options, prompts, errors
+  and exit codes. Linked from the README.
+
 ## [0.1.1] - 2026-12-06
 
 ### Docs: install from PyPI

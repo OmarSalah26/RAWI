@@ -66,7 +66,7 @@ models:
 Then:
 
 ```bash
-rawi models available        # your entry is listed
+rawi models        # your entry is listed
 rawi pull whisper-medium
 rawi run whisper-medium sample.wav
 ```

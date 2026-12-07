@@ -310,19 +310,21 @@ Errors: consistent JSON `{"error": {"message", "type", "code"}}` (OpenAI shape).
 ```
 rawi serve [--host] [--port] [--keep-alive 5m] [--device auto|cpu|mps]
 rawi pull <model> [--yes]
-rawi list
+rawi list [--task tts|stt]                # downloaded models
 rawi rm <model> [--yes]
 rawi show <model>
 rawi ps                                  # via server
 rawi run <tts-model> "النص" [-o out.wav] [--speed 1.0] [--play]
 rawi run <tts-model> -f input.txt -o out.wav
 rawi run <stt-model> audio.wav [--language ar] [--format text|json]
-rawi models available                    # all manifest entries (pulled or not)
+rawi models [--task tts|stt]              # all manifest entries (pulled or not)
+rawi models available                    # alias of rawi models, kept for old scripts
 rawi version
 ```
 - `run` behavior: if a server is reachable on the configured port, send the request to it (reuses loaded model); otherwise load in-process. Auto-pull if model missing, after a prompt (`--yes` to skip).
 - Missing extras (added 2026-12-06): `pull`, and `run` when it runs in-process, check the model's `requires_extra` against the requirements in Rawi's package metadata (`rawi/extras.py`). If any are missing or too old, show the exact command (`uv pip install --python <this python> ...`, else `python -m pip install ...`) and run it after a prompt (`--yes` to skip). Only the extra's packages are installed, never `rawi-speech` itself, so editable installs stay editable. Saying no gives the usual `MissingExtraError`. The server never installs packages.
 - `--play`: on macOS use `afplay`; elsewhere print the path.
+- Look (added 2026-12-06): `rawi` and `rawi --help` print a RAWI ASCII banner above the help; yes/no prompts use the same palette (`rawi/ui.py`). `rawi models` and `rawi list` end with hints pointing to each other and to `rawi pull`. The user guide is `docs/CLI.md`.
 - Arabic text in terminals: print with Rich; don't attempt bidi reshaping in v1.
 
 ### 4.9 Config (`config.py`)

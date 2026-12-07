@@ -44,6 +44,8 @@ def print_banner() -> None:
     con.print(
         f"Get started: [{ACCENT}]rawi pull tiny-voca-ar[/], then "
         f'[{ACCENT}]rawi run tiny-voca-ar "مرحبا بكم"[/].\n'
+        f"Models: [{ACCENT}]rawi models[/] (all you can download) · "
+        f"[{ACCENT}]rawi list[/] (the ones you have).\n"
         "All commands are listed below. Add --help after one to see its options."
     )
     con.print()

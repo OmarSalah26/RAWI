@@ -43,7 +43,10 @@ app = typer.Typer(
     help="Rawi (راوي): run Arabic speech models locally. TTS + STT with an OpenAI-compatible API.",
     add_completion=False,
 )
-models_app = typer.Typer(help="Browse the model library.", no_args_is_help=True)
+models_app = typer.Typer(
+    help="List every model you can download (rawi list shows the ones you have).",
+    invoke_without_command=True,
+)
 app.add_typer(models_app, name="models")
 
 F = TypeVar("F", bound=Callable[..., Any])
@@ -399,22 +402,47 @@ def pull(
     )
 
 
+TaskOpt = Annotated[
+    str | None,
+    typer.Option("--task", "-t", help="Only tts (text to speech) or stt (speech to text)."),
+]
+
+
+def _check_task(task: str | None) -> None:
+    from rawi.errors import InvalidInputError
+
+    if task is not None and task not in ("tts", "stt"):
+        raise InvalidInputError(f"Unknown task '{task}'.", fix="Use --task tts or --task stt")
+
+
 @app.command("list")
 @handle_errors
-def list_models() -> None:
-    """List downloaded models."""
+def list_models(task: TaskOpt = None) -> None:
+    """List the models you have downloaded (rawi models shows every model)."""
     from rich.table import Table
 
-    models = _store().list()
+    _check_task(task)
+    models = [m for m in _store().list() if task is None or m.spec.task == task]
+    con = _console()
     if not models:
-        _console().print("No models downloaded yet. Try: rawi pull tiny-voca-ar")
+        what = f"{task.upper()} models" if task else "models"
+        con.print(f"No {what} downloaded yet.")
+        con.print(_hint("See every model you can download", "rawi models"))
+        con.print(_hint("Download one", "rawi pull tiny-voca-ar"))
         return
     table = Table("NAME", "TASK", "SIZE", "REVISION", "PULLED AT")
     for m in models:
         table.add_row(
             m.name, m.spec.task, _fmt_mb(m.size_mb), m.resolved_revision[:12], m.pulled_at
         )
-    _console().print(table)
+    con.print(table)
+    con.print(_hint("See every model you can download", "rawi models"))
+
+
+def _hint(text: str, command: str) -> str:
+    from rawi.ui import ACCENT
+
+    return f"[dim]{text}:[/] [{ACCENT}]{command}[/]"
 
 
 @app.command()
@@ -474,20 +502,34 @@ def show(model: Annotated[str, typer.Argument(help="Model name.")]) -> None:
     _console().print(table)
 
 
+@models_app.callback()
+@handle_errors
+def models(ctx: typer.Context, task: TaskOpt = None) -> None:
+    """List every model you can download, and which ones you already have."""
+    if ctx.invoked_subcommand is None:
+        _print_library(task)
+
+
 @models_app.command("available")
 @handle_errors
-def models_available() -> None:
-    """List every model in the library, downloaded or not."""
+def models_available(task: TaskOpt = None) -> None:
+    """Same as `rawi models` (kept for older scripts)."""
+    _print_library(task)
+
+
+def _print_library(task: str | None) -> None:
     from rich.markup import escape
     from rich.table import Table
 
+    _check_task(task)
     reg = _registry()
     pulled = {m.name for m in _store().list()}
-    table = Table(caption="* default for its task", caption_justify="left")
+    specs = [s for s in reg.all() if task is None or s.task == task]
+    table = Table(caption="* default for its task   ✓ downloaded", caption_justify="left")
     for col in ("NAME", "TASK", "SIZE", "LICENSE", "GATED", "PULLED"):
         table.add_column(col, no_wrap=True)
     table.add_column("DESCRIPTION")
-    for s in reg.all():
+    for s in specs:
         star = "*" if s.name in (reg.default_tts, reg.default_stt) else ""
         table.add_row(
             s.name + star,
@@ -498,7 +540,11 @@ def models_available() -> None:
             "✓" if s.name in pulled else "",
             escape(s.description_en or ""),
         )
-    _console().print(table)
+    con = _console()
+    con.print(table)
+    con.print(_hint("Download one", "rawi pull <name>"))
+    con.print(_hint("Details and voices", "rawi show <name>"))
+    con.print(_hint("Only the ones you have", "rawi list"))
 
 
 @app.command()

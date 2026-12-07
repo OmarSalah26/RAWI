@@ -165,7 +165,7 @@ class Store:
                 raise GatedModelError(spec.name, spec.repo) from exc
             raise DownloadError(
                 f"Repository {spec.repo} was not found on Hugging Face.",
-                fix="rawi models available",
+                fix="rawi models",
             ) from exc
         except HfHubHTTPError as exc:
             status = exc.response.status_code if exc.response is not None else None
