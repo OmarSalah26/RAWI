@@ -228,6 +228,7 @@ def test_transcription_verbose_and_text(client: TestClient) -> None:
     body = r.json()
     assert body["duration"] == pytest.approx(2.0, abs=0.01)
     assert body["segments"][0]["text"] == "مرحبا بكم"
+    assert "analysis" not in body  # only models that annotate audio add it
     assert FakeSTT.last_opts["language"] is None
     r = client.post(
         "/v1/audio/transcriptions",

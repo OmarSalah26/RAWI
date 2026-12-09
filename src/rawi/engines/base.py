@@ -42,6 +42,9 @@ class TranscriptResult:
     language: str
     duration_s: float
     segments: list[Segment] | None = None
+    #: Extra per-piece annotations from models that give them (EgyTalk-AURA's audio_analysis:
+    #: speakers, emotion, noise, ...), one dict per piece of at most 30 s.
+    analysis: list[dict[str, Any]] | None = None
 
 
 class Engine(ABC):

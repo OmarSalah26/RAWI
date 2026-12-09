@@ -923,6 +923,27 @@ models:
     description_ar: "أدق نموذج للتعرف على الكلام العربي ولهجاته (يتطلب قبول الشروط)"
     description_en: "Cohere Transcribe Arabic: best Arabic accuracy. Gated, needs rawi[cohere]."
 
+  # Requested 2026-12-09. Successor of Cohere Transcribe (2B, ungated): 14 languages, language
+  # detection, verbatim or clean transcripts. Open Universal Arabic ASR Leaderboard WER 19.96
+  # (cohere-transcribe-03-2026: 29.19). Native in transformers >= 5.27 (no remote code).
+  - name: cohere-transcribe-2
+    task: stt
+    engine: cohere2_asr
+    repo: CohereLabs/cohere-transcribe-2.0
+    revision: "0000000000000000000000000000000000000000"   # placeholder, resolved in CI
+    files: ["config.json", "generation_config.json", "processor_config.json",
+            "special_tokens_map.json", "tokenizer.json", "tokenizer_config.json",
+            "chat_template.jinja", "model.safetensors"]
+    dialects: [msa, gulf, egyptian, levantine, maghrebi]
+    languages: [ar, en, fr, de, it, es, pt, el, nl, pl, zh, ja, ko, vi]
+    sample_rate: 16000
+    size_mb: 4300
+    license: Apache-2.0
+    gated: false
+    requires_extra: cohere2
+    description_ar: "Cohere Transcribe 2: من أدق النماذج المفتوحة للعربية ولهجاتها، يكتشف اللغة تلقائيًا ولا يحتاج إلى قبول شروط"
+    description_en: "Cohere Transcribe 2 (2B): among the most accurate open models for Arabic, 14 languages, language detection, ungated. Needs rawi[cohere2]."
+
   # From the Open Universal Arabic ASR Leaderboard (avg WER 33.36: better than whisper-large-v3).
   - name: qwen3-asr
     task: stt
@@ -1011,4 +1032,28 @@ models:
     requires_extra: nemo
     description_ar: "EgypTalk: نموذج FastConformer صغير وسريع للهجة المصرية (NeMo)"
     description_en: "EgypTalk-ASR-v2: small, fast FastConformer for Egyptian Arabic (NVIDIA NeMo). Needs rawi[nemo]."
+
+  # Requested 2026-12-09. Gemma 4 E4B-it fine-tune (8B) by NAMAA: Egyptian speech (≤30 s per
+  # piece) → JSON with a transcript (Speaker N: turns) plus speaker, emotion and noise analysis.
+  # Author reports 20.8% WER on its held-out Egyptian test set (EgypTalk-ASR-v2: 39.4%).
+  # Its audio-fusion layer is the repo's own modeling_gemma4_audio_fusion.py (trust_remote_code),
+  # pinned to this commit and loaded from disk.
+  - name: egytalk-aura
+    task: stt
+    engine: gemma4_aura
+    repo: NAMAA-Space/EgyTalk-AURA-v1
+    revision: "0000000000000000000000000000000000000000"   # placeholder, resolved in CI
+    files: ["*.json", "chat_template.jinja", "model.safetensors", "modeling_gemma4_audio_fusion.py",
+            "prompt.txt"]
+    dialects: [egyptian]
+    languages: [ar]
+    sample_rate: 16000
+    size_mb: 16030
+    license: Apache-2.0
+    gated: false
+    requires_extra: aura
+    options:
+      cpu_dtype: bfloat16
+    description_ar: "EgyTalk-AURA: نموذج كبير (8B) للهجة المصرية يكتب النص مع تحديد المتحدثين ويحلل الصوت (الجنس والعمر والمشاعر والضوضاء)"
+    description_en: "EgyTalk-AURA-v1: Gemma 4 (8B) for Egyptian Arabic; transcript with speaker turns plus speaker, emotion and noise analysis. ~16 GB, GPU recommended. Needs rawi[aura]."
 

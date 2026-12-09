@@ -5,6 +5,21 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### STT models requested 2026-12-09
+- `cohere-transcribe-2` (CohereLabs/cohere-transcribe-2.0, Apache-2.0, ungated): the successor
+  of Cohere Transcribe, 14 languages with Arabic, language detection, verbatim or clean
+  transcripts (`transcript_mode`). New engine `cohere2_asr` and extra `cohere2` (transformers
+  >= 5.27, which needs huggingface-hub 2.4, so it can't share an install with `f5`); `cohere`
+  keeps its pins so `cohere-ar` installs are unchanged. CI job `cohere-transcribe-2` runs a
+  real tiny-voca-ar round trip.
+- `egytalk-aura` (NAMAA-Space/EgyTalk-AURA-v1, Apache-2.0): Gemma 4 E4B fine-tune (8B) for
+  Egyptian Arabic that returns a transcript with `Speaker N:` turns plus an audio analysis
+  (speaker count, gender, age group, speaking rate, emotion, overlap, noise, code-switching).
+  New engine `gemma4_aura` and extra `aura` (pins transformers 5.17, which the model's remote
+  code targets). Mocked unit tests only: the model needs about 16 GB, more than a CI runner.
+- `TranscriptResult.analysis`: optional per-piece annotations. The API's `verbose_json` and
+  `rawi run --format json` include it as `analysis` when a model gives it.
+
 ### Easier model lists and a CLI guide
 - `rawi models` on its own now lists every model you can download (it used to print help).
   `rawi models available` still works. Both take `--task tts` or `--task stt` (`-t`).
