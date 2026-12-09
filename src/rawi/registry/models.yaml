@@ -930,7 +930,7 @@ models:
     task: stt
     engine: cohere2_asr
     repo: CohereLabs/cohere-transcribe-2.0
-    revision: "0000000000000000000000000000000000000000"   # placeholder, resolved in CI
+    revision: 48365bd792a8542f8a833ee468c261106a9dc80d   # verified 2026-12-09
     files: ["config.json", "generation_config.json", "processor_config.json",
             "special_tokens_map.json", "tokenizer.json", "tokenizer_config.json",
             "chat_template.jinja", "model.safetensors"]
@@ -1042,7 +1042,7 @@ models:
     task: stt
     engine: gemma4_aura
     repo: NAMAA-Space/EgyTalk-AURA-v1
-    revision: "0000000000000000000000000000000000000000"   # placeholder, resolved in CI
+    revision: 2ad4cdca4ec4e45e1225fd8840a1ce67ae2e9237   # verified 2026-12-09
     files: ["*.json", "chat_template.jinja", "model.safetensors", "modeling_gemma4_audio_fusion.py",
             "prompt.txt"]
     dialects: [egyptian]
