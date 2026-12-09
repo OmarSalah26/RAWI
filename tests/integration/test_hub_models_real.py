@@ -88,3 +88,21 @@ def test_code_switching_round_trip(store: Store, whisper: STTEngine) -> None:
         text = whisper.transcribe(result.audio, result.sample_rate).text  # mixed: no language
         print(f"tiny-voca-ar-en/{voice} → whisper-turbo: {text!r}")
         assert "zoom" in text.lower() or "زوم" in text, (voice, text)
+
+
+ARZ_CS_SENTENCE = "الـ meeting بتاع الـ team هيبقى بكرة على Zoom."
+
+
+def test_egyptian_code_switching_round_trip(store: Store, whisper: STTEngine) -> None:
+    # rawi pull compiles the model's espeak-ng fork (needs CMake and a C compiler).
+    local = store.pull(Registry.load().get("tiny-voca-arz-en"))
+    tts = create_engine(local.spec, local.path, "auto")
+    assert isinstance(tts, TTSEngine)
+    tts.load()
+    for voice in ("arzcs_female", "arzcs_male"):
+        result = tts.synthesize(ARZ_CS_SENTENCE, voice=voice)
+        assert result.warnings == [] and result.duration_s > 1.0
+        text = whisper.transcribe(result.audio, result.sample_rate).text  # mixed: no language
+        print(f"tiny-voca-arz-en/{voice} → whisper-turbo: {text!r}")
+        assert "zoom" in text.lower() or "زوم" in text, (voice, text)
+    tts.unload()

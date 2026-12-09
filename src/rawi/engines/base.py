@@ -61,6 +61,11 @@ class Engine(ABC):
     @abstractmethod
     def unload(self) -> None: ...
 
+    @classmethod
+    def after_pull(cls, spec: ModelSpec, model_dir: Path) -> None:
+        """One-time setup after ``rawi pull`` downloads the files (e.g. compiling a helper)."""
+        return None
+
     @property
     def memory_estimate_mb(self) -> int:
         return self.spec.size_mb or 0

@@ -125,13 +125,14 @@ offers to download the model. Every command is explained in [docs/CLI.md](docs/C
 
 ## Models
 
-39 models: 27 for speech synthesis and 12 for transcription. ★ marks the default.
+40 models: 28 for speech synthesis and 12 for transcription. ★ marks the default.
 
 | Model | Task | Size | Notes |
 | --- | --- | --- | --- |
 | `tiny-voca-ar` ★ | TTS | 115 MB | Small, fast MSA voice on the CPU |
 | `tiny-voca-ar-v2` | TTS | 110 MB | Eight MSA voices: assistant, news, story, promo |
 | `tiny-voca-saudi` | TTS | 110 MB | Saudi (Gulf) voice |
+| `tiny-voca-arz-en` | TTS | 160 MB | Egyptian Arabic with English words, two voices; `rawi pull` compiles its phonemizer (needs CMake) |
 | `lahgtna` | TTS | 3.2 GB | Arabic dialects in one model (extra `chatterbox`) |
 | `whisper-turbo` ★ | STT | 1.6 GB | Fast and accurate |
 | `whisper-dialectal` | STT | 3.1 GB | Fine-tuned on 13 Arabic dialects |
@@ -140,7 +141,7 @@ offers to download the model. Every command is explained in [docs/CLI.md](docs/C
 | `cohere-transcribe-2` | STT | 4.3 GB | Among the most accurate open models for Arabic; ungated (extra `cohere`) |
 | `egytalk-aura` | STT | 16 GB | Egyptian Arabic with speaker turns, emotion and noise analysis (extra `aura`) |
 
-All 39, with voices, licenses and hardware notes: the
+All 40, with voices, licenses and hardware notes: the
 [model catalog](https://omarsalah26.github.io/RAWI-docs/reference/models/) and the
 [model hub](https://omarsalah26.github.io/RAWI-docs/hub/). `rawi show <model>` prints a model's license.
 

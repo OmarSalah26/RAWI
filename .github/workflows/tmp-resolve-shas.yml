@@ -1,0 +1,15 @@
+# Temporary: resolves the commit SHA of a new Hugging Face repo (this container can't reach HF).
+# Removed before merge.
+name: tmp resolve HF SHAs
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  shas:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for repo in oddadmix/tiny-voca-neural-egyptian-code-switching; do
+            sha=$(curl -s "https://huggingface.co/api/models/$repo" | python3 -c 'import json,sys; print(json.load(sys.stdin)["sha"])')
+            echo "::notice title=$repo::$sha"
+          done

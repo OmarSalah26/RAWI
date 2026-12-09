@@ -17,6 +17,7 @@ def test_builtin_manifest_is_valid() -> None:
         "tiny-voca-ar-v2",
         "tiny-voca-saudi",
         "tiny-voca-ar-en",
+        "tiny-voca-arz-en",
         "chatterbox-ar",
         "lahgtna",
         "lahgtna-v0",

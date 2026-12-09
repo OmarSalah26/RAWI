@@ -114,6 +114,15 @@ class Store:
         resolved = self._download_hf(spec, target, progress)
         for asset in spec.assets:
             self._download_asset(asset, target, progress)
+        from rawi.engines.factory import engine_class
+        from rawi.errors import EngineUnavailableError
+
+        try:
+            setup = engine_class(spec.engine).after_pull
+        except EngineUnavailableError:
+            setup = None  # a model for a newer Rawi: pulling still works
+        if setup is not None:
+            setup(spec, target)
 
         meta = {
             "name": spec.name,

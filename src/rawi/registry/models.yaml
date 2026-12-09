@@ -134,6 +134,29 @@ models:
     description_ar: "فصحى مع كلمات إنجليزية في الجملة نفسها (اجتماع الـ team على Zoom)، صوتان: رجل وامرأة"
     description_en: "MSA with English words mixed in (code-switching), male and female voices."
 
+  # Requested 2026-12-09. tiny-voca-neural (neural generator instead of the source-filter synth)
+  # for Egyptian Arabic with English words. Its front end is the repo's own code/ (pinned here);
+  # rawi pull compiles the bundled Cairene espeak-ng fork (GPL-3.0) once: needs CMake + a compiler.
+  - name: tiny-voca-arz-en
+    task: tts
+    engine: tiny_voca_neural_onnx
+    repo: oddadmix/tiny-voca-neural-egyptian-code-switching
+    revision: "0000000000000000000000000000000000000000"   # placeholder, resolved in CI
+    files: ["tiny-voca-neural-egyptian-fp32.onnx", "config.json", "code/tiny_voca/text.py",
+            "code/arz_frontend/*", "code/dizione/*", "phonemizer/*", "espeak-ng-arz.tar.gz",
+            "LICENSE"]
+    dialects: [egyptian]
+    languages: [ar, en]
+    voices:
+      - {id: "1", name: arzcs_female}
+      - {id: "0", name: arzcs_male}
+    sample_rate: 24000
+    size_mb: 160
+    license: Apache-2.0
+    gated: false
+    description_ar: "عامية مصرية مع كلمات إنجليزية (الـ meeting بتاع الـ team على Zoom)، صوت أنعم بمولّد عصبي، صوتان: امرأة ورجل. يحتاج CMake عند التنزيل"
+    description_en: "Egyptian Arabic with English words mixed in, neural generator (less buzzy), female and male voices. rawi pull compiles its espeak-ng fork once (needs CMake and a C compiler)."
+
   # ---- From the Arabic TTS Arena (huggingface.co/spaces/Navid-AI/Arabic-TTS-Arena, 2026-12-04) ----
   # PyTorch engines behind optional extras. Each model needs its extra: pip install "rawi-speech[<extra>]".
 

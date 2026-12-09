@@ -5,7 +5,7 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
-### STT models requested 2026-12-09
+### Models requested 2026-12-09
 - `cohere-transcribe-2` (CohereLabs/cohere-transcribe-2.0, Apache-2.0, ungated): the successor
   of Cohere Transcribe, 14 languages with Arabic, language detection, verbatim or clean
   transcripts (`transcript_mode`). New engine `cohere2_asr` on the existing `cohere` extra; it
@@ -17,6 +17,12 @@ All notable changes to this project are documented here. The format follows
   (speaker count, gender, age group, speaking rate, emotion, overlap, noise, code-switching).
   New engine `gemma4_aura` and extra `aura` (transformers >= 5.17, which the model's remote
   code targets; its audio encoder is unchanged through 5.27). Mocked unit tests only: the model needs about 16 GB, more than a CI runner.
+- `tiny-voca-arz-en` (oddadmix/tiny-voca-neural-egyptian-code-switching, Apache-2.0): Egyptian
+  Arabic with English words mixed in, female and male voices, tiny-voca-neural (neural
+  generator). New engine `tiny_voca_neural_onnx` on onnxruntime; its front end is the model's
+  own `code/` (pinned with the weights). `rawi pull` compiles the bundled Cairene espeak-ng fork
+  (GPL-3.0) once through a new `Engine.after_pull` hook; it needs CMake and a C compiler
+  (macOS, Linux; not Windows yet). Pitch shifting is not supported by this model.
 - New error `DependencyVersionError` (`dependency_version`) when an installed package is too
   old for a model, with the upgrade command.
 - `TranscriptResult.analysis`: optional per-piece annotations. The API's `verbose_json` and
