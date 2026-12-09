@@ -11,10 +11,15 @@ import numpy as np
 import pytest
 
 from rawi.engines.factory import engine_class
-from rawi.engines.stt import cohere2, gemma4_aura, torch_base
+from rawi.engines.stt import cohere2, torch_base
 from rawi.engines.stt.cohere2 import Cohere2AsrEngine
 from rawi.engines.stt.gemma4_aura import EgyTalkAuraEngine, parse_answer
-from rawi.errors import InvalidInputError, MissingExtraError, ModelNotPulledError
+from rawi.errors import (
+    DependencyVersionError,
+    InvalidInputError,
+    MissingExtraError,
+    ModelNotPulledError,
+)
 from rawi.registry.manifest import EXTRA_MODULES, Registry
 
 REG = Registry.load()
@@ -43,8 +48,7 @@ def _speech(seconds: float = 1.0) -> np.ndarray:
 
 @pytest.fixture
 def versions_ok(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(gemma4_aura, "transformers_matches", lambda *a: True)
-    monkeypatch.setattr(cohere2, "transformers_supports_cohere2", lambda *a: True)
+    monkeypatch.setattr(cohere2, "installed_transformers", lambda: "5.27.0")
 
 
 @pytest.mark.parametrize("name", sorted(MODELS))
@@ -75,13 +79,22 @@ def test_missing_extra(
 
 
 @pytest.mark.parametrize("name", sorted(MODELS))
-def test_wrong_transformers(name: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_old_transformers(name: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(torch_base, "extra_installed", lambda extra: True)
-    monkeypatch.setattr(gemma4_aura, "transformers_matches", lambda *a: False)
-    monkeypatch.setattr(cohere2, "transformers_supports_cohere2", lambda *a: False)
+    monkeypatch.setattr(cohere2, "installed_transformers", lambda: "5.4.0")
     spec = REG.get(name)
-    with pytest.raises(MissingExtraError):
+    with pytest.raises(DependencyVersionError) as info:
         engine_class(spec.engine)(spec, tmp_path).load()
+    assert info.value.fix is not None and info.value.fix.startswith(
+        'pip install --upgrade "transformers>=5.'
+    )
+
+
+def test_transformers_at_least() -> None:
+    assert cohere2.transformers_at_least((5, 17), "5.27.0")
+    assert cohere2.transformers_at_least((5, 17), "5.17.0.dev0")
+    assert not cohere2.transformers_at_least((5, 27), "5.26.1")
+    assert not cohere2.transformers_at_least((5, 27), "garbage")
 
 
 @pytest.mark.parametrize("name", sorted(MODELS))

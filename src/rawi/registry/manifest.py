@@ -29,7 +29,6 @@ EXTRA_MODULES: dict[str, tuple[str, ...]] = {
     "mlx": ("mlx", "mlx_audio"),
     "qwencleo": ("torch", "qwen_asr"),
     "nemo": ("torch", "nemo"),
-    "cohere2": ("torch", "transformers", "accelerate"),
     "aura": ("torch", "transformers", "accelerate", "PIL"),
 }
 

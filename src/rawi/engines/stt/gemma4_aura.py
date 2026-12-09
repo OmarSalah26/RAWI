@@ -11,8 +11,8 @@ Rawi returns the transcript as the text and keeps each piece's ``audio_analysis`
 The model adds a learned fusion of the audio encoder's layers, defined in the repository's own
 ``modeling_gemma4_audio_fusion.py``; it loads with ``trust_remote_code=True``. Rawi pins the
 repository to one reviewed commit and loads it from the local model folder, so only that copy
-of the code runs. The file re-implements the audio encoder from transformers 5.17, so the extra
-pins ``transformers==5.17.*`` and the engine refuses other versions.
+of the code runs. The file re-implements the audio encoder's forward pass from transformers 5.17
+(unchanged through 5.27), so the engine needs transformers 5.17 or newer.
 
 The prompt is the model's training prompt (``prompt.txt``), placed before the audio as in
 training; decoding is greedy, up to 1,024 new tokens. Audio is split into pieces of at most
@@ -29,8 +29,8 @@ import re
 from typing import TYPE_CHECKING, Any, ClassVar
 
 from rawi.engines.base import TranscriptResult
+from rawi.engines.stt.cohere2 import check_transformers
 from rawi.engines.stt.torch_base import SAMPLE_RATE, TorchSTTEngine
-from rawi.errors import MissingExtraError
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -40,22 +40,11 @@ if TYPE_CHECKING:
 
 log = logging.getLogger("rawi.engines.aura")
 EXTRA = "aura"
-#: transformers minor version the model's remote code was written against.
-TRANSFORMERS_SERIES = (5, 17)
+#: transformers version the model's remote code was written against.
+MIN_TRANSFORMERS = (5, 17)
 MAX_NEW_TOKENS = 1024
 REMOTE_CODE = "modeling_gemma4_audio_fusion.py"
 _FENCE = re.compile(r"^```(?:json)?\s*|\s*```$")
-
-
-def transformers_matches(series: tuple[int, int] = TRANSFORMERS_SERIES) -> bool:
-    """True when the installed transformers is the release series the remote code targets."""
-    from importlib.metadata import PackageNotFoundError, version
-
-    try:
-        parts = version("transformers").split(".")
-        return (int(parts[0]), int(parts[1])) == series
-    except (PackageNotFoundError, ValueError, IndexError):
-        return False
 
 
 def parse_answer(raw: str) -> tuple[str, dict[str, Any] | None]:
@@ -102,20 +91,8 @@ class EgyTalkAuraEngine(TorchSTTEngine):
         ]
 
     def load(self) -> None:
-        if not self.loaded and self.EXTRA and not transformers_matches():
-            from importlib.metadata import PackageNotFoundError, version
-
-            try:
-                found = version("transformers")
-            except PackageNotFoundError:
-                found = "none"
-            log.error(
-                "%s needs transformers %d.%d.x (found %s)",
-                self.spec.name,
-                *TRANSFORMERS_SERIES,
-                found,
-            )
-            raise MissingExtraError(self.spec.name, EXTRA)
+        if not self.loaded:
+            check_transformers(self.spec.name, MIN_TRANSFORMERS)
         super().load()
 
     def _load_model(self, device: str) -> None:

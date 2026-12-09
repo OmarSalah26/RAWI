@@ -940,9 +940,9 @@ models:
     size_mb: 4300
     license: Apache-2.0
     gated: false
-    requires_extra: cohere2
+    requires_extra: cohere
     description_ar: "Cohere Transcribe 2: من أدق النماذج المفتوحة للعربية ولهجاتها، يكتشف اللغة تلقائيًا ولا يحتاج إلى قبول شروط"
-    description_en: "Cohere Transcribe 2 (2B): among the most accurate open models for Arabic, 14 languages, language detection, ungated. Needs rawi[cohere2]."
+    description_en: "Cohere Transcribe 2 (2B): among the most accurate open models for Arabic, 14 languages, language detection, ungated. Needs rawi[cohere] with transformers >= 5.27."
 
   # From the Open Universal Arabic ASR Leaderboard (avg WER 33.36: better than whisper-large-v3).
   - name: qwen3-asr

@@ -1,8 +1,9 @@
-"""Cohere Transcribe 2 via transformers + torch (optional extra ``rawi[cohere2]``).
+"""Cohere Transcribe 2 via transformers + torch (optional extra ``rawi[cohere]``).
 
 Cohere Transcribe 2 (2B, Apache-2.0, ungated) is the successor of Cohere Transcribe: 14
 languages including Arabic, automatic language detection, and verbatim or clean transcripts.
-It is native in transformers from 5.27 (``cohere_asr_v2``), so no remote code runs.
+It is native in transformers from 5.27 (``cohere_asr_v2``), so no remote code runs. It shares
+the ``cohere`` extra with ``cohere-ar``; an older transformers gets a clear upgrade command.
 
 Options (manifest ``options``, ``rawi serve`` engine options, or per call):
 
@@ -19,28 +20,45 @@ import logging
 from typing import TYPE_CHECKING, Any, ClassVar
 
 from rawi.engines.stt.torch_base import SAMPLE_RATE, TorchSTTEngine
-from rawi.errors import InvalidInputError, MissingExtraError
+from rawi.errors import DependencyVersionError, InvalidInputError
 
 if TYPE_CHECKING:
     import numpy as np
     import numpy.typing as npt
 
 log = logging.getLogger("rawi.engines.cohere2")
-EXTRA = "cohere2"
+EXTRA = "cohere"
 MIN_TRANSFORMERS = (5, 27)
 MAX_NEW_TOKENS = 448
 TRANSCRIPT_MODES = ("verbatim", "clean")
 
 
-def transformers_supports_cohere2(minimum: tuple[int, int] = MIN_TRANSFORMERS) -> bool:
-    """True when the installed transformers ships ``cohere_asr_v2``."""
+def installed_transformers() -> str | None:
     from importlib.metadata import PackageNotFoundError, version
 
     try:
-        parts = version("transformers").split(".")
+        return version("transformers")
+    except PackageNotFoundError:
+        return None
+
+
+def transformers_at_least(minimum: tuple[int, int], found: str | None) -> bool:
+    """True when ``found`` (a transformers version string) is at least ``minimum``."""
+    try:
+        parts = (found or "").split(".")
         return (int(parts[0]), int(parts[1])) >= minimum
-    except (PackageNotFoundError, ValueError, IndexError):
+    except (ValueError, IndexError):
         return False
+
+
+def check_transformers(name: str, minimum: tuple[int, int]) -> None:
+    """Raise a clear error when transformers is installed but older than ``minimum``.
+
+    A missing transformers is left to the extra check, which names the extra to install.
+    """
+    found = installed_transformers()
+    if found is not None and not transformers_at_least(minimum, found):
+        raise DependencyVersionError(name, "transformers", ">={}.{}".format(*minimum), found)
 
 
 class Cohere2AsrEngine(TorchSTTEngine):
@@ -54,9 +72,8 @@ class Cohere2AsrEngine(TorchSTTEngine):
         self._processor: Any = None
 
     def load(self) -> None:
-        if not self.loaded and not transformers_supports_cohere2():
-            log.error("%s needs transformers >= %d.%d", self.spec.name, *MIN_TRANSFORMERS)
-            raise MissingExtraError(self.spec.name, EXTRA)
+        if not self.loaded:
+            check_transformers(self.spec.name, MIN_TRANSFORMERS)
         super().load()
 
     def _load_model(self, device: str) -> None:

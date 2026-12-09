@@ -43,7 +43,8 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-# Heavy STT engine; kept out of the base install. Filled in for real in M3.
+# Cohere Transcribe Arabic (cohere-ar) and Cohere Transcribe 2 (cohere-transcribe-2). Cohere
+# Transcribe 2 needs transformers >= 5.27, which a fresh install gets; the engine checks it.
 cohere = [
     "torch>=2.4",
     "transformers>=5.4.0",
@@ -79,21 +80,12 @@ nemo = [
     "nemo_toolkit[asr]>=2.4",
     "torch>=2.6",
 ]
-# Cohere Transcribe 2 (Apache-2.0, ungated): native in transformers from 5.27 (cohere_asr_v2).
-# Its own extra so cohere-ar installs keep their transformers; 5.27 needs huggingface-hub 2.4,
-# which f5-tts can't share.
-cohere2 = [
-    "torch>=2.4",
-    "transformers>=5.27.0; python_version >= '3.11'",
-    "accelerate>=1.0",
-]
 # EgyTalk-AURA-v1 (Egyptian Arabic transcript + speaker/emotion/noise analysis, Apache-2.0):
-# its remote code re-implements Gemma 4's audio encoder from transformers 5.17, so pin that
-# series (which is why it can't share an install with cohere2). Pillow is needed because
-# Gemma4Processor also builds its image processor.
+# its remote code re-implements Gemma 4's audio encoder from transformers 5.17 (unchanged
+# through 5.27). Pillow is needed because Gemma4Processor also builds its image processor.
 aura = [
     "torch>=2.6",
-    "transformers==5.17.*",
+    "transformers>=5.17.0; python_version >= '3.11'",
     "accelerate>=1.0",
     "pillow>=10",
 ]
@@ -190,10 +182,6 @@ conflicts = [
     [{ extra = "mlx" }, { extra = "nemo" }],
     [{ extra = "aura" }, { extra = "qwencleo" }],
     [{ extra = "aura" }, { extra = "chatterbox" }],
-    [{ extra = "aura" }, { extra = "cohere2" }],
-    [{ extra = "cohere2" }, { extra = "f5" }],
-    [{ extra = "cohere2" }, { extra = "qwencleo" }],
-    [{ extra = "cohere2" }, { extra = "chatterbox" }],
 ]
 
 [build-system]

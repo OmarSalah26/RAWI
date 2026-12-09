@@ -86,9 +86,8 @@ Simpler still: `rawi pull <model>` notices a missing extra and offers to install
 | `sirocco` | `sirocco-asr` | Non-commercial |
 | `qwencleo` | `qwencleo-asr` | Not with `qwen`, `cohere`, `sirocco`, `omnivoice`, `mlx` |
 | `nemo` | `egytalk-asr` | Not with `mlx` |
-| `cohere2` | `cohere-transcribe-2` | Not with `aura`, `f5`, `qwencleo`, `chatterbox` |
-| `aura` | `egytalk-aura` | Not with `cohere2`, `qwencleo`, `chatterbox`. About 16 GB, GPU recommended |
-| `cohere` | `cohere-ar` | Gated: accept the terms and set `HF_TOKEN` |
+| `aura` | `egytalk-aura` | Not with `qwencleo`, `chatterbox`. About 16 GB, GPU recommended |
+| `cohere` | `cohere-ar`, `cohere-transcribe-2` | `cohere-ar` is gated: accept the terms and set `HF_TOKEN`. `cohere-transcribe-2` needs transformers 5.27+ |
 | `chatterbox` | `chatterbox-ar`, `lahgtna`, `lahgtna-v0` | Must be the only extra in its environment |
 | `voxcpm` | `voxcpm2` | GPU recommended |
 | `f5` | `silma-tts`, `habibi-*`, `arabic-f5` | Some voices non-commercial |
@@ -99,7 +98,7 @@ Simpler still: `rawi pull <model>` notices a missing extra and offers to install
 | `mlx` | `voxtral-tts`, `higgs-tts-3`, `fish-s2-pro` | Apple Silicon only |
 | `all` | `qwen` + `cohere` + `sirocco` | |
 
-`qwencleo` and `nemo` (`qwencleo-asr`, `egytalk-asr`) arrive with the next release after 0.1.0, and `cohere2` and `aura` (`cohere-transcribe-2`, `egytalk-aura`) with the next release after 0.1.2. More in the [installation guide](https://omarsalah26.github.io/RAWI-docs/getting-started/installation/#optional-extras).
+`qwencleo` and `nemo` (`qwencleo-asr`, `egytalk-asr`) arrive with the next release after 0.1.0, and `aura` (`egytalk-aura`) with the next release after 0.1.2. More in the [installation guide](https://omarsalah26.github.io/RAWI-docs/getting-started/installation/#optional-extras).
 
 </details>
 
@@ -138,7 +137,7 @@ offers to download the model. Every command is explained in [docs/CLI.md](docs/C
 | `whisper-dialectal` | STT | 3.1 GB | Fine-tuned on 13 Arabic dialects |
 | `cohere-ar` | STT | 4.1 GB | Best Arabic and dialect accuracy; gated (extra `cohere`) |
 | `egytalk-asr` | STT | 460 MB | Small, fast Egyptian Arabic (extra `nemo`) |
-| `cohere-transcribe-2` | STT | 4.3 GB | Among the most accurate open models for Arabic; ungated (extra `cohere2`) |
+| `cohere-transcribe-2` | STT | 4.3 GB | Among the most accurate open models for Arabic; ungated (extra `cohere`) |
 | `egytalk-aura` | STT | 16 GB | Egyptian Arabic with speaker turns, emotion and noise analysis (extra `aura`) |
 
 All 39, with voices, licenses and hardware notes: the
