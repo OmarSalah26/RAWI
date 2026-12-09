@@ -141,7 +141,7 @@ models:
     task: tts
     engine: tiny_voca_neural_onnx
     repo: oddadmix/tiny-voca-neural-egyptian-code-switching
-    revision: "0000000000000000000000000000000000000000"   # placeholder, resolved in CI
+    revision: 608ae27657690b44f18559a44f68b743e7c5604e   # verified 2026-12-09
     files: ["tiny-voca-neural-egyptian-fp32.onnx", "config.json", "code/tiny_voca/text.py",
             "code/arz_frontend/*", "code/dizione/*", "phonemizer/*", "espeak-ng-arz.tar.gz",
             "LICENSE"]
