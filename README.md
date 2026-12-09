@@ -86,7 +86,8 @@ Simpler still: `rawi pull <model>` notices a missing extra and offers to install
 | `sirocco` | `sirocco-asr` | Non-commercial |
 | `qwencleo` | `qwencleo-asr` | Not with `qwen`, `cohere`, `sirocco`, `omnivoice`, `mlx` |
 | `nemo` | `egytalk-asr` | Not with `mlx` |
-| `cohere` | `cohere-ar` | Gated: accept the terms and set `HF_TOKEN` |
+| `aura` | `egytalk-aura` | Not with `qwencleo`, `chatterbox`. About 16 GB, GPU recommended |
+| `cohere` | `cohere-ar`, `cohere-transcribe-2` | `cohere-ar` is gated: accept the terms and set `HF_TOKEN`. `cohere-transcribe-2` needs transformers 5.27+ |
 | `chatterbox` | `chatterbox-ar`, `lahgtna`, `lahgtna-v0` | Must be the only extra in its environment |
 | `voxcpm` | `voxcpm2` | GPU recommended |
 | `f5` | `silma-tts`, `habibi-*`, `arabic-f5` | Some voices non-commercial |
@@ -97,7 +98,7 @@ Simpler still: `rawi pull <model>` notices a missing extra and offers to install
 | `mlx` | `voxtral-tts`, `higgs-tts-3`, `fish-s2-pro` | Apple Silicon only |
 | `all` | `qwen` + `cohere` + `sirocco` | |
 
-`qwencleo` and `nemo` (`qwencleo-asr`, `egytalk-asr`) arrive with the next release after 0.1.0. More in the [installation guide](https://omarsalah26.github.io/RAWI-docs/getting-started/installation/#optional-extras).
+`qwencleo` and `nemo` (`qwencleo-asr`, `egytalk-asr`) arrive with the next release after 0.1.0, and `aura` (`egytalk-aura`) with the next release after 0.1.2. More in the [installation guide](https://omarsalah26.github.io/RAWI-docs/getting-started/installation/#optional-extras).
 
 </details>
 
@@ -124,20 +125,23 @@ offers to download the model. Every command is explained in [docs/CLI.md](docs/C
 
 ## Models
 
-37 models: 27 for speech synthesis and 10 for transcription. ★ marks the default.
+40 models: 28 for speech synthesis and 12 for transcription. ★ marks the default.
 
 | Model | Task | Size | Notes |
 | --- | --- | --- | --- |
 | `tiny-voca-ar` ★ | TTS | 115 MB | Small, fast MSA voice on the CPU |
 | `tiny-voca-ar-v2` | TTS | 110 MB | Eight MSA voices: assistant, news, story, promo |
 | `tiny-voca-saudi` | TTS | 110 MB | Saudi (Gulf) voice |
+| `tiny-voca-arz-en` | TTS | 160 MB | Egyptian Arabic with English words, two voices; `rawi pull` compiles its phonemizer (needs CMake) |
 | `lahgtna` | TTS | 3.2 GB | Arabic dialects in one model (extra `chatterbox`) |
 | `whisper-turbo` ★ | STT | 1.6 GB | Fast and accurate |
 | `whisper-dialectal` | STT | 3.1 GB | Fine-tuned on 13 Arabic dialects |
 | `cohere-ar` | STT | 4.1 GB | Best Arabic and dialect accuracy; gated (extra `cohere`) |
 | `egytalk-asr` | STT | 460 MB | Small, fast Egyptian Arabic (extra `nemo`) |
+| `cohere-transcribe-2` | STT | 4.3 GB | Among the most accurate open models for Arabic; ungated (extra `cohere`) |
+| `egytalk-aura` | STT | 16 GB | Egyptian Arabic with speaker turns, emotion and noise analysis (extra `aura`) |
 
-All 37, with voices, licenses and hardware notes: the
+All 40, with voices, licenses and hardware notes: the
 [model catalog](https://omarsalah26.github.io/RAWI-docs/reference/models/) and the
 [model hub](https://omarsalah26.github.io/RAWI-docs/hub/). `rawi show <model>` prints a model's license.
 

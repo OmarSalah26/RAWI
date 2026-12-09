@@ -226,6 +226,8 @@ async def transcriptions(
             {"id": i, "start": s.start, "end": s.end, "text": s.text}
             for i, s in enumerate(result.segments)
         ]
+    if result.analysis is not None:  # Rawi extension (EgyTalk-AURA); OpenAI clients ignore it
+        verbose["analysis"] = result.analysis
     return JSONResponse(verbose)
 
 

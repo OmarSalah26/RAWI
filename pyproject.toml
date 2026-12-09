@@ -43,7 +43,8 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-# Heavy STT engine; kept out of the base install. Filled in for real in M3.
+# Cohere Transcribe Arabic (cohere-ar) and Cohere Transcribe 2 (cohere-transcribe-2). Cohere
+# Transcribe 2 needs transformers >= 5.27, which a fresh install gets; the engine checks it.
 cohere = [
     "torch>=2.4",
     "transformers>=5.4.0",
@@ -78,6 +79,15 @@ qwencleo = [
 nemo = [
     "nemo_toolkit[asr]>=2.4",
     "torch>=2.6",
+]
+# EgyTalk-AURA-v1 (Egyptian Arabic transcript + speaker/emotion/noise analysis, Apache-2.0):
+# its remote code re-implements Gemma 4's audio encoder from transformers 5.17 (unchanged
+# through 5.27). Pillow is needed because Gemma4Processor also builds its image processor.
+aura = [
+    "torch>=2.6",
+    "transformers>=5.17.0; python_version >= '3.11'",
+    "accelerate>=1.0",
+    "pillow>=10",
 ]
 # TTS engines from the Arabic TTS Arena. Each pulls in torch; they are separate extras because
 # their pins clash (see [tool.uv] conflicts below), so install only the ones you need.
@@ -170,6 +180,8 @@ conflicts = [
     [{ extra = "qwencleo" }, { extra = "mlx" }],
     [{ extra = "chatterbox" }, { extra = "nemo" }],
     [{ extra = "mlx" }, { extra = "nemo" }],
+    [{ extra = "aura" }, { extra = "qwencleo" }],
+    [{ extra = "aura" }, { extra = "chatterbox" }],
 ]
 
 [build-system]

@@ -87,7 +87,7 @@ Multipart form:
 | `file` | required | wav, flac, ogg directly; mp3, m4a, webm and others through ffmpeg |
 | `model` | `whisper-1` | a Rawi STT model (`whisper-turbo`, `whisper-small`, `cohere-ar`); `whisper-1`, `gpt-4o-transcribe`, `gpt-4o-mini-transcribe` map to `RAWI_DEFAULT_STT` |
 | `language` | `ar` | ISO code, or `auto` to detect (Whisper only) |
-| `response_format` | `json` | `json` (`{"text": …}`), `text`, `verbose_json` (language, duration, segments) |
+| `response_format` | `json` | `json` (`{"text": …}`), `text`, `verbose_json` (language, duration, segments; plus `analysis` from `egytalk-aura`: speakers, emotion, noise per 30 s piece) |
 | `prompt`, `temperature` | | passed to the engine where supported |
 | `keep_alive` | server default | as above |
 

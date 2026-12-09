@@ -9,9 +9,12 @@ Engines today:
 | Engine | Task | Runs | Extra |
 | --- | --- | --- | --- |
 | `tiny_voca_onnx` | TTS | tiny-voca-arabic ONNX exports (CATT diacritizer + phonemizer) | |
+| `tiny_voca_neural_onnx` | TTS | tiny-voca-neural ONNX exports (tokens, stress, voice, speed); front end imported from the pulled `code/`, espeak-ng fork compiled by `rawi pull` via `Engine.after_pull` | |
 | `tiny_voca_cs_onnx` | TTS | tiny-voca code-switching ONNX exports (CATT + MSA rules for Arabic, dizione for English; needs the repo's `phonemizer/` files) | |
 | `faster_whisper` | STT | any CTranslate2 Whisper conversion (`*-ct2`, `Systran/faster-whisper-*`) | |
 | `cohere_asr` | STT | Cohere Transcribe checkpoints (transformers) | `cohere` |
+| `cohere2_asr` | STT | Cohere Transcribe 2 checkpoints (`cohere_asr_v2`, transformers >= 5.27); `options.transcript_mode`: `verbatim` or `clean` | `cohere` |
+| `gemma4_aura` | STT | EgyTalk-AURA (Gemma 4 audio fine-tune with layer fusion, remote code pinned); returns the transcript plus `analysis` (speakers, emotion, noise) | `aura` |
 | `supertonic_onnx` | TTS | Supertonic 3 ONNX graphs | |
 | `qwen3_asr` | STT | Qwen3-ASR transformers checkpoints | `qwen` |
 | `chatterbox` | TTS | Chatterbox Multilingual checkpoints and fine-tunes (`options.t3_file`) | `chatterbox` |

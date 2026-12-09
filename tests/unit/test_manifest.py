@@ -17,6 +17,7 @@ def test_builtin_manifest_is_valid() -> None:
         "tiny-voca-ar-v2",
         "tiny-voca-saudi",
         "tiny-voca-ar-en",
+        "tiny-voca-arz-en",
         "chatterbox-ar",
         "lahgtna",
         "lahgtna-v0",
@@ -44,11 +45,13 @@ def test_builtin_manifest_is_valid() -> None:
         "whisper-large-v3",
         "whisper-medium",
         "cohere-ar",
+        "cohere-transcribe-2",
         "qwen3-asr",
         "sirocco-asr",
         "whisper-dialectal",
         "qwencleo-asr",
         "egytalk-asr",
+        "egytalk-aura",
     ]
     assert m.default_tts == "tiny-voca-ar"
     assert m.default_stt == "whisper-turbo"
