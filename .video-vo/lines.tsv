@@ -1,0 +1,11 @@
+01_myth	يظنُّ كثيرون أنَّ راوي model يأخذُ صوتًا ويُخرجُ نصًّا، أو يأخذُ نصًّا ويُخرجُ صوتًا. لا، راوي ليسَ model.
+02_engine	راوي engine، أي runtime و CLI و API server، يُشغِّلُ الـ models التي تقومُ بذلك.
+03_ollama	لِنفهمْ Ollama أولًا. Ollama ليسَ model، ولا يكتبُ النصَّ بنفسِه. أنتَ تكتبُ ollama pull لـ model مثلِ Llama أو Qwen أو DeepSeek أو Kimi، وغيرِها الكثير، ثُمَّ ollama run. و Ollama هو الذي يُحمِّلُ الـ model، ويُشغِّلُه، ويُعيدُ إليكَ الرَّد.
+03b_rawi	وراوي يعملُ بالطريقةِ نفسِها تمامًا، ولكنْ لـ models الصوتِ العربي. تكتبُ rawi pull لـ model مثلِ tiny-voca أو Habibi أو Whisper، ثُمَّ rawi run. وراوي هو الذي يُحمِّلُ الـ model، ويُشغِّلُه، ويُعيدُ إليكَ صوتًا أو نصًّا.
+04_before	بدونِ راوي، كلُّ model جديدٍ يعني setup جديدًا، و dependencies متعارضة، و glue code، و output format مختلفًا في كلِّ مرة.
+05_after	مع راوي، يكفيكَ أمران: rawi pull، ثُمَّ rawi run. والـ STT بالطريقةِ نفسِها تمامًا.
+06_backends	35 models، منها 27 TTS و 8 STT، على backends مختلفةٍ تمامًا: ONNX Runtime، و CTranslate2، و PyTorch، و transformers، و MLX. وتُشغِّلُها كلَّها بالطريقةِ نفسِها.
+07_handles	يتولّى راوي الـ dependencies، وتحميلَ الـ model، وشكلَ الـ output. كما يُهيِّئُ النصَّ العربي، ويكتبُ الأرقامَ بالحروف، ويُضيفُ التشكيلَ تلقائيًّا.
+08_openai	وعندما تُشغِّلُ rawi serve، يفتحُ لكَ API متوافقًا مع OpenAI، أي OpenAI-compatible. فأيُّ SDK أو tool يتعاملُ مع OpenAI، مثلُ Open WebUI، يكفي أنْ تُغيِّرَ فيه الـ base URL، دونَ تغييرِ سطرٍ واحدٍ من الـ code. ويعملُ كذلكَ مع LiveKit.
+09_not	راوي ليسَ model، وليسَ model قمتُ بتدريبه، وليسَ cloud API ولا خدمةً مدفوعة. كلُّ شيءٍ يعملُ local على جهازِك، ودونَ account.
+10_cta	راوي: 35 models، و interface واحد، وسنواصلُ إضافةَ المزيدِ من الـ models. جرِّبْه على GitHub، وادعمْه بـ star.
