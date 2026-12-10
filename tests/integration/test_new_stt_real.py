@@ -1,13 +1,13 @@
-"""Real downloads of the STT models added 2026-12-09 (Cohere Transcribe 2, EgyTalk-AURA-v1), each
-checked with a TTS → STT round trip (tiny-voca-ar speaks MSA, the model transcribes, CER is
-measured; the bound is loose because EgyTalk-AURA is tuned for dialect).
+"""Real downloads of the STT models added 2026-12-09 and 2026-12-10 (Cohere Transcribe 2 and
+2 Nano, EgyTalk-AURA-v1), each checked with a TTS → STT round trip (tiny-voca-ar speaks MSA, the
+model transcribes, CER is measured; the bound is loose because EgyTalk-AURA is tuned for dialect).
 
 Needs ``rawi[cohere]`` (transformers >= 5.27) or ``rawi[aura]``; a model is skipped without
 its extra. Choose models with ``RAWI_NEW_STT_MODELS`` (comma-separated). Each model's folder is
 deleted after its test.
 
 EgyTalk-AURA is 8B parameters (about 16 GB in bfloat16): run it on a GPU or a machine with
-more than 20 GB of free memory. CI runs only Cohere Transcribe 2.
+more than 20 GB of free memory. CI runs Cohere Transcribe 2 and 2 Nano.
 
 Run with: uv run pytest -m slow tests/integration/test_new_stt_real.py
 """
@@ -28,7 +28,7 @@ from rawi.text.metrics import cer
 pytestmark = pytest.mark.slow
 
 SENTENCE = "مرحبا بكم في راوي، منصة الكلام العربي"
-MODELS = ["cohere-transcribe-2", "egytalk-aura"]
+MODELS = ["cohere-transcribe-2", "cohere-transcribe-2-nano", "egytalk-aura"]
 MAX_CER = 0.4
 
 

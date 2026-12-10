@@ -1,4 +1,4 @@
-"""Fast tests for EgyTalk-AURA-v1 and Cohere Transcribe 2 (no torch, no weights)."""
+"""Fast tests for EgyTalk-AURA-v1 and Cohere Transcribe 2 / 2 Nano (no torch, no weights)."""
 
 from __future__ import annotations
 
@@ -24,7 +24,12 @@ from rawi.registry.manifest import EXTRA_MODULES, Registry
 
 REG = Registry.load()
 SR = 16000
-MODELS = {"egytalk-aura": EgyTalkAuraEngine, "cohere-transcribe-2": Cohere2AsrEngine}
+MODELS = {
+    "egytalk-aura": EgyTalkAuraEngine,
+    "cohere-transcribe-2": Cohere2AsrEngine,
+    "cohere-transcribe-2-nano": Cohere2AsrEngine,
+}
+COHERE2 = ["cohere-transcribe-2", "cohere-transcribe-2-nano"]
 
 ANSWER = {
     "transcription": {"text": "Speaker 1: ازيك\nSpeaker 2: الحمد لله"},
@@ -185,28 +190,32 @@ class FakeCohere2(Cohere2AsrEngine):
         return "مرحبا"
 
 
-def test_cohere2_language_and_auto(tmp_path: Path) -> None:
-    e = FakeCohere2(REG.get("cohere-transcribe-2"), tmp_path)
+@pytest.mark.parametrize("name", COHERE2)
+def test_cohere2_language_and_auto(name: str, tmp_path: Path) -> None:
+    e = FakeCohere2(REG.get(name), tmp_path)
     assert e.transcribe(_speech(), SR, language="ar").text == "مرحبا"
     e.transcribe(_speech(), SR, language="auto")
     assert [c[1] for c in e.calls] == ["ar", None]
 
 
-def test_cohere2_transcript_mode(tmp_path: Path) -> None:
-    e = FakeCohere2(REG.get("cohere-transcribe-2"), tmp_path)
+@pytest.mark.parametrize("name", COHERE2)
+def test_cohere2_transcript_mode(name: str, tmp_path: Path) -> None:
+    e = FakeCohere2(REG.get(name), tmp_path)
     e.transcribe(_speech(), SR, transcript_mode="clean")
     assert e.calls[-1][2] == "clean"
     with pytest.raises(InvalidInputError):
         e.transcribe(_speech(), SR, transcript_mode="tidy")
 
 
-def test_cohere2_rejects_unsupported_language(tmp_path: Path) -> None:
-    e = FakeCohere2(REG.get("cohere-transcribe-2"), tmp_path)
+@pytest.mark.parametrize("name", COHERE2)
+def test_cohere2_rejects_unsupported_language(name: str, tmp_path: Path) -> None:
+    e = FakeCohere2(REG.get(name), tmp_path)
     with pytest.raises(InvalidInputError):
         e.transcribe(_speech(), SR, language="tr")
 
 
-def test_cohere2_splits_long_audio(tmp_path: Path) -> None:
-    e = FakeCohere2(REG.get("cohere-transcribe-2"), tmp_path)
+@pytest.mark.parametrize("name", COHERE2)
+def test_cohere2_splits_long_audio(name: str, tmp_path: Path) -> None:
+    e = FakeCohere2(REG.get(name), tmp_path)
     e.transcribe(_speech(80), SR)
     assert len(e.calls) >= 3 and all(n <= 35 * SR for n, _, _ in e.calls)
