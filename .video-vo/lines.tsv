@@ -1,10 +1,11 @@
 01_myth	ناس كتير فاكرة إن راوي model بياخد صوت ويطلّع نص، أو بياخد نص ويطلّع صوت. لأ، راوي مش model.
 02_engine	راوي engine. يعني runtime و CLI و API server، بيشغّل الـ models اللي بتعمل كده.
-03_ollama	زي Ollama بالظبط. Ollama مش بيكتب نص بنفسه، هو بيشغّل models زي Llama و Qwen و DeepSeek. وراوي نفس الفكرة، بس لـ models الصوت العربي.
+03_ollama	خلّينا نفهم Ollama الأول. Ollama مش model، ومش بيكتب نص بنفسه. إنت بتعمل ollama pull لـ model زي Llama أو Qwen أو DeepSeek أو Kimi، وغيرهم كتير، وبعدين ollama run. و Ollama هو اللي بيحمّل الـ model، ويشغّله، ويرجّعلك الرد.
+03b_rawi	راوي بيشتغل بنفس الطريقة بالظبط، بس لـ models الصوت العربي. بتعمل rawi pull لـ model زي tiny-voca أو Habibi أو Whisper، وبعدين rawi run. وراوي هو اللي بيحمّل الـ model، ويشغّله، ويرجّعلك صوت أو نص.
 04_before	من غير راوي، كل model جديد يعني setup جديد، و dependencies بتضرب في بعض، و glue code، و output format مختلف كل مرة.
 05_after	مع راوي، أمرين بس: rawi pull، وبعدين rawi run. والـ STT بنفس الطريقة بالظبط.
 06_backends	35 models، 27 TTS و 8 STT، على backends مختلفة خالص: ONNX Runtime، و CTranslate2، و PyTorch، و transformers، و MLX. وكلهم بتشغّلهم بنفس الطريقة.
 07_handles	راوي بيتعامل مع الـ dependencies، وتحميل الـ model، وشكل الـ output. وكمان بيظبط النص العربي، ويكتب الأرقام بالحروف، ويحط التشكيل لوحده.
 08_openai	ولما تعمل rawi serve، بيفتحلك API هو OpenAI-compatible. أي SDK أو tool بيكلّم OpenAI، زي Open WebUI، غيّر الـ base URL بس، من غير ما تغيّر ولا سطر code. وكمان شغّال مع LiveKit.
 09_not	راوي مش model، ومش حاجة أنا عملتلها training، ومش cloud API ولا خدمة مدفوعة. كله local على جهازك، ومن غير account.
-10_cta	راوي: 35 models، و interface واحد، ولسه هنكمّل نضيف models أكتر. جرّبه على GitHub، وادعمه بـ star.
+10_cta	راوي: 35 models، و interface واحد، ولسه هنضيف مودلز تاني وتاني. جرّبه على GitHub، وادعمه بـ star.
