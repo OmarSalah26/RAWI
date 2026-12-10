@@ -1,0 +1,31 @@
+name: video voiceover (temporary)
+on:
+  push:
+    branches: [claude/project-thread-jc4jzs]
+    paths: [".video-vo/**", ".github/workflows/video-voiceover.yml"]
+permissions:
+  contents: write
+jobs:
+  vo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+      - name: Install (CPU torch + chatterbox, like CI's arena-tts job)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          uv sync --python 3.11
+          uv pip install --index-url https://download.pytorch.org/whl/cpu "torch==2.6.0" "torchaudio==2.6.0"
+          uv pip install "chatterbox-tts>=0.1.7" "setuptools<81"
+      - run: .video-vo/synth.sh
+      - run: uv run --no-sync python .video-vo/align.py
+      - name: Commit audio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .video-vo/out
+          git commit -m "chore: Lahgtna voiceover (temporary)"
+          git push
