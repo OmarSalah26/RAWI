@@ -1,0 +1,24 @@
+name: video voiceover (temporary)
+on:
+  push:
+    branches: [claude/project-thread-jc4jzs]
+    paths: [".video-vo/**", ".github/workflows/video-voiceover.yml"]
+permissions:
+  contents: write
+jobs:
+  vo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: uv sync --python 3.11
+      - run: .video-vo/synth.sh
+      - run: uv run python .video-vo/align.py
+      - name: Commit audio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .video-vo/out
+          git commit -m "chore: tiny-voca-ar-en voiceover for explainer video (temporary)"
+          git push
