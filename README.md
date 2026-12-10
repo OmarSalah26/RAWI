@@ -87,7 +87,7 @@ Simpler still: `rawi pull <model>` notices a missing extra and offers to install
 | `qwencleo` | `qwencleo-asr` | Not with `qwen`, `cohere`, `sirocco`, `omnivoice`, `mlx` |
 | `nemo` | `egytalk-asr` | Not with `mlx` |
 | `aura` | `egytalk-aura` | Not with `qwencleo`, `chatterbox`. About 16 GB, GPU recommended |
-| `cohere` | `cohere-ar`, `cohere-transcribe-2` | `cohere-ar` is gated: accept the terms and set `HF_TOKEN`. `cohere-transcribe-2` needs transformers 5.27+ |
+| `cohere` | `cohere-ar`, `cohere-transcribe-2`, `cohere-transcribe-2-nano` | `cohere-ar` is gated: accept the terms and set `HF_TOKEN`. `cohere-transcribe-2` and its nano need transformers 5.27+ |
 | `chatterbox` | `chatterbox-ar`, `lahgtna`, `lahgtna-v0` | Must be the only extra in its environment |
 | `voxcpm` | `voxcpm2` | GPU recommended |
 | `f5` | `silma-tts`, `habibi-*`, `arabic-f5` | Some voices non-commercial |
@@ -125,7 +125,7 @@ offers to download the model. Every command is explained in [docs/CLI.md](docs/C
 
 ## Models
 
-40 models: 28 for speech synthesis and 12 for transcription. ★ marks the default.
+41 models: 28 for speech synthesis and 13 for transcription. ★ marks the default.
 
 | Model | Task | Size | Notes |
 | --- | --- | --- | --- |
@@ -139,9 +139,10 @@ offers to download the model. Every command is explained in [docs/CLI.md](docs/C
 | `cohere-ar` | STT | 4.1 GB | Best Arabic and dialect accuracy; gated (extra `cohere`) |
 | `egytalk-asr` | STT | 460 MB | Small, fast Egyptian Arabic (extra `nemo`) |
 | `cohere-transcribe-2` | STT | 4.3 GB | Among the most accurate open models for Arabic; ungated (extra `cohere`) |
+| `cohere-transcribe-2-nano` | STT | 920 MB | Cohere Transcribe 2's small, fast sibling (0.5B); ungated (extra `cohere`) |
 | `egytalk-aura` | STT | 16 GB | Egyptian Arabic with speaker turns, emotion and noise analysis (extra `aura`) |
 
-All 40, with voices, licenses and hardware notes: the
+All 41, with voices, licenses and hardware notes: the
 [model catalog](https://omarsalah26.github.io/RAWI-docs/reference/models/) and the
 [model hub](https://omarsalah26.github.io/RAWI-docs/hub/). `rawi show <model>` prints a model's license.
 

@@ -967,6 +967,27 @@ models:
     description_ar: "Cohere Transcribe 2: من أدق النماذج المفتوحة للعربية ولهجاتها، يكتشف اللغة تلقائيًا ولا يحتاج إلى قبول شروط"
     description_en: "Cohere Transcribe 2 (2B): among the most accurate open models for Arabic, 14 languages, language detection, ungated. Needs rawi[cohere] with transformers >= 5.27."
 
+  # Requested 2026-12-10. Cohere Transcribe 2 Nano: the same architecture and features as
+  # cohere-transcribe-2 (cohere_asr_v2, same engine) at 456M parameters, about a fifth of the
+  # size. Open Universal Arabic ASR Leaderboard WER 22.29 (cohere-transcribe-2: 19.96).
+  - name: cohere-transcribe-2-nano
+    task: stt
+    engine: cohere2_asr
+    repo: CohereLabs/cohere-transcribe-2.0-nano
+    revision: 5c711e69110b7a9759876fe2e1ad4d831ab7bdc8   # verified 2026-12-10
+    files: ["config.json", "generation_config.json", "processor_config.json",
+            "special_tokens_map.json", "tokenizer.json", "tokenizer_config.json",
+            "chat_template.jinja", "model.safetensors"]
+    dialects: [msa, gulf, egyptian, levantine, maghrebi]
+    languages: [ar, en, fr, de, it, es, pt, el, nl, pl, zh, ja, ko, vi]
+    sample_rate: 16000
+    size_mb: 920
+    license: Apache-2.0
+    gated: false
+    requires_extra: cohere
+    description_ar: "Cohere Transcribe 2 Nano: نسخة صغيرة وسريعة (0.5B) من Cohere Transcribe 2 بالمزايا نفسها، دقيقة في العربية ولهجاتها ولا تحتاج إلى قبول شروط"
+    description_en: "Cohere Transcribe 2 Nano (0.5B): the small, fast sibling of Cohere Transcribe 2 with the same features, 14 languages, ungated. Needs rawi[cohere] with transformers >= 5.27."
+
   # From the Open Universal Arabic ASR Leaderboard (avg WER 33.36: better than whisper-large-v3).
   - name: qwen3-asr
     task: stt

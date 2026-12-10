@@ -43,8 +43,9 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-# Cohere Transcribe Arabic (cohere-ar) and Cohere Transcribe 2 (cohere-transcribe-2). Cohere
-# Transcribe 2 needs transformers >= 5.27, which a fresh install gets; the engine checks it.
+# Cohere Transcribe Arabic (cohere-ar), Cohere Transcribe 2 (cohere-transcribe-2) and its Nano
+# (cohere-transcribe-2-nano). Cohere Transcribe 2 needs transformers >= 5.27, which a fresh
+# install gets; the engine checks it.
 cohere = [
     "torch>=2.4",
     "transformers>=5.4.0",

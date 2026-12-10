@@ -120,7 +120,7 @@ jobs:
         run: uv run --no-sync pytest -m slow tests/integration/test_egyptian_asr_real.py -rs -s
 
   cohere-transcribe-2:
-    # Cohere Transcribe 2 (2B, ungated) on CPU torch. EgyTalk-AURA (8B, ~16 GB) does not fit
+    # Cohere Transcribe 2 Nano (0.5B) and Cohere Transcribe 2 (2B), both ungated, on CPU torch. EgyTalk-AURA (8B, ~16 GB) does not fit
     # a hosted runner, so it is covered by the mocked unit tests only.
     name: integration / cohere-transcribe-2
     runs-on: ubuntu-latest
@@ -139,7 +139,7 @@ jobs:
           uv pip install "transformers>=5.27.0" "accelerate>=1.0"
       - name: Round trip from tiny-voca-ar
         env:
-          RAWI_NEW_STT_MODELS: cohere-transcribe-2
+          RAWI_NEW_STT_MODELS: cohere-transcribe-2-nano,cohere-transcribe-2
         run: uv run --no-sync pytest -m slow tests/integration/test_new_stt_real.py -rs -s
 
   arena-tts:

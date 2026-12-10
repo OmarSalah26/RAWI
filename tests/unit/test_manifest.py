@@ -46,6 +46,7 @@ def test_builtin_manifest_is_valid() -> None:
         "whisper-medium",
         "cohere-ar",
         "cohere-transcribe-2",
+        "cohere-transcribe-2-nano",
         "qwen3-asr",
         "sirocco-asr",
         "whisper-dialectal",

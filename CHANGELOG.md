@@ -5,6 +5,14 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Models requested 2026-12-10
+- `cohere-transcribe-2-nano` (CohereLabs/cohere-transcribe-2.0-nano, Apache-2.0, ungated):
+  Cohere Transcribe 2 Nano, 456M parameters (about 0.9 GB), with the same features as
+  `cohere-transcribe-2` (14 languages, language detection, `transcript_mode`). Same
+  architecture, so it runs on the existing `cohere2_asr` engine and `cohere` extra
+  (transformers >= 5.27). Open Universal Arabic ASR Leaderboard WER 22.29 (the 2B model:
+  19.96). The `cohere-transcribe-2` CI job now runs a real round trip for both models.
+
 ### Models requested 2026-12-09
 - `cohere-transcribe-2` (CohereLabs/cohere-transcribe-2.0, Apache-2.0, ungated): the successor
   of Cohere Transcribe, 14 languages with Arabic, language detection, verbatim or clean
