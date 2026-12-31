@@ -5,6 +5,19 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### TinyASR (Telegram)
+- New STT model `tinyasr-ar` (TelegramMessenger/TinyASR, Apache-2.0): 34 MB, Arabic and its
+  dialects on the CPU, with punctuation and segment timestamps. Works with the base install.
+- `--language` / `language` takes `ar` or a dialect code: `ar-EG`, `ar-Levantine`, `ar-Gulf`,
+  `ar-IQ`, `ar-MA`, `ar-DZ`, `ar-TN`, `ar-LY`, `ar-SD`, `ar-YE`, `ar-MR`. The API's `prompt` is
+  passed as context (names and terms to favour).
+- New engine `tinyasr`: runs the author's WebAssembly build in-process with `wasmtime`, a new core
+  dependency, so no Rust toolchain or native library is needed.
+
+### Fixed
+- `rawi-speech[voxcpm]` (`voxcpm2`) and `rawi-speech[nemo]` (`egytalk-asr`) failed to load with
+  PyTorch 2.16, which removed `torch.jit.script`. Both extras now ask for `torch<2.16`.
+
 ### Easier model lists and a CLI guide
 - `rawi models` on its own now lists every model you can download (it used to print help).
   `rawi models available` still works. Both take `--task tts` or `--task stt` (`-t`).

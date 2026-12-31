@@ -99,6 +99,11 @@
 - Default model: `deepdml/faster-whisper-large-v3-turbo-ct2` (alias `whisper-turbo`). Also register `Systran/faster-whisper-small` (alias `whisper-small`) for low-RAM machines. Added from the Open Universal Arabic ASR Leaderboard (2026-12-03): `Systran/faster-whisper-large-v3` (`whisper-large-v3`, avg WER 36.9 vs 40.1 for turbo) and `Systran/faster-whisper-medium` (`whisper-medium`). From the wider Hub search: `SohailElsek/whisper-large-v3-arabic-dialectal-v2-ct2` (`whisper-dialectal`, 13 Arabic dialects).
 - Purpose: works out of the box without an HF token; proves the multi-engine design.
 
+### 1.3b STT — `TelegramMessenger/TinyASR` (`tinyasr-ar`, added 2026-12-31)
+- INT4 Zipformer, 30 MB, Apache-2.0, ungated, CPU only. Published FLEURS Arabic WER 5.0 (CER 2.0), Common Voice 17 WER 6.2 (CER 1.8).
+- The library is Rust/C with no official Python package (the `tinyasr` package on PyPI is third-party, GPL-3.0 and needs Python 3.12+). Rawi runs the author's WebAssembly build in-process with `wasmtime` (core dependency): same C API, no compiler. The `.wasm` comes from the GitHub repo, pinned by commit and SHA-256.
+- One language per call, no detection: `ar` or a dialect code (`ar-EG`, `ar-Gulf`, `ar-MA`...). Own VAD and long-audio windowing; word times. Arabic only: English words mostly come out in Arabic letters. Single-threaded.
+
 ---
 
 ## 2. Tech stack

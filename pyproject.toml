@@ -36,6 +36,7 @@ dependencies = [
     "soundfile>=0.12",
     "soxr>=0.4",
     "faster-whisper>=1.1",
+    "wasmtime>=40",  # runs the TinyASR WebAssembly runtime (no compiler, no native library)
     "fastapi>=0.115",
     "uvicorn>=0.30",
     "python-multipart>=0.0.9",
@@ -77,7 +78,7 @@ qwencleo = [
 # NVIDIA NeMo ASR models: EgypTalk-ASR-v2 (Egyptian Arabic FastConformer, CC-BY-4.0).
 nemo = [
     "nemo_toolkit[asr]>=2.4",
-    "torch>=2.6",
+    "torch>=2.6,<2.16",  # nemo_toolkit 3.0 uses torch.jit.script, removed in 2.16
 ]
 # TTS engines from the Arabic TTS Arena. Each pulls in torch; they are separate extras because
 # their pins clash (see [tool.uv] conflicts below), so install only the ones you need.
@@ -90,6 +91,7 @@ chatterbox = [
 # VoxCPM 2 (Apache-2.0).
 voxcpm = [
     "voxcpm>=2.0.3",
+    "torch<2.16",  # voxcpm 2.0.3 uses torch.jit.script, removed in 2.16
 ]
 # F5-TTS checkpoints: SILMA TTS and Habibi.
 f5 = [
@@ -230,7 +232,7 @@ ignore_errors = true
 follow_imports = "skip"
 
 [[tool.mypy.overrides]]
-module = ["onnxruntime", "onnxruntime.*", "faster_whisper", "faster_whisper.*", "soxr", "soundfile", "torch", "torch.*", "transformers", "transformers.*", "chatterbox.*", "voxcpm", "voxcpm.*", "f5_tts.*", "kokoro", "kokoro.*", "misaki.*", "safetensors.*", "TTS.*", "pyarrow", "pyarrow.*", "omnivoice", "omnivoice.*", "mlx", "mlx.*", "mlx_audio", "mlx_audio.*", "qwen_asr", "qwen_asr.*", "nemo", "nemo.*"]
+module = ["onnxruntime", "onnxruntime.*", "faster_whisper", "faster_whisper.*", "soxr", "soundfile", "torch", "torch.*", "transformers", "transformers.*", "chatterbox.*", "voxcpm", "voxcpm.*", "f5_tts.*", "kokoro", "kokoro.*", "misaki.*", "safetensors.*", "TTS.*", "pyarrow", "pyarrow.*", "omnivoice", "omnivoice.*", "mlx", "mlx.*", "mlx_audio", "mlx_audio.*", "qwen_asr", "qwen_asr.*", "nemo", "nemo.*", "wasmtime", "wasmtime.*"]
 ignore_missing_imports = true
 
 [[tool.mypy.overrides]]
