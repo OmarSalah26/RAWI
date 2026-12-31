@@ -57,3 +57,6 @@ completed as each component lands (see CHANGELOG.md).
   Loaded at runtime with qwen-asr (Apache-2.0, Alibaba Qwen team).
 - EgypTalk-ASR-v2 (NAMAA-Space/EgypTalk-ASR-v2), CC-BY-4.0, by NAMAA, fine-tuned from NVIDIA
   stt_ar_fastconformer_hybrid_large_pcd_v1.0. Loaded at runtime with NVIDIA NeMo (Apache-2.0).
+- TinyASR (TelegramMessenger/TinyASR, github.com/dkaraush/tinyasr), Apache-2.0, with Silero VAD
+  (MIT). The model and its WebAssembly runtime are downloaded by `rawi pull` and run with
+  wasmtime (Apache-2.0 WITH LLVM-exception).

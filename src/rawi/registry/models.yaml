@@ -1012,3 +1012,25 @@ models:
     description_ar: "EgypTalk: نموذج FastConformer صغير وسريع للهجة المصرية (NeMo)"
     description_en: "EgypTalk-ASR-v2: small, fast FastConformer for Egyptian Arabic (NVIDIA NeMo). Needs rawi[nemo]."
 
+  # Telegram's on-device recognizer (Dec 2026). FLEURS Arabic WER 5.0, Common Voice 17 WER 6.2.
+  - name: tinyasr-ar
+    task: stt
+    engine: tinyasr
+    repo: TelegramMessenger/TinyASR
+    revision: 0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239   # verified 2026-12-31
+    files: ["models/ar.tzf.gz", "models/silero_vad.onnx.gz"]
+    assets:
+      # The runtime (Apache-2.0), built for WebAssembly by its author. Not on Hugging Face.
+      - url: https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/web/tinyasr-relaxed.wasm
+        sha256: 02f5b68c069a71596817992adfdfeb1657e979b39fdb9463c48ecbef7acf1e1d
+        dest: runtime
+        size_mb: 1
+    dialects: [msa, egyptian, levantine, gulf, iraqi, maghrebi, sudanese, yemeni]
+    # The codes the model file names (it does not detect the dialect; plain "ar" is the default).
+    languages: [ar, ar-EG, ar-Levantine, ar-Gulf, ar-IQ, ar-MA, ar-DZ, ar-TN, ar-LY, ar-SD, ar-YE, ar-MR]
+    sample_rate: 16000
+    size_mb: 34
+    license: Apache-2.0
+    gated: false
+    description_ar: "TinyASR من تيليجرام: نموذج صغير جدًا (30 ميجابايت) وسريع للعربية ولهجاتها، يعمل على المعالج"
+    description_en: "TinyASR by Telegram: tiny (30 MB), fast Arabic and dialect speech-to-text on the CPU, with punctuation and timestamps."

@@ -11,6 +11,7 @@ Engines today:
 | `tiny_voca_onnx` | TTS | tiny-voca-arabic ONNX exports (CATT diacritizer + phonemizer) | |
 | `tiny_voca_cs_onnx` | TTS | tiny-voca code-switching ONNX exports (CATT + MSA rules for Arabic, dizione for English; needs the repo's `phonemizer/` files) | |
 | `faster_whisper` | STT | any CTranslate2 Whisper conversion (`*-ct2`, `Systran/faster-whisper-*`) | |
+| `tinyasr` | STT | TinyASR `.tzf` packs through its WebAssembly runtime (`options`: `model`, `vad`, `wasm`) | |
 | `cohere_asr` | STT | Cohere Transcribe checkpoints (transformers) | `cohere` |
 | `supertonic_onnx` | TTS | Supertonic 3 ONNX graphs | |
 | `qwen3_asr` | STT | Qwen3-ASR transformers checkpoints | `qwen` |

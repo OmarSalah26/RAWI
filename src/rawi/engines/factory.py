@@ -28,6 +28,7 @@ ENGINES: dict[str, str] = {
     "sirocco_asr": "rawi.engines.stt.sirocco:SiroccoAsrEngine",
     "qwen_asr_pkg": "rawi.engines.stt.qwen_asr_pkg:QwenAsrPackageEngine",
     "nemo_asr": "rawi.engines.stt.nemo_asr:NemoAsrEngine",
+    "tinyasr": "rawi.engines.stt.tinyasr:TinyAsrEngine",
 }
 
 
