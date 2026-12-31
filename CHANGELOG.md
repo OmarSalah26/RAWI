@@ -14,6 +14,10 @@ All notable changes to this project are documented here. The format follows
 - New engine `tinyasr`: runs the author's WebAssembly build in-process with `wasmtime`, a new core
   dependency, so no Rust toolchain or native library is needed.
 
+### Fixed
+- `rawi-speech[voxcpm]` (`voxcpm2`) and `rawi-speech[nemo]` (`egytalk-asr`) failed to load with
+  PyTorch 2.16, which removed `torch.jit.script`. Both extras now ask for `torch<2.16`.
+
 ### Easier model lists and a CLI guide
 - `rawi models` on its own now lists every model you can download (it used to print help).
   `rawi models available` still works. Both take `--task tts` or `--task stt` (`-t`).

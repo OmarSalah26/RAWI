@@ -112,7 +112,7 @@ jobs:
       - name: Install (CPU-only torch)
         run: |
           uv sync --extra dev --python 3.11
-          uv pip install --index-url https://download.pytorch.org/whl/cpu "torch>=2.6" "torchaudio>=2.6"
+          uv pip install --index-url https://download.pytorch.org/whl/cpu "torch>=2.6,<2.16" "torchaudio>=2.6,<2.16"
           uv pip install ${{ matrix.packages }}
       - name: Round trip from tiny-voca-ar
         env:
@@ -142,7 +142,7 @@ jobs:
             packages: '"chatterbox-tts>=0.1.7" "setuptools<81"'
           - extra: voxcpm
             models: voxcpm2
-            torch: ">=2.5"
+            torch: ">=2.5,<2.16"  # voxcpm 2.0.3 uses torch.jit.script, removed in 2.16
             packages: '"voxcpm>=2.0.3"'
           - extra: xtts
             models: fasih,xtts-v2
