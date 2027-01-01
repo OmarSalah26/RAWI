@@ -456,10 +456,17 @@ def rm(
     """Delete a downloaded model."""
     store = _store()
     local = store.require(model)
+    con = _console()
+    if users := store.dependents(model):
+        con.print(f"[yellow]Note:[/] {', '.join(users)} will stop working without {model}.")
     if not yes:
         confirm(f"Delete {local.name} ({_fmt_mb(local.size_mb)})?", abort=True)
     store.remove(model)
-    _console().print(f"Deleted {model}")
+    con.print(f"Deleted {model}")
+    base = store.get(local.spec.base_model) if local.spec.base_model else None
+    if base is not None and not store.dependents(base.name):
+        text = f"Its base model is still downloaded ({_fmt_mb(base.size_mb)}). Delete it too"
+        con.print(_hint(text, f"rawi rm {base.name}"))
 
 
 @app.command()

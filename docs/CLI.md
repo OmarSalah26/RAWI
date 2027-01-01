@@ -107,6 +107,9 @@ rawi rm tiny-voca-ar      # asks first:  ? Delete tiny-voca-ar (114 MB)? [y/N]
 rawi rm tiny-voca-ar -y   # no question
 ```
 
+If another downloaded model is built on the one you delete (`masry-speech` uses `voxcpm2`), it says so
+before asking.
+
 ## Speak and transcribe: `rawi run`
 
 ```text

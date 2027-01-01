@@ -44,6 +44,7 @@ ENGINES = {
     "f5_tts": "F5-TTS",
     "chatterbox": "Chatterbox",
     "voxcpm": "VoxCPM",
+    "masry_speech": "Masry-Speech",
     "kokoro": "Kokoro",
     "mlx_audio": "MLX Audio",
     "omnivoice": "OmniVoice",

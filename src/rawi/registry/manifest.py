@@ -78,6 +78,9 @@ class ModelSpec(_Strict):
     requires_extra: str | None = None
     # Default per-call engine options (e.g. tiny-voca's case_endings: false for dialect voices).
     options: dict[str, str | int | float | bool] = {}
+    # For adapters (LoRA): the built-in model they sit on. `rawi pull` fetches it too, into its own
+    # folder, so it is shared with that model instead of downloaded twice.
+    base_model: str | None = None
     description_ar: str | None = None
     description_en: str | None = None
 

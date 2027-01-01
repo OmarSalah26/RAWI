@@ -50,16 +50,20 @@ class VoxCPMEngine(TorchTTSEngine):
         d = self.model_dir
         return [d / "config.json", d / "model.safetensors", d / "audiovae.pth"]
 
-    def _load_model(self, device: str) -> None:
+    def _open(self, path: Path, device: str, **kwargs: Any) -> Any:
         from voxcpm import VoxCPM
 
-        self._model = VoxCPM(
-            voxcpm_model_path=str(self.model_dir),
+        return VoxCPM(
+            voxcpm_model_path=str(path),
             zipenhancer_model_path=None,
             enable_denoiser=False,
             optimize=False,
             device=device,
+            **kwargs,
         )
+
+    def _load_model(self, device: str) -> None:
+        self._model = self._open(self.model_dir, device)
         self.sample_rate = int(self._model.tts_model.sample_rate)
 
     def _unload_model(self) -> None:
