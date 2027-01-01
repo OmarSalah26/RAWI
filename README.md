@@ -125,7 +125,7 @@ offers to download the model. Every command is explained in [docs/CLI.md](docs/C
 
 ## Models
 
-41 models: 28 for speech synthesis and 13 for transcription. ★ marks the default.
+42 models: 28 for speech synthesis and 14 for transcription. ★ marks the default.
 
 | Model | Task | Size | Notes |
 | --- | --- | --- | --- |
@@ -134,6 +134,7 @@ offers to download the model. Every command is explained in [docs/CLI.md](docs/C
 | `tiny-voca-saudi` | TTS | 110 MB | Saudi (Gulf) voice |
 | `tiny-voca-arz-en` | TTS | 160 MB | Egyptian Arabic with English words, two voices; `rawi pull` compiles its phonemizer (needs CMake) |
 | `lahgtna` | TTS | 3.2 GB | Arabic dialects in one model (extra `chatterbox`) |
+| `tinyasr-ar` | STT | 34 MB | Telegram's TinyASR: Arabic and dialects, fast on the CPU, timestamps |
 | `whisper-turbo` ★ | STT | 1.6 GB | Fast and accurate |
 | `whisper-dialectal` | STT | 3.1 GB | Fine-tuned on 13 Arabic dialects |
 | `cohere-ar` | STT | 4.1 GB | Best Arabic and dialect accuracy; gated (extra `cohere`) |
@@ -142,7 +143,7 @@ offers to download the model. Every command is explained in [docs/CLI.md](docs/C
 | `cohere-transcribe-2-nano` | STT | 920 MB | Cohere Transcribe 2's small, fast sibling (0.5B); ungated (extra `cohere`) |
 | `egytalk-aura` | STT | 16 GB | Egyptian Arabic with speaker turns, emotion and noise analysis (extra `aura`) |
 
-All 41, with voices, licenses and hardware notes: the
+All 42, with voices, licenses and hardware notes: the
 [model catalog](https://omarsalah26.github.io/RAWI-docs/reference/models/) and the
 [model hub](https://omarsalah26.github.io/RAWI-docs/hub/). `rawi show <model>` prints a model's license.
 

@@ -31,6 +31,7 @@ ENGINES: dict[str, str] = {
     "tiny_voca_neural_onnx": "rawi.engines.tts.tiny_voca_neural:TinyVocaNeuralEngine",
     "cohere2_asr": "rawi.engines.stt.cohere2:Cohere2AsrEngine",
     "gemma4_aura": "rawi.engines.stt.gemma4_aura:EgyTalkAuraEngine",
+    "tinyasr": "rawi.engines.stt.tinyasr:TinyAsrEngine",
 }
 
 

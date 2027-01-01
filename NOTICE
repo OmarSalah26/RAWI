@@ -68,3 +68,6 @@ completed as each component lands (see CHANGELOG.md).
 - EgyTalk-AURA-v1 (NAMAA-Space/EgyTalk-AURA-v1), Apache-2.0, by NAMAA, fine-tuned from Google
   Gemma 4 E4B-it. Its modeling_gemma4_audio_fusion.py is downloaded with the weights (pinned
   commit) and run by transformers with trust_remote_code.
+- TinyASR (TelegramMessenger/TinyASR, github.com/dkaraush/tinyasr), Apache-2.0, with Silero VAD
+  (MIT). The model and its WebAssembly runtime are downloaded by `rawi pull` and run with
+  wasmtime (Apache-2.0 WITH LLVM-exception).
