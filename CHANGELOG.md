@@ -48,6 +48,8 @@ All notable changes to this project are documented here. The format follows
 ### Fixed
 - `rawi-speech[voxcpm]` (`voxcpm2`) and `rawi-speech[nemo]` (`egytalk-asr`) failed to load with
   PyTorch 2.16, which removed `torch.jit.script`. Both extras now ask for `torch<2.16`.
+- CI: the `cohere-transcribe-2` job passed while skipping its tests (the `cohere` extra was only
+  partly installed). It now runs both real round trips, and fails if it cannot.
 
 ### Easier model lists and a CLI guide
 - `rawi models` on its own now lists every model you can download (it used to print help).
