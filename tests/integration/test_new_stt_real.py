@@ -55,7 +55,10 @@ def spoken(store: Store) -> tuple[object, int]:
 def test_round_trip(name: str, store: Store, spoken: tuple[object, int]) -> None:
     spec = Registry.load().get(name)
     if spec.requires_extra and not extra_installed(spec.requires_extra):
-        pytest.skip(f'needs rawi[{spec.requires_extra}]: pip install "rawi[{spec.requires_extra}]"')
+        message = f'needs pip install "rawi-speech[{spec.requires_extra}]"'
+        if os.environ.get("RAWI_NEW_STT_MODELS"):
+            pytest.fail(message)  # asked for by name (CI): a skip would look like a pass
+        pytest.skip(message)
     local = store.pull(spec)
     try:
         engine = create_engine(local.spec, local.path, "cpu")
