@@ -373,6 +373,8 @@ def _transcribe(
             result = engine.transcribe(audio, sr, language=None if language == "auto" else language)
         took = time.perf_counter() - start
         text, duration, as_json = result.text, result.duration_s, asdict(result)
+        if as_json.get("analysis") is None:
+            as_json.pop("analysis", None)
     if fmt == "json":
         typer.echo(json.dumps(as_json, ensure_ascii=False, indent=2))
     else:

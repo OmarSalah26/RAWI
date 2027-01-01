@@ -78,6 +78,21 @@ class MissingExtraError(RawiError):
         self.extra = extra
 
 
+class DependencyVersionError(RawiError):
+    """An installed package is too old for this model."""
+
+    http_status = 400
+    error_type = "invalid_request_error"
+    code = "dependency_version"
+
+    def __init__(self, name: str, package: str, required: str, found: str) -> None:
+        super().__init__(
+            f"Model '{name}' needs {package}{required}, but {found} is installed.",
+            fix=f'pip install --upgrade "{package}{required}"',
+        )
+        self.name = name
+
+
 class GatedModelError(RawiError):
     """Hugging Face refused the download: terms not accepted or no token."""
 

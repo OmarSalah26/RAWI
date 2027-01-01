@@ -5,6 +5,52 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Models requested 2026-12-10
+- `cohere-transcribe-2-nano` (CohereLabs/cohere-transcribe-2.0-nano, Apache-2.0, ungated):
+  Cohere Transcribe 2 Nano, 456M parameters (about 0.9 GB), with the same features as
+  `cohere-transcribe-2` (14 languages, language detection, `transcript_mode`). Same
+  architecture, so it runs on the existing `cohere2_asr` engine and `cohere` extra
+  (transformers >= 5.27). Open Universal Arabic ASR Leaderboard WER 22.29 (the 2B model:
+  19.96). The `cohere-transcribe-2` CI job now runs a real round trip for both models.
+
+### Models requested 2026-12-09
+- `cohere-transcribe-2` (CohereLabs/cohere-transcribe-2.0, Apache-2.0, ungated): the successor
+  of Cohere Transcribe, 14 languages with Arabic, language detection, verbatim or clean
+  transcripts (`transcript_mode`). New engine `cohere2_asr` on the existing `cohere` extra; it
+  needs transformers >= 5.27 (what a fresh install gets) and says how to upgrade otherwise. The
+  extra's floor stays lower because 5.27 needs huggingface-hub 2.4, which `f5` can't share.
+  CI job `cohere-transcribe-2` runs a real tiny-voca-ar round trip.
+- `egytalk-aura` (NAMAA-Space/EgyTalk-AURA-v1, Apache-2.0): Gemma 4 E4B fine-tune (8B) for
+  Egyptian Arabic that returns a transcript with `Speaker N:` turns plus an audio analysis
+  (speaker count, gender, age group, speaking rate, emotion, overlap, noise, code-switching).
+  New engine `gemma4_aura` and extra `aura` (transformers >= 5.17, which the model's remote
+  code targets; its audio encoder is unchanged through 5.27). Mocked unit tests only: the model needs about 16 GB, more than a CI runner.
+- `tiny-voca-arz-en` (oddadmix/tiny-voca-neural-egyptian-code-switching, Apache-2.0): Egyptian
+  Arabic with English words mixed in, female and male voices, tiny-voca-neural (neural
+  generator). New engine `tiny_voca_neural_onnx` on onnxruntime; its front end is the model's
+  own `code/` (pinned with the weights). `rawi pull` compiles the bundled Cairene espeak-ng fork
+  (GPL-3.0) once through a new `Engine.after_pull` hook; it needs CMake and a C compiler
+  (macOS, Linux; not Windows yet). Pitch shifting is not supported by this model.
+- New error `DependencyVersionError` (`dependency_version`) when an installed package is too
+  old for a model, with the upgrade command.
+- `TranscriptResult.analysis`: optional per-piece annotations. The API's `verbose_json` and
+  `rawi run --format json` include it as `analysis` when a model gives it.
+
+### TinyASR (Telegram)
+- New STT model `tinyasr-ar` (TelegramMessenger/TinyASR, Apache-2.0): 34 MB, Arabic and its
+  dialects on the CPU, with punctuation and segment timestamps. Works with the base install.
+- `--language` / `language` takes `ar` or a dialect code: `ar-EG`, `ar-Levantine`, `ar-Gulf`,
+  `ar-IQ`, `ar-MA`, `ar-DZ`, `ar-TN`, `ar-LY`, `ar-SD`, `ar-YE`, `ar-MR`. The API's `prompt` is
+  passed as context (names and terms to favour).
+- New engine `tinyasr`: runs the author's WebAssembly build in-process with `wasmtime`, a new core
+  dependency, so no Rust toolchain or native library is needed.
+
+### Fixed
+- `rawi-speech[voxcpm]` (`voxcpm2`) and `rawi-speech[nemo]` (`egytalk-asr`) failed to load with
+  PyTorch 2.16, which removed `torch.jit.script`. Both extras now ask for `torch<2.16`.
+- CI: the `cohere-transcribe-2` job passed while skipping its tests (the `cohere` extra was only
+  partly installed). It now runs both real round trips, and fails if it cannot.
+
 ### Easier model lists and a CLI guide
 - `rawi models` on its own now lists every model you can download (it used to print help).
   `rawi models available` still works. Both take `--task tts` or `--task stt` (`-t`).
@@ -224,6 +270,9 @@ All notable changes to this project are documented here. The format follows
 - After the first real CI run: `voxtral-tts` now uses the 4-bit MLX conversion (2.5 GB instead
   of 8 GB, fits 8 GB Macs and the CI runner); `moss-tts-nano` was removed (no recognizable Arabic,
   CER 0.8); the `xtts` extra installs `coqui-tts[codec]` (torchcodec, needed with torch >= 2.9).
+- Main CI follow-ups: `habibi` and `arabic-f5` round trip at CER 0.000; the XTTS engine no longer
+  chains `Xtts.eval()` (it returns None), and the `mlx` extra requires `mistral-common>=1.13`
+  (Voxtral's `tekken.json` uses `voice_num_audio_tokens`).
 ### Documentation on GitHub Pages
 - The model hub deploy (`hub.yml`) now also builds the MkDocs site from `website/` and publishes
   it at https://omarsalah26.github.io/RAWI/docs/. The hub page links to it, and the README's

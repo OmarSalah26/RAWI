@@ -42,6 +42,9 @@ class TranscriptResult:
     language: str
     duration_s: float
     segments: list[Segment] | None = None
+    #: Extra per-piece annotations from models that give them (EgyTalk-AURA's audio_analysis:
+    #: speakers, emotion, noise, ...), one dict per piece of at most 30 s.
+    analysis: list[dict[str, Any]] | None = None
 
 
 class Engine(ABC):
@@ -57,6 +60,11 @@ class Engine(ABC):
 
     @abstractmethod
     def unload(self) -> None: ...
+
+    @classmethod
+    def after_pull(cls, spec: ModelSpec, model_dir: Path) -> None:
+        """One-time setup after ``rawi pull`` downloads the files (e.g. compiling a helper)."""
+        return None
 
     @property
     def memory_estimate_mb(self) -> int:

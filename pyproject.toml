@@ -36,6 +36,7 @@ dependencies = [
     "soundfile>=0.12",
     "soxr>=0.4",
     "faster-whisper>=1.1",
+    "wasmtime>=40",  # runs the TinyASR WebAssembly runtime (no compiler, no native library)
     "fastapi>=0.115",
     "uvicorn>=0.30",
     "python-multipart>=0.0.9",
@@ -43,7 +44,9 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-# Heavy STT engine; kept out of the base install. Filled in for real in M3.
+# Cohere Transcribe Arabic (cohere-ar), Cohere Transcribe 2 (cohere-transcribe-2) and its Nano
+# (cohere-transcribe-2-nano). Cohere Transcribe 2 needs transformers >= 5.27, which a fresh
+# install gets; the engine checks it.
 cohere = [
     "torch>=2.4",
     "transformers>=5.4.0",
@@ -77,7 +80,16 @@ qwencleo = [
 # NVIDIA NeMo ASR models: EgypTalk-ASR-v2 (Egyptian Arabic FastConformer, CC-BY-4.0).
 nemo = [
     "nemo_toolkit[asr]>=2.4",
+    "torch>=2.6,<2.16",  # nemo_toolkit 3.0 uses torch.jit.script, removed in 2.16
+]
+# EgyTalk-AURA-v1 (Egyptian Arabic transcript + speaker/emotion/noise analysis, Apache-2.0):
+# its remote code re-implements Gemma 4's audio encoder from transformers 5.17 (unchanged
+# through 5.27). Pillow is needed because Gemma4Processor also builds its image processor.
+aura = [
     "torch>=2.6",
+    "transformers>=5.17.0; python_version >= '3.11'",
+    "accelerate>=1.0",
+    "pillow>=10",
 ]
 # TTS engines from the Arabic TTS Arena. Each pulls in torch; they are separate extras because
 # their pins clash (see [tool.uv] conflicts below), so install only the ones you need.
@@ -90,6 +102,7 @@ chatterbox = [
 # VoxCPM 2 (Apache-2.0).
 voxcpm = [
     "voxcpm>=2.0.3",
+    "torch<2.16",  # voxcpm 2.0.3 uses torch.jit.script, removed in 2.16
 ]
 # F5-TTS checkpoints: SILMA TTS and Habibi.
 f5 = [
@@ -108,6 +121,8 @@ kokoro = [
 xtts = [
     "coqui-tts[codec]>=0.27.5",
     "six",  # imported by coqui-tts but not declared
+    # coqui-tts 0.28 XTTS generation breaks on transformers 5.24 (no past_key_values on the first step).
+    "transformers>=4.57,<5.21",
     "torch>=2.4",
     "torchaudio>=2.4",
 ]
@@ -125,6 +140,11 @@ omnivoice = [
 # Apple Silicon only: Voxtral TTS, Higgs TTS 3, Fish S2 Pro through mlx-audio.
 mlx = [
     "mlx-audio[tts]>=0.6.9; sys_platform == 'darwin' and platform_machine == 'arm64' and python_version >= '3.11'",
+    # Voxtral's tekken.json needs a recent tokenizer (voice_num_audio_tokens).
+    "mistral-common[audio]>=1.13; sys_platform == 'darwin' and platform_machine == 'arm64' and python_version >= '3.11'",
+    # mistral-common caps numpy below 2.4 on Python <= 3.12; ask for numpy 2 so uv does not fall
+    # back to numpy 1.26 for every Apple Silicon install.
+    "numpy>=2.0; sys_platform == 'darwin' and platform_machine == 'arm64' and python_version >= '3.11'",
 ]
 dev = [
     "pytest>=8.2",
@@ -170,6 +190,8 @@ conflicts = [
     [{ extra = "qwencleo" }, { extra = "mlx" }],
     [{ extra = "chatterbox" }, { extra = "nemo" }],
     [{ extra = "mlx" }, { extra = "nemo" }],
+    [{ extra = "aura" }, { extra = "qwencleo" }],
+    [{ extra = "aura" }, { extra = "chatterbox" }],
 ]
 
 [build-system]
@@ -230,7 +252,7 @@ ignore_errors = true
 follow_imports = "skip"
 
 [[tool.mypy.overrides]]
-module = ["onnxruntime", "onnxruntime.*", "faster_whisper", "faster_whisper.*", "soxr", "soundfile", "torch", "torch.*", "transformers", "transformers.*", "chatterbox.*", "voxcpm", "voxcpm.*", "f5_tts.*", "kokoro", "kokoro.*", "misaki.*", "safetensors.*", "TTS.*", "pyarrow", "pyarrow.*", "omnivoice", "omnivoice.*", "mlx", "mlx.*", "mlx_audio", "mlx_audio.*", "qwen_asr", "qwen_asr.*", "nemo", "nemo.*"]
+module = ["onnxruntime", "onnxruntime.*", "faster_whisper", "faster_whisper.*", "soxr", "soundfile", "torch", "torch.*", "transformers", "transformers.*", "chatterbox.*", "voxcpm", "voxcpm.*", "f5_tts.*", "kokoro", "kokoro.*", "misaki.*", "safetensors.*", "TTS.*", "pyarrow", "pyarrow.*", "omnivoice", "omnivoice.*", "mlx", "mlx.*", "mlx_audio", "mlx_audio.*", "qwen_asr", "qwen_asr.*", "nemo", "nemo.*", "wasmtime", "wasmtime.*"]
 ignore_missing_imports = true
 
 [[tool.mypy.overrides]]
