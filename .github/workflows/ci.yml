@@ -196,6 +196,11 @@ jobs:
         env:
           RAWI_ARENA_MODELS: ${{ matrix.models }}
         run: uv run --no-sync pytest -m slow tests/integration/test_arena_tts_real.py -rs -s
+      - name: Masry-Speech (the gated adapter runs only if the HF_TOKEN secret is set)
+        if: matrix.extra == 'voxcpm'
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: uv run --no-sync pytest -m slow tests/integration/test_masry_speech_real.py -rs -s
 
   arena-tts-mlx:
     # Apple Silicon only models through mlx-audio; the 4-bit Voxtral (2.5 GB) stands in for the

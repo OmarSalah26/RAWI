@@ -20,6 +20,7 @@ Engines today:
 | `qwen3_asr` | STT | Qwen3-ASR transformers checkpoints | `qwen` |
 | `chatterbox` | TTS | Chatterbox Multilingual checkpoints and fine-tunes (`options.t3_file`) | `chatterbox` |
 | `voxcpm` | TTS | VoxCPM / VoxCPM 2 | `voxcpm` |
+| `masry_speech` | TTS | Masry-Speech, a LoRA adapter on VoxCPM 2 (`base_model: voxcpm2`) with its own Egyptian text normalizer; `options`: `cfg_value`, `steps`, `ref_audio:<voice>` | `voxcpm` |
 | `f5_tts` | TTS | F5-TTS checkpoints with a reference clip (`options`: `arch`, `ckpt`, `vocab`, `ref_audio`, `ref_text`, `dialect`, `tashkeel`, `cfg_strength`; per voice: `ref_audio:<voice>` etc.) | `f5` |
 | `kokoro` | TTS | Kokoro/StyleTTS2 Arabic fine-tunes (espeak-ng + CATT front end) | `kokoro` |
 | `xtts` | TTS | Coqui XTTS v2 and fine-tunes; built-in speakers or `options.latents` (precomputed voice), optional CATT `tashkeel` | `xtts` |
@@ -86,6 +87,7 @@ Field reference (validated strictly: unknown fields are an error):
 | `revision` | | commit SHA (preferred), tag or branch; default `main` |
 | `files` | | download patterns; omit to download the whole repo |
 | `assets` | | extra files from plain URLs: `url`, `sha256`, `dest` (relative), optional `unpack: zip`, `size_mb` |
+| `base_model` | | for an adapter: the built-in model it sits on. `rawi pull` fetches both; the engine finds it in the neighbouring folder |
 | `voices` | TTS | list of `{id, name}`; the first is the default |
 | `sample_rate`, `size_mb`, `languages`, `dialects`, `license`, `gated` | | shown by `rawi show`, `/api/show` and the model hub |
 | `requires_extra` | | optional dependency group, e.g. `cohere`; `rawi pull` refuses with the install command if missing |

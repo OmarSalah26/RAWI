@@ -22,6 +22,7 @@ def test_builtin_manifest_is_valid() -> None:
         "lahgtna",
         "lahgtna-v0",
         "voxcpm2",
+        "masry-speech",
         "silma-tts",
         "habibi-msa",
         "habibi-egy",

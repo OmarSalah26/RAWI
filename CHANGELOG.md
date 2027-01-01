@@ -5,6 +5,21 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Masry-Speech (MLOps MENA)
+- New TTS model `masry-speech` (MLOpsMENA/Masry-Speech, Apache-2.0, gated with automatic approval):
+  Egyptian Arabic with English words mixed in, 48 kHz. It is a 72 MB LoRA adapter on VoxCPM 2 and
+  uses the existing `voxcpm` extra. Numbers, times, money and percentages are read in Egyptian by
+  the model's own normalizer. Voices: `masry` (default, follows one of the model's published
+  samples so the voice stays the same between sentences), `auto` (the model picks one), or a
+  description in parentheses as with `voxcpm2`.
+- New engine `masry_speech`; it refuses to run if any adapter weight did not load (the `voxcpm`
+  package only prints a line and plays the plain base model).
+- New manifest field `base_model`: `rawi pull masry-speech` also pulls `voxcpm2` and shares it, so
+  the 5 GB base is stored once. `rawi rm` says when another model needs the one being deleted, and
+  points at a base model left behind.
+- CI runs the adapter path on the real VoxCPM 2 with a stand-in adapter; the real adapter needs an
+  `HF_TOKEN` secret with the model's terms accepted.
+
 ### Models requested 2026-12-10
 - `cohere-transcribe-2-nano` (CohereLabs/cohere-transcribe-2.0-nano, Apache-2.0, ungated):
   Cohere Transcribe 2 Nano, 456M parameters (about 0.9 GB), with the same features as

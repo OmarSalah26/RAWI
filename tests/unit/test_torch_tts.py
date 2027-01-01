@@ -14,6 +14,7 @@ from rawi.engines.tts import f5, kokoro_engine, torch_base
 from rawi.engines.tts.chatterbox import ChatterboxEngine
 from rawi.engines.tts.f5 import F5Engine, format_text, frames_for, piece_budget
 from rawi.engines.tts.kokoro_engine import KokoroEngine, clean_phonemes, is_diacritized
+from rawi.engines.tts.masry_speech import MasrySpeechEngine
 from rawi.engines.tts.torch_base import TorchTTSEngine, as_mono_float, limit
 from rawi.engines.tts.voxcpm import VOICE_DESIGNS, VoxCPMEngine
 from rawi.errors import InvalidInputError, MissingExtraError, ModelNotPulledError
@@ -25,6 +26,7 @@ ARENA = {
     "lahgtna": ("chatterbox", ChatterboxEngine),
     "lahgtna-v0": ("chatterbox", ChatterboxEngine),
     "voxcpm2": ("voxcpm", VoxCPMEngine),
+    "masry-speech": ("masry_speech", MasrySpeechEngine),
     "silma-tts": ("f5_tts", F5Engine),
     "habibi-msa": ("f5_tts", F5Engine),
     "habibi-egy": ("f5_tts", F5Engine),

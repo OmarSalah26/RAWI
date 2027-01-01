@@ -7,6 +7,7 @@ lazily so the CLI stays fast.
 
 from __future__ import annotations
 
+import builtins
 import hashlib
 import importlib.util
 import json
@@ -21,7 +22,7 @@ from typing import Any
 
 from rawi import __version__
 from rawi.errors import DownloadError, GatedModelError, MissingExtraError, ModelNotPulledError
-from rawi.registry.manifest import EXTRA_MODULES, Asset, ModelSpec
+from rawi.registry.manifest import EXTRA_MODULES, Asset, ModelSpec, Registry
 
 METADATA_FILE = "rawi.json"
 
@@ -96,6 +97,10 @@ class Store:
         found = (self.get(p.name) for p in sorted(self.models_dir.iterdir()) if p.is_dir())
         return [m for m in found if m is not None]
 
+    def dependents(self, name: str) -> builtins.list[str]:
+        """Downloaded models that need ``name`` as their base model."""
+        return [m.name for m in self.list() if m.spec.base_model == name]
+
     # ---- mutations -----------------------------------------------------------------------
 
     def remove(self, name: str) -> None:
@@ -114,6 +119,8 @@ class Store:
         resolved = self._download_hf(spec, target, progress)
         for asset in spec.assets:
             self._download_asset(asset, target, progress)
+        if spec.base_model:  # after the adapter: a gated adapter fails before a big download
+            self.pull(Registry.load().get(spec.base_model), progress)
         from rawi.engines.factory import engine_class
         from rawi.errors import EngineUnavailableError
 

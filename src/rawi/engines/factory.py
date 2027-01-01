@@ -16,6 +16,7 @@ ENGINES: dict[str, str] = {
     "supertonic_onnx": "rawi.engines.tts.supertonic:SupertonicEngine",
     "chatterbox": "rawi.engines.tts.chatterbox:ChatterboxEngine",
     "voxcpm": "rawi.engines.tts.voxcpm:VoxCPMEngine",
+    "masry_speech": "rawi.engines.tts.masry_speech:MasrySpeechEngine",
     "f5_tts": "rawi.engines.tts.f5:F5Engine",
     "kokoro": "rawi.engines.tts.kokoro_engine:KokoroEngine",
     "xtts": "rawi.engines.tts.xtts:XTTSEngine",

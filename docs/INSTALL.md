@@ -38,7 +38,7 @@ each need their own extra. They pin different versions of torch and transformers
 
 ```bash
 uv tool install --force "rawi-speech[f5]"       # silma-tts, habibi-*
-uv tool install --force "rawi-speech[voxcpm]"   # voxcpm2
+uv tool install --force "rawi-speech[voxcpm]"   # voxcpm2, masry-speech
 uv tool install --force "rawi-speech[kokoro]"   # nabra
 uv tool install --force "rawi-speech[chatterbox]"  # chatterbox-ar, lahgtna*
 ```

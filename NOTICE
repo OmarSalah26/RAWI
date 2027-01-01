@@ -29,6 +29,8 @@ completed as each component lands (see CHANGELOG.md).
   Outputs carry Resemble's Perth watermark. Loaded with chatterbox-tts (MIT).
 - Lahgtna (oddadmix/lahgtna-chatterbox-v1, -v0), MIT.
 - VoxCPM 2 (openbmb/VoxCPM2), Apache-2.0. Loaded with voxcpm (Apache-2.0).
+- Masry-Speech (MLOpsMENA/Masry-Speech), Apache-2.0, a LoRA adapter on VoxCPM 2. Its weights, text
+  normalizer and sample clip are downloaded by `rawi pull`.
 - SILMA TTS v1 Small (silma-ai/silma-tts), weights Apache-2.0, code MIT, Copyright 2026 SILMA AI.
   Reference voice clip downloaded from SILMA-AI/silma-tts by `rawi pull`.
 - Habibi TTS specialized MSA/EGY/IRQ/MAR/ALG models (SWivid/Habibi-TTS), Apache-2.0.

@@ -245,6 +245,32 @@ models:
     description_ar: "VoxCPM 2 من OpenBMB: نموذج 2B بجودة 48 كيلوهرتز، يصمم الصوت من وصف نصي (يفضل كرت شاشة)"
     description_en: "VoxCPM 2 (OpenBMB): 2B model, 48 kHz, voices designed from a text description (GPU recommended). Needs rawi[voxcpm]."
 
+  # LoRA adapter on VoxCPM 2 for Egyptian Arabic with English words. Gated (automatic approval).
+  # Without a reference clip every sentence can get a new voice, so the default voice follows one
+  # of the model's own published samples.
+  - name: masry-speech
+    task: tts
+    engine: masry_speech
+    repo: MLOpsMENA/Masry-Speech
+    revision: c721a8a6f26660c6b5b2744f30e48c0162a25040   # verified 2027-01-01
+    files: ["lora_weights.safetensors", "lora_config.json", "text_normalizer.py", "audio_samples/sample_01.wav"]
+    base_model: voxcpm2
+    dialects: [egyptian]
+    languages: [ar, en]
+    voices:
+      - {id: masry, name: masry}
+      - {id: auto, name: auto}
+    options:
+      cfg_value: 1.5
+      "ref_audio:masry": audio_samples/sample_01.wav
+    sample_rate: 48000
+    size_mb: 5035   # 75 MB of its own + voxcpm2
+    license: Apache-2.0
+    gated: true
+    requires_extra: voxcpm
+    description_ar: "مصري سبيتش من MLOps MENA: عامية مصرية مع كلمات إنجليزية بجودة 48 كيلوهرتز، فوق VoxCPM 2 (يفضل كرت شاشة)"
+    description_en: "Masry-Speech (MLOps MENA): Egyptian Arabic with English words, 48 kHz, an adapter on VoxCPM 2 (GPU recommended). Gated. Needs rawi[voxcpm]."
+
   # Arena rank 15 (SILMA TTS v1 Small). F5-TTS architecture, speaks in the voice of SILMA's sample clip.
   - name: silma-tts
     task: tts
